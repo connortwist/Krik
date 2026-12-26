@@ -428,10 +428,54 @@ function copy(text,btn){const done=()=>{const t=btn.textContent;btn.textContent=
 const manual=()=>{$("sharebox").value=text;$("sharebox").hidden=false;$("sharebox").select()};
 navigator.clipboard?navigator.clipboard.writeText(text).then(done,manual):manual()}
 // ---- online rooms (the host's browser runs the room)
-const PEERJS="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js",ORDER={2:[1,2],3:[1,3,2],4:[1,3,2,4]};
+const BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"],ORDER={2:[1,2],3:[1,3,2],4:[1,3,2,4]};
 const rid=()=>Array.from({length:5},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.random()*31|0]).join("");
 function myId(){let v;try{v=sessionStorage.krikId;if(!v)v=sessionStorage.krikId=rid()+rid()}catch(e){v=rid()+rid()}return v}
-function loadPeer(){return window.Peer?Promise.resolve():new Promise((ok,no)=>{const t=document.createElement("script");t.src=PEERJS;t.onload=ok;t.onerror=()=>{t.remove();no()};document.head.appendChild(t)})}
+// ---- online rooms are relayed through public message servers (MQTT over WebSocket),
+// so players never need a direct connection to each other
+function mqtt(url,will,onMsg,onDrop){return new Promise((ok,no)=>{let ws,ping,up=false,dead=false,buf=new Uint8Array(0);const E=new TextEncoder,D=new TextDecoder;
+const str=t=>{const b=E.encode(t);return[b.length>>8,b.length&255,...b]};
+const pack=(h,body)=>{const n=[];let l=body.length;do{let x=l%128;l=l/128|0;n.push(l?x|128:x)}while(l);return new Uint8Array([h,...n,...body])};
+const put=(h,body)=>{if(ws.readyState==1)ws.send(pack(h,body))};
+const api={pub:(t,o)=>put(0x30,[...str(t),...E.encode(JSON.stringify(o))]),close(){dead=true;clearInterval(ping);put(0xE0,[]);ws.close()}};
+const subs=[];api.sub=t=>new Promise(r=>{subs.push(r);put(0x82,[0,subs.length,...str(t),0])});
+try{ws=new WebSocket(url,"mqtt")}catch(e){return no(e)}ws.binaryType="arraybuffer";
+const timer=setTimeout(()=>{if(!up){dead=true;ws.close();no(new Error("timeout"))}},7000);
+ws.onopen=()=>put(0x10,[...str("MQTT"),4,will?6:2,0,90,...str("krik"+rid()+rid()),...(will?[...str(will[0]),...str(JSON.stringify(will[1]))]:[])]);
+ws.onmessage=e=>{const add=new Uint8Array(e.data),all=new Uint8Array(buf.length+add.length);all.set(buf);all.set(add,buf.length);buf=all;
+for(;;){let l=0,m=1,i=1,x;do{if(i>=buf.length)return;x=buf[i++];l+=(x&127)*m;m*=128}while(x&128);if(buf.length<i+l)return;
+const h=buf[0]>>4,body=buf.slice(i,i+l);buf=buf.slice(i+l);
+if(h==2&&body[1]===0){up=true;clearTimeout(timer);ping=setInterval(()=>put(0xC0,[]),25000);ok(api)}
+else if(h==9){const r=subs[body[1]-1];if(r)r()}
+else if(h==3){const n=body[0]*256+body[1];let o;try{o=JSON.parse(D.decode(body.slice(2+n)))}catch(e){continue}if(o&&typeof o=="object")onMsg(D.decode(body.slice(2,2+n)),o)}}};
+ws.onclose=()=>{clearTimeout(timer);clearInterval(ping);if(!up)no(new Error("closed"));else if(!dead&&onDrop)onDrop()}})}
+const emitter=o=>{const h={};o.on=(e,f)=>{(h[e]=h[e]||[]).push(f)};o.emit=(e,a)=>(h[e]||[]).forEach(f=>f(a));return o};
+// same shape as a PeerJS peer: hosting when given an id, joining when not
+function Relay(id){const me_=emitter({destroyed:false}),urls=window.KRIK_BROKERS||BROKERS,base=r=>"krikwordgame/v1/"+r+"/";
+const links=new Set,conns=new Map;
+if(id){const listen=async url=>{let link;const got=(t,m)=>{if(me_.destroyed||typeof m.c!="string"||!/^[A-Z0-9]{1,20}$/.test(m.c))return;
+ let c=conns.get(m.c);
+ if(m.k=="open"){if(!c||c.link!==link){c=emitter({open:true,link});c.send=d=>link.pub(base(id)+"g/"+m.c,{k:"msg",d});conns.set(m.c,c);me_.emit("connection",c)}link.pub(base(id)+"g/"+m.c,{k:"ok"})}
+ else if(c&&c.link===link){if(m.k=="msg")c.emit("data",m.d);else if(m.k=="close"){conns.delete(m.c);c.open=false;c.emit("close")}}};
+ link=await mqtt(url,[base(id)+"all",{k:"close"}],got,()=>{links.delete(link);if(!me_.destroyed&&!links.size)me_.emit("disconnected")});
+ if(me_.destroyed)return link.close();await link.sub(base(id)+"h");links.add(link);if(links.size==1)me_.emit("open")};
+ me_.reconnect=()=>{let left=urls.length;urls.forEach(u=>listen(u).catch(()=>{if(!--left&&!links.size&&!me_.destroyed){me_.emit("error",{type:"network"});setTimeout(()=>{if(!me_.destroyed&&!links.size)me_.reconnect()},5000)}}))};
+ setTimeout(me_.reconnect)}
+else{const cid=me_.cid=rid()+rid();let link,conn,room;
+ me_.connect=r=>{room=me_.room=r;conn=emitter({open:false});conn.send=d=>{if(link)link.pub(base(room)+"h",{c:cid,k:"msg",d})};
+ (async()=>{let reached=false;
+ for(const url of urls){let answered;const yes=new Promise(ok=>answered=ok);let l;
+  try{l=await mqtt(url,[base(room)+"h",{c:cid,k:"close"}],(t,m)=>{if(me_.destroyed||l!==link&&m.k!="ok")return;
+   if(m.k=="ok"){if(!conn.open){link=l;conn.open=true;answered(true);conn.emit("open")}}
+   else if(m.k=="msg")conn.emit("data",m.d);else if(m.k=="close"&&conn.open){conn.open=false;conn.emit("close")}},()=>{if(l===link&&conn.open){conn.open=false;conn.emit("close")}})}catch(e){continue}
+  if(me_.destroyed)return l.close();reached=true;links.add(l);await l.sub(base(room)+"g/"+cid);await l.sub(base(room)+"all");
+  const knock=()=>l.pub(base(room)+"h",{c:cid,k:"open"});knock();const again=setInterval(knock,1500);
+  const ok=await Promise.race([yes,new Promise(r=>setTimeout(r,5000))]);clearInterval(again);
+  if(ok||me_.destroyed)return;links.delete(l);l.close()}
+ if(!me_.destroyed)me_.emit("error",{type:reached?"peer-unavailable":"network"})})();return conn};
+ setTimeout(()=>{if(!me_.destroyed)me_.emit("open")})}
+me_.destroy=()=>{if(me_.destroyed)return;me_.destroyed=true;links.forEach(l=>{if(id)l.pub(base(id)+"all",{k:"close"});else l.pub(base(me_.room||"")+"h",{c:me_.cid,k:"close"});l.close()});links.clear()};
+return me_}
 const CLAUDE_URL="https://claude.ai/artifact/NcZbY9AADbxwPZmMnk7BbD",SITE=()=>inClaude()?CLAUDE_URL||"KRIK in Claude":location.href.split(/[?#]/)[0];
 const inClaude=()=>!!(window.claude&&window.claude.use);
 const store=(box,key,val)=>{try{if(val===undefined)return JSON.parse(box[key]||"null");if(val===null)box.removeItem(key);else box[key]=JSON.stringify(val)}catch(e){return null}};
@@ -463,8 +507,7 @@ async function host(old){if(inClaude())return dbOpen(rid(),true);leave();mode="o
 const back=old&&old.started&&good(old.S);
 const me_=net={host:true,chat:[],code:back?old.code:rid(),seats:back?old.ids.map(id=>({id})):[{id:myId()}],started:!!back};
 if(back){net.seat=old.S.order[0];show(old.S)}
-try{await loadPeer()}catch(e){return lobby("Can't connect","Online play couldn't load. Check your connection.")}
-if(net!==me_)return;const peer=net.peer=new Peer("krik-"+net.code,window.KRIK_PEER);
+const peer=net.peer=Relay(net.code);
 peer.on("open",()=>{if(net===me_&&!net.started)roomText()});
 peer.on("error",e=>{if(net===me_&&net.started&&e.type=="unavailable-id")return setTimeout(()=>{if(net===me_)host({code:net.code,started:true,ids:net.seats.map(q=>q.id),S})},3000);
 if(net===me_&&!net.started)lobby("Can't connect","The room couldn't be opened ("+e.type+"). Go back and try again.")});
@@ -486,11 +529,10 @@ function startOnline(){if(!net||!net.host||net.seats.length<2)return;if(net.db)r
 async function join(code,tries=0){code=code.trim().toUpperCase();if(!/^[A-Z0-9]{5}$/.test(code))return lobby("Check the code","Room codes are 5 letters and numbers.");
 if(inClaude())return dbOpen(code,false);
 leave();mode="online";setSize(21);fresh();lobby((tries?"Reconnecting to ":"Joining ")+code+"\u2026","");const me_=net={host:false,code,seat:0};
-try{await loadPeer()}catch(e){return lobby("Can't connect","Online play couldn't load. Check your connection.")}
-if(net!==me_)return;const peer=net.peer=new Peer(window.KRIK_PEER);
+const peer=net.peer=Relay();
 const fail=t=>{if(net!==me_)return;if(store(sessionStorage,"krikGuest")==code&&tries<20){lobby("Reconnecting\u2026","Trying to reach the room again.");return setTimeout(()=>{if(net===me_)join(code,tries+1)},3000)}lobby("Disconnected",t)};
 peer.on("error",e=>fail(e.type=="peer-unavailable"?"No room with that code. Check it and try again.":"Connection problem ("+e.type+"). Go back and try again."));
-peer.on("open",()=>{if(net!==me_||net.conn)return;const c=net.conn=peer.connect("krik-"+code,{reliable:true});
+peer.on("open",()=>{if(net!==me_||net.conn)return;const c=net.conn=peer.connect(code);
 c.on("open",()=>c.send({t:"hello",id:myId()}));
 c.on("close",()=>fail("Lost the connection to the host. Go back and join with the same code."));
 c.on("data",m=>{if(net!==me_||!m)return;
