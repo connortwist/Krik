@@ -89,11 +89,20 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 #atop button,#acct .quiet{background:#2d1c14}
 #afbtn b{background:#e11d48;border-radius:9px;padding:0 7px;margin-left:6px}
 #acct h2{margin:6px 0 0}#am{margin:0;color:#fcd9a0}#am:empty{display:none}
-#acct form,#aout,#ain,#amain,#afr,#apickbox,#agames,#adone,#afriends{display:flex;flex-direction:column;gap:8px}
+#acct form,#aout,#ain,#amain,#afr,#apickbox,#agames,#adone,#afriends,#aset,#adash{display:flex;flex-direction:column;gap:8px}
 #acct input:not([type=checkbox]){text-transform:none;flex:none;background:#f7eed6;color:#2a1810}
 #acct h3{margin:8px 0 0;font-size:15px;text-align:left;opacity:.8}
 #acct .main{background:#15803d;font-size:17px;padding:14px}
 #acct .plain{background:none;text-decoration:underline;font-weight:400}
+#atop div{display:flex;gap:8px}
+#whoami,#whoami2,#whoami3{background:#2d1c14;border:2px solid #a9641f;border-radius:99px;padding:7px 14px}
+#whoami2{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px))}
+#home{position:fixed;background:#1f130e;padding-top:64px}
+#home details{width:min(320px,90vw);display:flex;flex-direction:column;gap:10px}#home summary{padding:8px;opacity:.85}
+#home details>*:not(summary){width:100%;margin-top:10px}
+#bturn{background:#e11d48;border-radius:99px;padding:0 8px;margin-left:8px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tiles div{background:#2d1c14;border-radius:11px;padding:10px}
+.tiles b{display:block;font-size:26px}.tiles small{opacity:.7}
 .item{display:flex;gap:8px;align-items:center;background:#2d1c14;border-radius:11px;padding:11px 12px;text-align:left}
 .item span{flex:1;overflow-wrap:anywhere;font-weight:600}.item small{display:block;opacity:.7;font-weight:400}
 .item.turn{outline:2px solid #4ade80}.item.turn small{color:#4ade80;opacity:1}
@@ -105,7 +114,7 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 <header><h1>KRIK</h1>
 <select id="n" aria-label="Players"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select>
 <select id="theme" aria-label="Board background"><option value="">Classic board</option><option value="space">Space</option><option value="jungle">Jungle</option><option value="ocean">Ocean</option><option value="desert">Desert</option><option value="snow">Snowy peaks</option></select>
-<button id="menu">&#8962; Menu</button><button id="new">New game</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button><button id="helpb">How to play</button></header>
+<button id="menu">&#8962; Menu</button><button id="new">New game</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button><button id="helpb">How to play</button><button id="whoami3" hidden></button></header>
 <main><div id="left"><div id="wrap"><div id="board"></div></div></div>
 <div id="side"><div class="card"><div id="who"></div><div id="players"></div></div>
 <div id="dock"><div id="msg" role="status"></div><div id="preview" aria-live="polite"></div><div id="rack"></div>
@@ -123,18 +132,19 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 <p><b>Word Warp:</b> use a letter on a side border (your left or right) in your own half. From your next turn you can start a word on the same letter on a side border in any other quadrant.</p>
 <p>Tap a tile then a square, or drag it. Drag within the tray to reorder.</p><p>Turn: play, swap or pass. If the bag is empty and everyone passes in a row, the game is a draw.</p></details>
 </details></div></main>
-<div id="home" class="over"><h1>KRIK</h1>
+<div id="home" class="over"><button id="whoami2" hidden></button><h1>KRIK</h1>
+<button id="ba" class="big" style="background:#15803d">Play with friends<b id="bturn" hidden></b><small>Your saved games</small></button>
 <button id="bd" class="big">Daily puzzle<small id="dinfo"></small></button>
+<details><summary>More ways to play</summary>
 <button id="bl" class="big">Play on one device<small>Pass it around, 2 to 4 players</small></button>
-<button id="ba" class="big">My games &amp; friends<small>Sign in, play over days, games save</small></button>
 <div class="card join"><b>Play online with friends</b>
 <button id="bh">Create a room</button>
-<div class="row"><input id="code" placeholder="Room code" maxlength="5" autocomplete="off" aria-label="Room code"><button id="bj">Join</button></div></div></div>
+<div class="row"><input id="code" placeholder="Room code" maxlength="5" autocomplete="off" aria-label="Room code"><button id="bj">Join</button></div></div></details></div>
 <div id="acct" class="over" hidden><div class="box">
-<div id="atop"><button id="aback">&#8249; Back</button><button id="afbtn" hidden>Friends<b id="abadge" hidden></b></button></div>
+<div id="atop"><button id="aback">&#8249; Back</button><div><button id="afbtn" hidden>Friends<b id="abadge" hidden></b></button><button id="whoami" hidden></button></div></div>
 <h2 id="at"></h2><p id="am" role="status"></p>
 <div id="aout" hidden><button id="ag" hidden>Continue with Google</button>
-<form id="af"><input id="au" placeholder="Username" autocomplete="username" autocapitalize="none" maxlength="16" aria-label="Username"><input id="ap" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password"><button class="main">Sign in</button><button type="button" id="anew" class="plain">New here? Create account</button></form></div>
+<form id="af"><input id="au" placeholder="Username" autocomplete="username" autocapitalize="none" maxlength="16" aria-label="Username"><input id="ap" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password"><button class="main">Sign in</button><button type="button" id="anew" class="plain">New here? Create account</button></form><p class="empty">The game keeps your username and when you play, so the owner can see what gets used.</p></div>
 <form id="anf" hidden><input id="an" placeholder="Choose a username" autocapitalize="none" maxlength="16" aria-label="Choose a username"><button class="main">Save username</button></form>
 <div id="ain" hidden>
 <div id="amain"><div id="agames"></div>
@@ -142,7 +152,12 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 <div id="apickbox" hidden><h3>Who are you playing?</h3><div id="apick"></div><button id="astart" class="main">Start game</button><button id="acancel" class="plain">Cancel</button></div>
 <details id="adonebox" hidden><summary></summary><div id="adone"></div></details></div>
 <div id="afr" hidden><form id="addf"><input id="addn" placeholder="Friend&#39;s username" autocapitalize="none" autocomplete="off" maxlength="16" aria-label="Friend's username"><button>Add friend</button></form>
-<div id="afriends"></div><button id="alink" class="quiet">Copy my friend link</button><button id="asignout" class="plain">Sign out</button></div>
+<div id="afriends"></div><button id="alink" class="quiet">Copy my friend link</button></div>
+<div id="aset" hidden><h3>Username</h3><form id="renf"><input id="ren" autocapitalize="none" autocomplete="off" maxlength="16" aria-label="New username"><button>Change username</button></form>
+<form id="pwf"><h3>Password</h3><input id="pw" type="password" autocomplete="new-password" placeholder="New password (6+ characters)" aria-label="New password"><button>Change password</button></form>
+<h3>Board background</h3><select id="atheme" aria-label="Board background"></select>
+<button id="astats" class="quiet" hidden>Owner dashboard</button><button id="asignout" class="plain">Sign out</button></div>
+<div id="adash" hidden></div>
 </div></div></div>
 <div id="lobby" class="over" hidden><h2 id="lt"></h2><p id="lp" role="status"></p><button id="copy">Copy invite link</button><button id="lstart">Start game</button><button id="lback">Back</button></div>
 <div id="cover" class="over" hidden><h2 id="next"></h2><div id="recap"></div><button id="ready">Show tiles</button><button id="quit">New game</button></div>
@@ -671,26 +686,33 @@ return sb=sb||window.supabase.createClient(c.url.trim(),c.key.trim(),{auth:{stor
 async function rpc(fn,args){const {data,error}=await sb.rpc(fn,args);if(error){
 if(/find the function|schema cache/i.test(error.message))throw new Error("The database isn't set up yet. Run supabase-setup.sql in Supabase.");throw new Error(error.message)}return data}
 const note=t=>$("am").textContent=t||"";
-const view=(title,part)=>{$("at").textContent=title;for(const id of ["aout","anf","ain"])$(id).hidden=id!=part;$("afbtn").hidden=part!="ain"};
-// signed-in screen has two pages: games (the default) and friends, reached from the corner button
-function page(friendsPage){$("afr").hidden=!friendsPage;$("amain").hidden=friendsPage;picking(false);note("");
-$("afbtn").hidden=friendsPage;$("aback").textContent=friendsPage?"\u2039 Games":"\u2039 Back";$("at").textContent=friendsPage?"Friends":"Hi, "+myName}
+const view=(title,part)=>{$("at").textContent=title;for(const id of ["aout","anf","ain"])$(id).hidden=id!=part;if(part!="ain")$("afbtn").hidden=$("whoami").hidden=true};
+// signed-in pages: games (default), friends, settings and the owner's dashboard
+let at="amain",isOwner=false;
+const TITLES={amain:()=>"Your games",afr:()=>"Friends",aset:()=>"Settings",adash:()=>"Owner dashboard"};
+function page(p){at=p;for(const id in TITLES)$(id).hidden=id!=p;picking(false);note("");
+$("afbtn").hidden=p=="afr";$("whoami").hidden=p=="aset"||p=="adash";$("aback").textContent=p=="amain"?"\u2039 Back":p=="adash"?"\u2039 Settings":"\u2039 Games";$("at").textContent=TITLES[p]()}
 function picking(on){$("apickbox").hidden=!on;$("anewg").hidden=on}
+// the name badge in the corner, and the turn count on the home button
+function badge(){for(const id of ["whoami","whoami2","whoami3"]){$(id).textContent="\uD83D\uDC64 "+myName;$(id).hidden=!myName}
+const n=games.filter(g=>!g.over&&g.turn==g.me).length;$("bturn").textContent=n;$("bturn").hidden=!myName||!n}
+const log=kind=>{if(sb&&myName)rpc("krik_log",{kind}).catch(()=>{})};
+async function passwordUser(){const {data}=await sb.auth.getSession();return !!(data.session&&String(data.session.user.email).endsWith(MAILBOX))}
 // runs one button's work, showing any problem and ignoring double taps
-let working=false;
+let working=false,wantSettings=false;
 const act=fn=>async e=>{if(e)e.preventDefault();if(working)return;working=true;note("");try{await fn()}catch(x){note(x.message||"Something went wrong. Try again.")}working=false};
 function openAccount(){playLocal();$("home").hidden=true;$("acct").hidden=false;view("My games",null);$("aback").textContent="\u2039 Back";note("Loading\u2026");
 clearInterval(listTimer);listTimer=setInterval(()=>{if($("acct").hidden)return clearInterval(listTimer);if(myName&&!$("ain").hidden&&!document.hidden&&!working)refresh().catch(()=>{})},8000);
-(async()=>{try{await accountClient();const {data}=await sb.auth.getSession();note("");if(data.session)await signedIn();else signedOut()}catch(x){note(x.message)}})()}
-function signedOut(){myName="";$("aback").textContent="\u2039 Back";view("Sign in","aout");
+(async()=>{try{await accountClient();const {data}=await sb.auth.getSession();note("");if(data.session){await signedIn();if(wantSettings&&myName)await openSettings()}else signedOut();wantSettings=false}catch(x){note(x.message)}})()}
+function signedOut(){myName="";isOwner=false;games=[];badge();$("aback").textContent="\u2039 Back";view("Sign in","aout");
 const c=window.KRIK_SUPABASE;fetch(c.url.trim().replace(/\/$/,"")+"/auth/v1/settings",{headers:{apikey:c.key.trim()}}).then(r=>r.json()).then(s=>$("ag").hidden=!(s.external&&s.external.google)).catch(()=>{})}
 async function signedIn(){myName=await rpc("krik_me")||"";if(!myName)return view("Pick your username","anf");
-view("Hi, "+myName,"ain");page(false);$("agames").textContent="";$("adonebox").hidden=true;await refresh();
+view("","ain");badge();page("amain");log("visit");rpc("krik_is_admin").then(x=>{isOwner=!!x;$("astats").hidden=!x}).catch(()=>{});$("astats").hidden=true;$("agames").textContent="";$("adonebox").hidden=true;await refresh();
 let f="";try{f=sessionStorage.krikFriend||"";delete sessionStorage.krikFriend}catch(e){}
-if(NAME.test(f)&&f!=myName&&!friends.some(x=>x.username==f)){page(true);$("addn").value=f;note("Tap Add friend to connect with "+f+".")}}
+if(NAME.test(f)&&f!=myName&&!friends.some(x=>x.username==f)){page("afr");$("addn").value=f;note("Tap Add friend to connect with "+f+".")}}
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 const btn=(text,fn)=>{const b=el("button",text);b.type="button";b.onclick=act(fn);return b};
-async function refresh(){const [f,g]=await Promise.all([rpc("krik_friends_list"),rpc("krik_my_games")]);if(!myName)return;friends=f||[];games=g||[];listGames();listFriends()}
+async function refresh(){const [f,g]=await Promise.all([rpc("krik_friends_list"),rpc("krik_my_games")]);if(!myName)return;friends=f||[];games=g||[];listGames();listFriends();badge()}
 function listGames(){const box=$("agames"),done_=$("adone");box.textContent=done_.textContent="";
 const yours=g=>!g.over&&g.turn==g.me;
 for(const g of [...games].sort((a,b)=>yours(b)-yours(a))){const row=el("div","","item"+(yours(g)?" turn":"")),info=el("span","vs "+g.names.filter((_,k)=>k!=g.me).join(", "));
@@ -716,7 +738,7 @@ $("anewg").textContent=ok.length?"+ New game":"+ Add a friend";if(!ok.length)pic
 const asks=friends.filter(f=>f.kind=="incoming").length;$("abadge").textContent=asks;$("abadge").hidden=!asks;if(asks&&!ok.length)$("anewg").textContent="See friend request"}
 async function openGame(id){const d=await rpc("krik_game",{game_id:id});if(!d)throw new Error("That game is gone.");
 leave();mode="online";setSize(21);fresh();clearInterval(listTimer);
-const n=net={saved:true,id,version:0,seat:0,names:{},last:0,busy:false,off:[]};applyGame(d);if(!n.version){net=null;throw new Error("That game couldn't be opened.")}
+log("saved");const n=net={saved:true,id,version:0,seat:0,names:{},last:0,busy:false,off:[]};applyGame(d);if(!n.version){net=null;throw new Error("That game couldn't be opened.")}
 const t=setInterval(()=>{if(!document.hidden)savedPull()},4000),back=()=>{if(!document.hidden)savedPull()};
 document.addEventListener("visibilitychange",back);n.off.push(()=>{clearInterval(t);document.removeEventListener("visibilitychange",back)})}
 function applyGame(d){const n=net;
@@ -726,21 +748,38 @@ let added=false;for(const m of d.chat){if(m.n<=n.last)continue;chatLine({p:S.ord
 async function savedPull(){const n=net;if(!n||!n.saved||n.busy)return;n.busy=true;
 try{const d=await rpc("krik_game",{game_id:n.id});if(net===n){if(d)applyGame(d);else openAccount()}}catch(e){}n.busy=false}
 async function savedPush(){const n=net,state=S;n.busy=true;
-try{n.version=await rpc("krik_move",{game_id:n.id,seen:n.version,state});if(net===n&&!state.over)say(state.last+" Saved.")}
+try{n.version=await rpc("krik_move",{game_id:n.id,seen:n.version,state});log("move");if(net===n&&!state.over)say(state.last+" Saved.")}
 catch(e){if(net!==n)return;n.version=0;n.busy=false;await savedPull();say("That move didn't save: "+e.message);return}n.busy=false}
 async function savedSay(text){const n=net;$("chatin").value="";
 try{await rpc("krik_say",{game_id:n.id,body:text});savedPull()}catch(e){if(net===n){say("That message didn't send.");$("chatin").value=text}}}
+async function addressFor(name){try{return await rpc("krik_login_email",{name})||name+MAILBOX}catch(e){return name+MAILBOX}}
+async function showStats(){const s=await rpc("krik_stats"),box=$("adash");box.textContent="";page("adash");
+const tiles=list=>{const t=el("div","","tiles");for(const [n,label] of list){const d=el("div");d.append(el("b",String(n)),el("small",label));t.append(d)}box.append(t)};
+tiles([[s.players,"players"],[s.new_week,"new this week"],[s.active_day,"active today"],[s.active_week,"active this week"],[s.games,"saved games"],[s.used.move||0,"moves this week"]]);
+box.append(el("h3","What gets used (last 7 days)"));const names={visit:"Opened their account",saved:"Saved games",daily:"Daily puzzle",local:"One-device game",room:"Room codes"};
+for(const k in names){const row=el("div","","item");row.append(el("span",names[k]),el("b",String(s.used[k]||0)));box.append(row)}
+box.append(el("h3","Players"));const day=t=>t?new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"}):"never";
+for(const u of s.list){const row=el("div","","item"),info=el("span",u.username);info.append(el("small","Joined "+day(u.joined)+" \u00b7 last seen "+day(u.seen)+" \u00b7 "+u.games+" games \u00b7 "+u.moves+" moves"));row.append(info);box.append(row)}}
+async function openSettings(){page("aset");$("ren").value=myName;$("pw").value="";$("pwf").hidden=!await passwordUser();
+$("atheme").innerHTML=$("theme").innerHTML;$("atheme").value=$("theme").value}
 const typed=id=>{const v=$(id).value.trim().toLowerCase();if(!NAME.test(v))throw new Error("Usernames are 3 to 16 letters, numbers or _.");return v};
-async function passwordSignIn(create){const name=typed("au"),password=$("ap").value,email=name+MAILBOX;
+async function passwordSignIn(create){const name=typed("au"),password=$("ap").value,email=create?name+"."+rid().toLowerCase()+MAILBOX:await addressFor(name);
 if(password.length<6)throw new Error("Passwords need at least 6 characters.");
 if(create&&!await rpc("krik_username_free",{name}))throw new Error("That username is taken.");
 const {data,error}=await (create?sb.auth.signUp({email,password}):sb.auth.signInWithPassword({email,password}));
 if(error)throw new Error(/invalid login/i.test(error.message)?"Wrong username or password.":/already registered|database error/i.test(error.message)?"That username is taken.":error.message);
 if(!data.session)throw new Error("Turn off \u201cConfirm email\u201d in Supabase (Authentication settings), then try again.");
 $("ap").value="";await signedIn()}
-$("ba").onclick=openAccount;$("aback").onclick=()=>{if(!$("ain").hidden&&!$("afr").hidden)return page(false);$("acct").hidden=true;home()};
-$("afbtn").onclick=()=>page(true);$("acancel").onclick=()=>picking(false);
-$("anewg").onclick=()=>friends.some(f=>f.kind=="friend")?picking(true):page(true);
+$("ba").onclick=openAccount;$("aback").onclick=()=>{if(!$("ain").hidden&&at=="adash")return act(openSettings)();if(!$("ain").hidden&&at!="amain")return page("amain");$("acct").hidden=true;home()};
+$("afbtn").onclick=()=>page("afr");
+$("whoami").onclick=act(openSettings);
+$("whoami2").onclick=()=>{wantSettings=true;openAccount()};
+$("renf").onsubmit=act(async()=>{const name=typed("ren");if(name==myName)return note("That\u2019s already your name.");myName=await rpc("krik_rename",{name});badge();await refresh();note("You\u2019re now "+myName+".")});
+$("pwf").onsubmit=act(async()=>{const password=$("pw").value;if(password.length<6)throw new Error("Passwords need at least 6 characters.");const {error}=await sb.auth.updateUser({password});if(error)throw error;$("pw").value="";note("Password changed.")});
+$("atheme").onchange=e=>{$("theme").value=e.target.value;setTheme(e.target.value)};
+$("astats").onclick=act(showStats);
+$("whoami3").onclick=()=>$("menu").click();$("acancel").onclick=()=>picking(false);
+$("anewg").onclick=()=>friends.some(f=>f.kind=="friend")?picking(true):page("afr");
 $("af").onsubmit=act(()=>passwordSignIn(false));$("anew").onclick=act(()=>passwordSignIn(true));
 $("ag").onclick=act(async()=>{try{sessionStorage.krikGoogle="1"}catch(e){}const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error});
 $("anf").onsubmit=act(async()=>{await rpc("krik_claim_username",{name:typed("an")});await signedIn()});
@@ -750,10 +789,13 @@ if(names.length<1||names.length>3)throw new Error("Tick 1 to 3 friends.");
 const id=await rpc("krik_new_game",{opponents:names,state:deal(names.length+1)});await openGame(id)});
 $("alink").onclick=()=>copy("Add me on KRIK: "+SITE()+"?friend="+myName,$("alink"));
 $("asignout").onclick=act(async()=>{await sb.auth.signOut();signedOut()});
+for(const [id,kind] of [["bd","daily"],["bl","local"],["bh","room"],["bj","room"]])$(id).addEventListener("click",()=>log(kind));
+async function restore(){let signed=false;try{signed=!!localStorage["krik-auth"]}catch(e){}if(!signed||setupProblem())return;
+try{await accountClient();const {data}=await sb.auth.getSession();if(!data.session||myName)return;myName=await rpc("krik_me")||"";if(!myName)return;badge();log("visit");games=await rpc("krik_my_games")||[];badge()}catch(e){}}
 function accountBoot(){if(inClaude()){$("ba").hidden=true;return}
 const f=(new URLSearchParams(location.search).get("friend")||"").toLowerCase();let google=false;
 try{if(NAME.test(f))sessionStorage.krikFriend=f;google=!!sessionStorage.krikGoogle;delete sessionStorage.krikGoogle}catch(e){}
-if(f||google)openAccount()}
+if(f||google)openAccount();else restore()}
 
 const oldHost=store(sessionStorage,"krikHost"),oldGuest=store(sessionStorage,"krikGuest");
 playLocal();home();
