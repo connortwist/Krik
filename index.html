@@ -186,13 +186,16 @@ header{margin-bottom:14px}
 #acct .group .item.rank{align-items:center}#acct .group .item.rank.me{background:#d98a2426}
 .rank i{flex:none;width:26px;text-align:center;font:700 20px Georgia,serif;color:#fcd9a0}#acct .group .item.rank .ava{width:42px;height:42px;font-size:20px}
 #acct .item.rank strong{font:700 18px Georgia,serif;color:#fcd9a0;white-space:nowrap}
+#tleft{margin-top:8px;font-size:13px;opacity:.75}
+.pl.gone{opacity:.4;text-decoration:line-through}
+@media(max-width:400px){#atop .logo{gap:2px}#atop .logo i{width:22px;height:22px;font-size:13px;border-radius:5px}#atop button{padding:7px}}
 </style></head><body>
 <header><h1 class="logo" aria-label="KRIK"><i>K</i><i>R</i><i>I</i><i>K</i></h1>
 <select id="n" aria-label="Players"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select>
 <select id="theme" aria-label="Board background"><option value="">Classic board</option><option value="space">Space</option><option value="jungle">Jungle</option><option value="ocean">Ocean</option><option value="desert">Desert</option><option value="snow">Snowy peaks</option></select>
 <button id="menu">&#8962; Menu</button><button id="new">New game</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button><button id="helpb">How to play</button><button id="whoami3" hidden></button></header>
 <main><div id="left"><div id="wrap"><div id="board"></div></div></div>
-<div id="side"><div class="card"><div id="who"></div><div id="players"></div><button id="endg" hidden>End game</button></div>
+<div id="side"><div class="card"><div id="who"></div><div id="players"></div><div id="tleft" hidden></div><button id="endg" hidden>Forfeit game</button></div>
 <div id="dock"><div id="msg" role="status"></div><div id="preview" aria-live="polite"></div><div id="rack"></div>
 <div class="row"><button id="go">Submit word</button></div>
 <div class="row"><button id="undo">&#8630; Undo</button><button id="clr">Clear</button><button id="dir"></button><button id="shuf">Shuffle</button></div>
@@ -370,7 +373,7 @@ end("Player "+p+" played "+text+"."+(S.portals[p].length?" Warp ready next turn.
 
 const mine=()=>mode!="online"||(!!net&&net.seat==me());
 function refill(){S.rack.push(...(S.pendingSwap||[]));S.pendingSwap=null;S.rack.push(...S.bag.splice(0,Math.max(0,10-S.rack.length)));S.hidden=false}
-function end(t){S.turn=(S.turn+1)%S.order.length;S.hidden=true;S.last=t;reset();across=null;cur=null;
+function end(t){const out=S.out||[];do S.turn=(S.turn+1)%S.order.length;while(out.includes(me())&&out.length<S.order.length);S.hidden=true;S.last=t;reset();across=null;cur=null;
 if(mode!="local")refill();if(mode=="daily")t=t.replace("Player 1 ","You ");say(t);draw();if(mode=="online")sync()}
 const isAcross=()=>across??["left","right"].includes(P[me()].goal);
 const playable=i=>!CORNERS[i]&&!(MIDS.includes(i)&&i!=P[me()].start)&&!edge(i)||i==P[me()].start;
@@ -379,7 +382,7 @@ function step(i){const d=isAcross()?1:N,L=line(i,d);let j=i;
 for(let n=0;n<N-1;n++){if(L.wraps)j=ring(j,d,1);else{if(line(j,d).n==N-1)break;j+=d}
 if(open(j))return j;if(!letter(j)&&!(L.wraps&&rim(j,d)))break}return null}
 function draw(){
-$("chat").hidden=mode!="online";$("endg").hidden=!(net&&net.saved)||!!S.over;
+$("chat").hidden=mode!="online";$("endg").hidden=!(net&&net.saved)||!!S.over||(S.out||[]).includes(net.seat);$("tleft").hidden=$("endg").hidden;
 const p=me(),b=$("board");b.innerHTML="";b.style.width=zoom+"%";b.style.gridTemplateColumns="repeat("+N+",1fr)";b.style.setProperty("--f",57/N+"cqw");
 document.documentElement.style.setProperty("--pc",P[p].col);
 const first=!S.words.some(w=>w.by==p),warp=S.portals[p].some(j=>!used(j));
@@ -399,8 +402,8 @@ else if(w)e.style.boxShadow="inset 0 -.45cqw "+P[w.by].col;
 const lw=S.words[S.words.length-1];if(lw&&lw.cells.includes(i))e.className+=" last";
 e.onclick=()=>tap(i);e.dataset.i=i;if(x)e.onpointerdown=v=>drag(v,pend.find(q=>q.i==i).k,i);b.appendChild(e)}
 $("who").innerHTML=label(S.over)||'<b style="color:'+P[p].col+'">'+nm(p)+"'s turn</b><br>Reach the "+P[p].goal+" edge \u00b7 "+S.bag.length+" tiles in bag"+(warp?"<br>\u2726 Warp ready: build from a blue letter":"");
-$("players").innerHTML=S.order.map(q=>'<div class="pl'+(q==p?" on":"")+'" style="--c:'+P[q].col+'"><b>'+nm(q)+"</b></div>").join("");
-$("log").innerHTML=(S.log||[]).map(m=>'<li><b style="color:'+P[m.p].col+'">P'+m.p+"</b> "+m.t+(mode=="daily"&&Number.isInteger(m.n)?" (+"+m.n+")":"")+"</li>").join("")||"<li>Nothing yet</li>";
+$("players").innerHTML=S.order.map(q=>'<div class="pl'+(q==p?" on":"")+((S.out||[]).includes(q)?" gone":"")+'" style="--c:'+P[q].col+'"><b>'+nm(q)+"</b></div>").join("");
+$("log").innerHTML=(S.log||[]).map(m=>'<li><b style="color:'+P[m.p].col+'">'+(net&&net.saved?nm(m.p):"P"+m.p)+"</b> "+m.t+(mode=="daily"&&Number.isInteger(m.n)?" (+"+m.n+")":"")+"</li>").join("")||"<li>Nothing yet</li>";
 const r=$("rack");r.innerHTML="";
 S.rack.forEach((l,k)=>{const e=document.createElement("button");e.textContent=l;if(mode=="daily")e.dataset.v=VAL[l];e.disabled=mode!="daily"&&pend.some(q=>q.k==k);if(mode=="daily"&&(S.scored||"").includes(l))e.classList.add("had");
 if(swapping?marks.has(k):sel==k)e.classList.add("s");
@@ -491,7 +494,7 @@ $("pass").onclick=()=>{if(S.over||!mine())return;
 if(mode=="daily")ask("Give up on today's puzzle? Your streak resets.",()=>{S.over="You gave up.";record(false);reset();cur=null;draw()});
 else ask("Pass your turn?",pass)};
 function pass(){S.passes++;
-if(!S.bag.length&&S.passes>=S.order.length){S.over="Draw: nobody could move.";reset();draw();if(mode=="online")sync();return}
+if(!S.bag.length&&S.passes>=S.order.length-(S.out||[]).length){S.over="Draw: nobody could move.";reset();draw();if(mode=="online")sync();return}
 end("Player "+me()+" passed.")}
 $("ready").onclick=()=>{refill();draw()};
 
@@ -619,8 +622,8 @@ function leave(){const n=net;net=null;chatClear();if(!n)return;if(n.peer)n.peer.
 function lobby(title,text){$("home").hidden=true;$("lobby").hidden=false;$("lt").textContent=title;$("lp").textContent=text;$("copy").hidden=$("lstart").hidden=true}
 const good=t=>{const L=x=>typeof x=="string"&&/^[A-Z]$/.test(x),ints=a=>Array.isArray(a)&&a.every(Number.isInteger),who=p=>[1,2,3,4].includes(p);
 try{return t.board.length==441&&t.board.every(x=>x===""||L(x))&&t.rack.every(L)&&t.bag.every(L)&&t.order.every(who)&&Number.isInteger(t.turn)&&t.turn>=0&&t.turn<t.order.length
-&&t.words.every(w=>who(w.by)&&ints(w.cells)&&ints(w.access))&&[1,2,3,4].every(p=>ints(t.portals[p]))&&(t.log||[]).every(m=>who(m.p)&&/^[A-Z, ]*$/.test(m.t))
-&&/^(Player [1-4] wins with [A-Z]+!|Draw: nobody could move\.|[a-z0-9_]{3,16} ended the game\.)?$/.test(t.over)}catch(e){return false}};
+&&t.words.every(w=>who(w.by)&&ints(w.cells)&&ints(w.access))&&[1,2,3,4].every(p=>ints(t.portals[p]))&&(t.out===undefined||t.out.every(who))&&(t.log||[]).every(m=>who(m.p)&&(m.q?/^(forfeited|ran out of time)$/:/^[A-Z, ]*$/).test(m.t))
+&&/^(Player [1-4] wins with [A-Z]+!|Draw: nobody could move\.|[a-z0-9_]{3,16} ended the game\.|Player [1-4] wins (by forfeit|on time)\.|[a-z0-9_]{3,16} (forfeited|ran out of time)\.)?$/.test(t.over)}catch(e){return false}};
 // ---- room chat
 let unread=0;
 const cleanMsg=m=>m&&[1,2,3,4].includes(m.p)&&typeof m.text=="string"?{p:m.p,text:m.text.slice(0,200)}:null;
@@ -755,7 +758,7 @@ b=dot(470,110,36,"#fdf6d8")+peak(140,220,230,"#56709c")+peak(440,190,260,"#46608
 +many(110,()=>dot(R(0,600),R(0,600),R(10,30)/10,"#fff",R(5,9)/10))}
 return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="none"><defs>'+d+'</defs><rect width="600" height="600" fill="url(#g)"/>'+b+'</svg>')+'")'}
 const FRAMES={"":"",space:"#1a1440",jungle:"#173f20",ocean:"#0c3a63",desert:"#7a3d1a",snow:"#2c4570"};
-function setTheme(v){if(!Object.prototype.hasOwnProperty.call(FRAMES,v))v="";const e=$("board");e.classList.toggle("themed",!!v);e.style.backgroundImage=v?scene(v):"";$("wrap").style.background=FRAMES[v];$("theme").value=v;try{localStorage.krikTheme=v}catch(x){}}
+function setTheme(v){if(!Object.prototype.hasOwnProperty.call(FRAMES,v))v="";const e=$("board");e.classList.toggle("themed",!!v);e.style.backgroundImage=v?scene(v):"";$("wrap").style.background=v?FRAMES[v]:"";$("theme").value=v;try{localStorage.krikTheme=v}catch(x){}}
 $("theme").onchange=e=>{setTheme(e.target.value);e.target.blur()};
 {let v="";try{v=localStorage.krikTheme||""}catch(x){}setTheme(v)}
 // ---- accounts, friends and saved games (website only; data lives in your Supabase project)
@@ -806,9 +809,12 @@ if(winner){const k=g.seats.indexOf(+winner[1]);return k==g.me?"You won!":g.names
 if(g.over)return g.over;
 const m=g.last;if(!m||typeof m.t!="string")return"New game";
 const k=g.seats.indexOf(m.p),who=k==g.me?"You played ":(g.names.length>2?g.names[k]+" played ":"Played ");
+if(m.q)return(k==g.me?"You ":g.names[k]+" ")+m.t.slice(0,60);
 return who+m.t.slice(0,60)+(Number.isInteger(m.n)&&m.n>0?" for "+m.n+" points":"")}
+ // time left before the 7-day limit ends a game
+const timeLeft=t=>{const h=Math.max(1,Math.ceil((new Date(t).getTime()+7*864e5-Date.now())/36e5));return h<48?h+(h==1?" hour":" hours")+" left":Math.floor(h/24)+" days left"};
 function gameRow(g,cls){const others=g.names.filter((_,k)=>k!=g.me),row=el("button","","item"+(cls=="go"?" turn":"")),info=el("span","","info");row.type="button";
-info.append(el("b",others.join(", ")),lastLine(g),el("small",(g.over?"Finished":cls=="go"?"Your turn":g.names[g.turn]+"\u2019s turn")+" \u2022 Started "+new Date(g.created_at).toLocaleDateString(undefined,{day:"numeric",month:"short"})));
+info.append(el("b",others.join(", ")),lastLine(g),el("small",(g.over?"Finished":cls=="go"?"Your turn":g.names[g.turn]+"\u2019s turn")+" \u2022 "+(g.over?"Started "+new Date(g.created_at).toLocaleDateString(undefined,{day:"numeric",month:"short"}):timeLeft(g.updated_at))));
 row.append(avatar(others[0]),info,el("span",ago(g.updated_at),"when "+cls));row.onclick=act(()=>openGame(g.id));return row}
 function listGames(){const box=$("agames");box.textContent="";
 const section=(title,list,cls,extra)=>{if(!list.length)return;const h=el("h3",title,"sec"),group=el("div","","group");if(extra)h.append(extra);
@@ -840,7 +846,7 @@ const t=setInterval(()=>{if(!document.hidden)savedPull()},4000),back=()=>{if(!do
 document.addEventListener("visibilitychange",back);n.off.push(()=>{clearInterval(t);document.removeEventListener("visibilitychange",back)})}
 function applyGame(d){const n=net;
 if(d.version!=n.version){if(!good(d.state))return;const seats=d.state.order;n.version=d.version;n.seat=seats[d.me];n.names={};d.names.forEach((u,k)=>{if(/^([a-z0-9_]{3,16}|\(deleted\))$/.test(u))n.names[seats[k]]=u});
-S=d.state;delete S.seen;reset();cur=null;across=null;say(S.over||S.last||"");draw()}
+S=d.state;delete S.seen;$("tleft").textContent=S.over?"":timeLeft(d.updated_at)+" to make this move, or that player is out.";reset();cur=null;across=null;say(S.over||S.last||"");draw()}
 let added=false;for(const m of d.chat){if(m.n<=n.last)continue;chatLine({p:S.order[m.k],text:m.text},!n.last&&!added);n.last=m.n;added=true}}
 async function savedPull(){const n=net;if(!n||!n.saved||n.busy)return;n.busy=true;
 try{const d=await rpc("krik_game",{game_id:n.id});if(net===n){if(d)applyGame(d);else openAccount()}}catch(e){}n.busy=false}
@@ -877,7 +883,7 @@ $("atheme").innerHTML=$("theme").innerHTML;$("atheme").value=$("theme").value}
 const KEYS_={stats:"krikStats2",daily:"krikDaily6",local:"krik",theme:"krikTheme"};
 const disk=(k,v)=>{try{if(v===undefined)return localStorage[k]||"";if(v)localStorage[k]=v;else delete localStorage[k]}catch(e){return""}};
 const parse=t=>{try{return JSON.parse(t)}catch(e){return null}};
-const snapshot=()=>{const o={};for(const k in KEYS_)o[k]=disk(KEYS_[k]);o.localAt=+disk("krikLocalAt")||0;return o};
+const snapshot=()=>{const o={};for(const k in KEYS_)o[k]=disk(KEYS_[k]);o.localAt=+disk("krikLocalAt")||0;o.themeAt=+disk("krikThemeAt")||0;return o};
 // keeps whichever side is further along, so an older phone can't undo newer progress
 function mergeSaves(a,b){const out={};
 const s=parse(a.stats),t=parse(b.stats);
@@ -886,14 +892,15 @@ out.stats=JSON.stringify(Object.assign({},newer,{best:Math.max(s.best||0,t.best|
 const far=x=>{const d=parse(x);return d&&d.S?d.day*1000+(d.S.over?900:Math.min(899,d.S.turns||0)):-1};
 out.daily=far(b.daily)>far(a.daily)?b.daily:a.daily||b.daily||"";
 const useB=!a.local||b.local&&(b.localAt||0)>(a.localAt||0);out.local=(useB?b.local:a.local)||"";out.localAt=(useB?b.localAt:a.localAt)||0;
-out.theme=b.theme||a.theme||"";return out}
+// the most recent pick wins, including a switch back to the classic board
+const useT=(b.themeAt||0)>(a.themeAt||0)||!a.themeAt&&!a.theme;out.theme=(useT?b.theme:a.theme)||"";out.themeAt=(useT?b.themeAt:a.themeAt)||0;return out}
 let owner="",sent="",syncing=null,lastLocal=disk("krik");
 function syncSaves(){if(syncing)return syncing;return syncing=(async()=>{
 const {data}=await sb.auth.getSession(),id=data.session&&data.session.user.id;if(!id||!myName)return;
 const theirs=await rpc("krik_load")||{},had=disk("krikOwner"),before=snapshot();
 // someone else's progress on a shared device is never mixed into this account
 const merged=mergeSaves(had&&had!=id?{}:before,theirs);
-for(const k in KEYS_)disk(KEYS_[k],merged[k]);disk("krikLocalAt",String(merged.localAt||""));disk("krikOwner",id);owner=id;lastLocal=merged.local;
+for(const k in KEYS_)disk(KEYS_[k],merged[k]);disk("krikLocalAt",String(merged.localAt||""));disk("krikThemeAt",String(merged.themeAt||""));disk("krikOwner",id);owner=id;lastLocal=merged.local;
 if(merged.theme!=before.theme){setTheme(merged.theme);$("theme").value=merged.theme}
 const covered=!$("home").hidden||!$("acct").hidden||!$("lobby").hidden;
 if(mode=="daily"&&merged.daily!=before.daily&&!covered)playDaily();
@@ -904,13 +911,15 @@ if(d&&d.S&&/^Player /.test(d.S.over||"")&&d.day>=today()-1)await rpc("krik_score
 const text=JSON.stringify(merged);if(text!=JSON.stringify(theirs))await rpc("krik_store",{data:merged});sent=JSON.stringify(snapshot())})().finally(()=>syncing=null)}
 function watchSaves(){if(disk("krik")!=lastLocal){lastLocal=disk("krik");disk("krikLocalAt",String(Date.now()))}
 if(sb&&myName&&owner&&JSON.stringify(snapshot())!=sent)syncSaves().catch(()=>{})}
+const themePicked=()=>disk("krikThemeAt",String(Date.now()));
+for(const id of ["theme","atheme"])$(id).addEventListener("change",themePicked);
 setInterval(watchSaves,3000);
 document.addEventListener("visibilitychange",()=>{if(sb&&myName&&owner){if(document.hidden)watchSaves();else syncSaves().catch(()=>{})}});
 // save one last time, then clear this device so the next person starts clean
 async function signOut(){watchSaves();if(syncing)await syncing.catch(()=>{});
 try{await syncSaves()}catch(e){if(!/isn't set up/.test(e.message))throw new Error("Couldn't save your progress, so you're still signed in. Try again.")}
 const saved=!!owner;myName="";owner="";await sb.auth.signOut();
-if(saved){for(const k of [...Object.values(KEYS_),"krikOwner","krikLocalAt"])disk(k,"");lastLocal="";setTheme("");$("theme").value="";playLocal();$("home").hidden=true;$("acct").hidden=false}
+if(saved){for(const k of [...Object.values(KEYS_),"krikOwner","krikLocalAt","krikThemeAt"])disk(k,"");lastLocal="";setTheme("");$("theme").value="";playLocal();$("home").hidden=true;$("acct").hidden=false}
 signedOut()}
 const typed=id=>{const v=$(id).value.trim().toLowerCase();if(!NAME.test(v))throw new Error("Usernames are 3 to 16 letters, numbers or _.");return v};
 async function passwordSignIn(create){const name=typed("au"),password=$("ap").value,email=create?name+"."+rid().toLowerCase()+MAILBOX:await addressFor(name);
@@ -924,7 +933,7 @@ $("ba").onclick=openAccount;$("aback").onclick=()=>{if(!$("ain").hidden&&at=="ad
 $("afbtn").onclick=()=>page("afr");
 $("agear").onclick=act(openSettings);$("abars").onclick=act(showRecord);
 $("aplus").onclick=()=>$("anewg").click();
-$("endg").onclick=()=>{if(!net||!net.saved||S.over)return;const id=net.id;ask("End this game for everyone?",()=>rpc("krik_end_game",{game_id:id}).then(savedPull).catch(e=>say(e.message)))};
+$("endg").onclick=()=>{if(!net||!net.saved||S.over)return;const id=net.id;ask(S.order.length-(S.out||[]).length>2?"Forfeit this game? You take a loss and the others keep playing.":"Forfeit this game? Your friend wins.",()=>rpc("krik_forfeit",{game_id:id}).then(savedPull).catch(e=>say(e.message)))};
 $("hlb").onclick=$("wlb").onclick=toBoard;$("albbtn").onclick=act(showBoard);
 $("whoami2").onclick=()=>{wantSettings=true;openAccount()};
 $("renf").onsubmit=act(async()=>{const name=typed("ren");if(name==myName)return note("That\u2019s already your name.");myName=await rpc("krik_rename",{name});badge();await refresh();note("You\u2019re now "+myName+".")});
