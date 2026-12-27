@@ -181,6 +181,11 @@ header{margin-bottom:14px}
 .msg p{box-shadow:0 3px 8px #0006}
 #acct input:not([type=checkbox]),#chatin,#code{background:#fff8e4;color:#2a1810;box-shadow:inset 0 2px 4px #0005}
 #acct>.box{position:relative;z-index:1}#acct>.deco i{opacity:.16}
+#hlb,#albbtn{background-color:#6b3f1f;width:min(320px,90vw)}#albbtn{width:100%;font-size:16px;padding:13px}
+#alb{display:flex;flex-direction:column;gap:12px}.tabs{display:flex;gap:6px}.tabs button{flex:1;background-color:#2d1c14;padding:10px 4px}.tabs button.on{background-color:#d98a24;color:#241005;text-shadow:none}
+#acct .group .item.rank{align-items:center}#acct .group .item.rank.me{background:#d98a2426}
+.rank i{flex:none;width:26px;text-align:center;font:700 20px Georgia,serif;color:#fcd9a0}#acct .group .item.rank .ava{width:42px;height:42px;font-size:20px}
+#acct .item.rank strong{font:700 18px Georgia,serif;color:#fcd9a0;white-space:nowrap}
 </style></head><body>
 <header><h1 class="logo" aria-label="KRIK"><i>K</i><i>R</i><i>I</i><i>K</i></h1>
 <select id="n" aria-label="Players"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select>
@@ -205,6 +210,7 @@ header{margin-bottom:14px}
 <p id="tag">Race your words across the board</p>
 <button id="ba" class="big" style="background:#15803d">Play with friends<b id="bturn" hidden></b><small>Your saved games</small></button>
 <button id="bd" class="big">Daily puzzle<small id="dinfo"></small></button>
+<button id="hlb">🏆 Friends leaderboard</button>
 <details><summary>More ways to play</summary>
 <button id="bl" class="big">Play on one device<small>Pass it around, 2 to 4 players</small></button>
 <div class="card join"><b>Play online with friends</b>
@@ -217,7 +223,7 @@ header{margin-bottom:14px}
 <form id="af"><input id="au" placeholder="Username" autocomplete="username" autocapitalize="none" maxlength="16" aria-label="Username"><input id="ap" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password"><button class="main">Sign in</button><button type="button" id="anew" class="plain">New here? Create account</button></form><p class="empty">The game keeps your username and when you play, so the owner can see what gets used.</p></div>
 <form id="anf" hidden><input id="an" placeholder="Choose a username" autocapitalize="none" maxlength="16" aria-label="Choose a username"><button class="main">Save username</button></form>
 <div id="ain" hidden>
-<div id="amain">
+<div id="amain"><button id="albbtn" type="button">🏆 Daily leaderboard</button>
 <button id="anewg" class="main">+ New game</button>
 <div id="apickbox" hidden><h3>Who are you playing?</h3><div id="apick"></div><button id="astart" class="main">Start game</button><button id="acancel" class="plain">Cancel</button></div>
 <div id="agames"></div></div>
@@ -228,14 +234,14 @@ header{margin-bottom:14px}
 <form id="pwf"><h3>Password</h3><input id="pw" type="password" autocomplete="new-password" placeholder="New password (6+ characters)" aria-label="New password"><button>Change password</button></form>
 <h3>Board background</h3><select id="atheme" aria-label="Board background"></select>
 <button id="astats" class="quiet" hidden>Owner dashboard</button><button id="asignout" class="plain">Sign out</button></div>
-<div id="adash" hidden></div>
+<div id="alb" hidden></div><div id="adash" hidden></div>
 </div></div></div>
 <div id="chatview" class="over" hidden><div id="chathead"><button id="chatback" aria-label="Back to the game">&#8249;</button><span id="chatava" class="ava"></span><b id="chattitle"></b></div>
 <div id="chatlog" role="log" aria-live="polite"></div>
 <form id="chatf"><input id="chatin" maxlength="200" placeholder="Message" autocomplete="off" aria-label="Chat message"><button>Send</button></form></div>
 <div id="lobby" class="over" hidden><h2 id="lt"></h2><p id="lp" role="status"></p><button id="copy">Copy invite link</button><button id="lstart">Start game</button><button id="lback">Back</button></div>
 <div id="cover" class="over" hidden><h2 id="next"></h2><div id="recap"></div><button id="ready">Show tiles</button><button id="quit">New game</button></div>
-<div id="win" class="over" hidden><h2 id="wint"></h2><p id="answer"></p><div id="stats"></div><p id="count"></p><button id="again">Play again</button><button id="share">Share result</button><button id="wmenu">Menu</button><textarea id="sharebox" rows="16" cols="28" readonly hidden></textarea><button id="look">See the board</button></div>
+<div id="win" class="over" hidden><h2 id="wint"></h2><p id="answer"></p><div id="stats"></div><p id="count"></p><button id="again">Play again</button><button id="share">Share result</button><button id="wlb" hidden>🏆 Friends leaderboard</button><button id="wmenu">Menu</button><textarea id="sharebox" rows="16" cols="28" readonly hidden></textarea><button id="look">See the board</button></div>
 <div id="ask" class="over" hidden><h2 id="askt"></h2><button id="yes">Yes</button><button id="no">Cancel</button></div>
 <div id="help" class="over" hidden><div class="box"><h2>How to play</h2>
 <p><b>Goal:</b> build words from your flashing start square to the outlined edge across the board.</p>
@@ -413,7 +419,7 @@ $("swap").textContent=swapping?"Confirm swap":"Swap";
 $("swap").disabled=!!S.over||!S.bag.length;$("pass").disabled=$("shuf").disabled=!!S.over;
 $("cover").hidden=!S.hidden||!!S.over;$("next").textContent="Pass to Player "+p;$("recap").textContent=S.last||"";
 $("win").hidden=!S.over||S.seen;$("wint").textContent=label(S.over);
-const daily=mode=="daily",online=mode=="online";
+const daily=mode=="daily",online=mode=="online";$("wlb").hidden=!daily||inClaude();
 for(const id of ["n","new","quit"])$(id).hidden=mode!="local";
 $("players").hidden=daily;$("again").hidden=daily||(online&&!(net&&net.host));$("share").hidden=!daily;
 $("pass").hidden=$("shuf").hidden=$("swap").hidden=daily;$("rack").classList.toggle("keys",daily);
@@ -763,7 +769,7 @@ const note=t=>$("am").textContent=t||"";
 const view=(title,part)=>{$("at").textContent=title;for(const id of ["aout","anf","ain"])$(id).hidden=id!=part;if(part!="ain"){for(const id of ["afbtn","agear","abars","aplus"])$(id).hidden=true;$("atitle").hidden=false}};
 // signed-in pages: games (default), friends, settings, your stats and the owner's dashboard
 let at="amain",isOwner=false;
-const TITLES={amain:"",afr:"Friends",aset:"Settings",arec:"Your stats",adash:"Owner dashboard"};
+const TITLES={amain:"",afr:"Friends",aset:"Settings",arec:"Your stats",adash:"Owner dashboard",alb:"Daily leaderboard"};
 function page(p){at=p;for(const id in TITLES)$(id).hidden=id!=p;picking(false);note("");
 for(const id of ["afbtn","agear","abars","aplus"])$(id).hidden=p!="amain";
 $("atitle").hidden=p!="amain";$("at").textContent=TITLES[p]}
@@ -780,11 +786,11 @@ const n=games.filter(g=>!g.over&&g.turn==g.me).length;$("bturn").textContent=n;$
 const log=kind=>{if(sb&&myName)rpc("krik_log",{kind}).catch(()=>{})};
 async function passwordUser(){const {data}=await sb.auth.getSession();return !!(data.session&&String(data.session.user.email).endsWith(MAILBOX))}
 // runs one button's work, showing any problem and ignoring double taps
-let working=false,wantSettings=false;
+let working=false,wantSettings=false,wantBoard=false,boardSpan="day";
 const act=fn=>async e=>{if(e)e.preventDefault();if(working)return;working=true;note("");try{await fn()}catch(x){note(x.message||"Something went wrong. Try again.")}working=false};
 function openAccount(){playLocal();$("home").hidden=true;$("acct").hidden=false;view("My games",null);note("Loading\u2026");
 clearInterval(listTimer);listTimer=setInterval(()=>{if($("acct").hidden)return clearInterval(listTimer);if(myName&&!$("ain").hidden&&!document.hidden&&!working)refresh().catch(()=>{})},8000);
-(async()=>{try{await accountClient();const {data}=await sb.auth.getSession();note("");if(data.session){await signedIn();if(wantSettings&&myName)await openSettings()}else signedOut();wantSettings=false}catch(x){note(x.message)}})()}
+(async()=>{try{await accountClient();const {data}=await sb.auth.getSession();note("");if(data.session){await signedIn();if(wantSettings&&myName)await openSettings();if(wantBoard&&myName){wantBoard=false;await showBoard()}}else signedOut();wantSettings=false}catch(x){note(x.message)}})()}
 function signedOut(){myName="";isOwner=false;games=[];badge();view("Sign in","aout");
 const c=window.KRIK_SUPABASE;fetch(c.url.trim().replace(/\/$/,"")+"/auth/v1/settings",{headers:{apikey:c.key.trim()}}).then(r=>r.json()).then(s=>$("ag").hidden=!(s.external&&s.external.google)).catch(()=>{})}
 async function signedIn(){myName=await rpc("krik_me")||"";if(!myName)return view("Pick your username","anf");
@@ -851,6 +857,20 @@ box.append(el("h3","What gets used (last 7 days)"));const names={visit:"Opened t
 for(const k in names){const row=el("div","","item");row.append(el("span",names[k]),el("b",String(s.used[k]||0)));box.append(row)}
 box.append(el("h3","Players"));const day=t=>t?new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"}):"never";
 for(const u of s.list){const row=el("div","","item"),info=el("span",u.username);info.append(el("small","Joined "+day(u.joined)+" \u00b7 last seen "+day(u.seen)+" \u00b7 "+u.games+" games \u00b7 "+u.moves+" moves"));row.append(info);box.append(row)}}
+// daily puzzle points for you and your friends: today, this week (from Monday) and this month
+async function showBoard(){page("alb");const box=$("alb"),want=boardSpan,now=new Date(),last=today();
+const first=want=="day"?last:want=="week"?last-(now.getDay()+6)%7:last-now.getDate()+1;
+await syncSaves().catch(()=>{});const rows=await rpc("krik_leaderboard",{first_day:first,last_day:last})||[];if(want!=boardSpan||at!="alb")return;box.textContent="";
+const tabs=el("div","","tabs");for(const [k,label] of [["day","Today"],["week","This week"],["month","This month"]]){const b=el("button",label,k==boardSpan?"on":"");b.type="button";b.setAttribute("aria-pressed",k==boardSpan);b.onclick=act(()=>{boardSpan=k;return showBoard()});tabs.append(b)}
+const group=el("div","","group");let rank=0;
+rows.forEach((r,i)=>{if(!i||r.points!=rows[i-1].points||r.words!=rows[i-1].words)rank=i+1;
+const row=el("div","","item rank"+(r.me?" me":"")),info=el("span","","info"),n=r.words+(r.words==1?" word":" words");
+info.append(el("b",r.username+(r.me?" (you)":"")),el("small",!r.played?(want=="day"?"Not played yet":"No puzzles yet"):want=="day"?"Solved in "+n:r.played+(r.played==1?" puzzle":" puzzles")+" \u00b7 "+n));
+row.append(el("i",r.played?(["\uD83E\uDD47","\uD83E\uDD48","\uD83E\uDD49"][rank-1]||String(rank)):"\u2013"),avatar(r.username),info,el("strong",r.played?r.points+" pts":""));group.append(row)});
+box.append(tabs,group);
+if(rows.length<2)box.append(el("p","Add friends to compete with them.","empty"));
+if(want=="day"&&!rows.some(r=>r.me&&r.played))box.append(btn("Play today\u2019s puzzle",async()=>{$("acct").hidden=true;playDaily();log("daily")}))}
+const toBoard=()=>{wantBoard=true;openAccount()};
 async function openSettings(){page("aset");$("ren").value=myName;$("pw").value="";$("pwf").hidden=!await passwordUser();
 $("atheme").innerHTML=$("theme").innerHTML;$("atheme").value=$("theme").value}
 // ---- progress that follows the account: daily puzzle, streak, one-device game, board background
@@ -879,6 +899,8 @@ const covered=!$("home").hidden||!$("acct").hidden||!$("lobby").hidden;
 if(mode=="daily"&&merged.daily!=before.daily&&!covered)playDaily();
 if(mode=="local"&&merged.local!=before.local&&!covered)playLocal();
 if(!$("home").hidden)home();
+const d=parse(merged.daily);
+if(d&&d.S&&/^Player /.test(d.S.over||"")&&d.day>=today()-1)await rpc("krik_score",{day:d.day,points:d.S.points||0,words:d.S.turns||1}).catch(()=>{});
 const text=JSON.stringify(merged);if(text!=JSON.stringify(theirs))await rpc("krik_store",{data:merged});sent=JSON.stringify(snapshot())})().finally(()=>syncing=null)}
 function watchSaves(){if(disk("krik")!=lastLocal){lastLocal=disk("krik");disk("krikLocalAt",String(Date.now()))}
 if(sb&&myName&&owner&&JSON.stringify(snapshot())!=sent)syncSaves().catch(()=>{})}
@@ -897,12 +919,13 @@ if(create&&!await rpc("krik_username_free",{name}))throw new Error("That usernam
 const {data,error}=await (create?sb.auth.signUp({email,password}):sb.auth.signInWithPassword({email,password}));
 if(error)throw new Error(/invalid login/i.test(error.message)?"Wrong username or password.":/already registered|database error/i.test(error.message)?"That username is taken.":error.message);
 if(!data.session)throw new Error("Turn off \u201cConfirm email\u201d in Supabase (Authentication settings), then try again.");
-$("ap").value="";await signedIn()}
+$("ap").value="";await signedIn();if(wantBoard){wantBoard=false;await showBoard()}}
 $("ba").onclick=openAccount;$("aback").onclick=()=>{if(!$("ain").hidden&&at=="adash")return act(openSettings)();if(!$("ain").hidden&&at!="amain")return page("amain");$("acct").hidden=true;home()};
 $("afbtn").onclick=()=>page("afr");
 $("agear").onclick=act(openSettings);$("abars").onclick=act(showRecord);
 $("aplus").onclick=()=>$("anewg").click();
 $("endg").onclick=()=>{if(!net||!net.saved||S.over)return;const id=net.id;ask("End this game for everyone?",()=>rpc("krik_end_game",{game_id:id}).then(savedPull).catch(e=>say(e.message)))};
+$("hlb").onclick=$("wlb").onclick=toBoard;$("albbtn").onclick=act(showBoard);
 $("whoami2").onclick=()=>{wantSettings=true;openAccount()};
 $("renf").onsubmit=act(async()=>{const name=typed("ren");if(name==myName)return note("That\u2019s already your name.");myName=await rpc("krik_rename",{name});badge();await refresh();note("You\u2019re now "+myName+".")});
 $("pwf").onsubmit=act(async()=>{const password=$("pw").value;if(password.length<6)throw new Error("Passwords need at least 6 characters.");const {error}=await sb.auth.updateUser({password});if(error)throw error;$("pw").value="";note("Password changed.")});
@@ -922,7 +945,7 @@ $("asignout").onclick=act(signOut);
 for(const [id,kind] of [["bd","daily"],["bl","local"],["bh","room"],["bj","room"]])$(id).addEventListener("click",()=>log(kind));
 async function restore(){let signed=false;try{signed=!!localStorage["krik-auth"]}catch(e){}if(!signed||setupProblem())return;
 try{await accountClient();const {data}=await sb.auth.getSession();if(!data.session||myName)return;myName=await rpc("krik_me")||"";if(!myName)return;badge();log("visit");await syncSaves().catch(()=>{});games=await rpc("krik_my_games")||[];badge()}catch(e){}}
-function accountBoot(){if(inClaude()){$("ba").hidden=true;return}
+function accountBoot(){if(inClaude()){$("ba").hidden=$("hlb").hidden=true;return}
 const f=(new URLSearchParams(location.search).get("friend")||"").toLowerCase();let google=false;
 try{if(NAME.test(f))sessionStorage.krikFriend=f;google=!!sessionStorage.krikGoogle;delete sessionStorage.krikGoogle}catch(e){}
 if(f||google)openAccount();else restore()}
