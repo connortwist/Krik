@@ -83,15 +83,24 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 #chatf{display:flex;gap:6px}
 #chatin{flex:1;min-width:0;text-align:left;text-transform:none;letter-spacing:normal;font:16px system-ui;padding:9px;border-radius:9px;border:0;background:#f7eed6;color:#2a1810}
 #unread{color:#fde047;font-weight:700}
-#acct .box{width:min(360px,100%);margin:auto;display:flex;flex-direction:column;gap:10px}
-#acct form,#aout,#ain{display:flex;flex-direction:column;gap:8px}
+#acct{background:#1f130e;justify-content:flex-start}
+#acct .box{width:min(380px,100%);margin:0 auto;display:flex;flex-direction:column;gap:14px}
+#atop{display:flex;justify-content:space-between;align-items:center}
+#atop button,#acct .quiet{background:#2d1c14}
+#afbtn b{background:#e11d48;border-radius:9px;padding:0 7px;margin-left:6px}
+#acct h2{margin:6px 0 0}#am{margin:0;color:#fcd9a0}#am:empty{display:none}
+#acct form,#aout,#ain,#amain,#afr,#apickbox,#agames,#adone,#afriends{display:flex;flex-direction:column;gap:8px}
 #acct input:not([type=checkbox]){text-transform:none;flex:none;background:#f7eed6;color:#2a1810}
-#acct h3{margin:10px 0 0;font-size:16px}
-.item{display:flex;gap:6px;align-items:center;justify-content:space-between;background:#2d1c14;border-radius:9px;padding:8px 10px;text-align:left}
-.item span{flex:1;overflow-wrap:anywhere}.item small{display:block;opacity:.75}
-.item.turn{outline:2px solid #4ade80}.item button{padding:7px 10px}
+#acct h3{margin:8px 0 0;font-size:15px;text-align:left;opacity:.8}
+#acct .main{background:#15803d;font-size:17px;padding:14px}
+#acct .plain{background:none;text-decoration:underline;font-weight:400}
+.item{display:flex;gap:8px;align-items:center;background:#2d1c14;border-radius:11px;padding:11px 12px;text-align:left}
+.item span{flex:1;overflow-wrap:anywhere;font-weight:600}.item small{display:block;opacity:.7;font-weight:400}
+.item.turn{outline:2px solid #4ade80}.item.turn small{color:#4ade80;opacity:1}
+.item button{padding:8px 12px}#acct .item .x{background:none;opacity:.6;padding:8px}
+.empty{opacity:.7;margin:8px 0}
 #apick input{flex:none;width:20px;height:20px}
-#apick label{display:flex;gap:8px;align-items:center;justify-content:flex-start;padding:4px 0}
+#apick label{display:flex;gap:10px;align-items:center;background:#2d1c14;border-radius:11px;padding:11px 12px;cursor:pointer}
 </style></head><body>
 <header><h1>KRIK</h1>
 <select id="n" aria-label="Players"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select>
@@ -121,15 +130,20 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 <div class="card join"><b>Play online with friends</b>
 <button id="bh">Create a room</button>
 <div class="row"><input id="code" placeholder="Room code" maxlength="5" autocomplete="off" aria-label="Room code"><button id="bj">Join</button></div></div></div>
-<div id="acct" class="over" hidden><div class="box"><h2 id="at"></h2><p id="am" role="status"></p>
+<div id="acct" class="over" hidden><div class="box">
+<div id="atop"><button id="aback">&#8249; Back</button><button id="afbtn" hidden>Friends<b id="abadge" hidden></b></button></div>
+<h2 id="at"></h2><p id="am" role="status"></p>
 <div id="aout" hidden><button id="ag" hidden>Continue with Google</button>
-<form id="af"><input id="au" placeholder="Username" autocomplete="username" autocapitalize="none" maxlength="16" aria-label="Username"><input id="ap" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password"><button>Sign in</button><button type="button" id="anew">Create account</button></form></div>
-<form id="anf" hidden><input id="an" placeholder="Choose a username" autocapitalize="none" maxlength="16" aria-label="Choose a username"><button>Save username</button></form>
-<div id="ain" hidden><h3>My games</h3><div id="agames"></div>
-<h3>New game</h3><div id="apick"></div><button id="astart">Start game</button>
-<h3>Friends</h3><form id="addf"><input id="addn" placeholder="Friend&#39;s username" autocapitalize="none" autocomplete="off" maxlength="16" aria-label="Friend's username"><button>Add friend</button></form>
-<div id="afriends"></div><button id="alink">Copy my friend link</button><button id="asignout">Sign out</button></div>
-<button id="aback">Back</button></div></div>
+<form id="af"><input id="au" placeholder="Username" autocomplete="username" autocapitalize="none" maxlength="16" aria-label="Username"><input id="ap" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password"><button class="main">Sign in</button><button type="button" id="anew" class="plain">New here? Create account</button></form></div>
+<form id="anf" hidden><input id="an" placeholder="Choose a username" autocapitalize="none" maxlength="16" aria-label="Choose a username"><button class="main">Save username</button></form>
+<div id="ain" hidden>
+<div id="amain"><div id="agames"></div>
+<button id="anewg" class="main">+ New game</button>
+<div id="apickbox" hidden><h3>Who are you playing?</h3><div id="apick"></div><button id="astart" class="main">Start game</button><button id="acancel" class="plain">Cancel</button></div>
+<details id="adonebox" hidden><summary></summary><div id="adone"></div></details></div>
+<div id="afr" hidden><form id="addf"><input id="addn" placeholder="Friend&#39;s username" autocapitalize="none" autocomplete="off" maxlength="16" aria-label="Friend's username"><button>Add friend</button></form>
+<div id="afriends"></div><button id="alink" class="quiet">Copy my friend link</button><button id="asignout" class="plain">Sign out</button></div>
+</div></div></div>
 <div id="lobby" class="over" hidden><h2 id="lt"></h2><p id="lp" role="status"></p><button id="copy">Copy invite link</button><button id="lstart">Start game</button><button id="lback">Back</button></div>
 <div id="cover" class="over" hidden><h2 id="next"></h2><div id="recap"></div><button id="ready">Show tiles</button><button id="quit">New game</button></div>
 <div id="win" class="over" hidden><h2 id="wint"></h2><p id="answer"></p><div id="stats"></div><p id="count"></p><button id="again">Play again</button><button id="share">Share result</button><button id="wmenu">Menu</button><textarea id="sharebox" rows="16" cols="28" readonly hidden></textarea><button id="look">See the board</button></div>
@@ -657,32 +671,38 @@ return sb=sb||window.supabase.createClient(c.url.trim(),c.key.trim(),{auth:{stor
 async function rpc(fn,args){const {data,error}=await sb.rpc(fn,args);if(error){
 if(/find the function|schema cache/i.test(error.message))throw new Error("The database isn't set up yet. Run supabase-setup.sql in Supabase.");throw new Error(error.message)}return data}
 const note=t=>$("am").textContent=t||"";
-const view=(title,part)=>{$("at").textContent=title;for(const id of ["aout","anf","ain"])$(id).hidden=id!=part};
+const view=(title,part)=>{$("at").textContent=title;for(const id of ["aout","anf","ain"])$(id).hidden=id!=part;$("afbtn").hidden=part!="ain"};
+// signed-in screen has two pages: games (the default) and friends, reached from the corner button
+function page(friendsPage){$("afr").hidden=!friendsPage;$("amain").hidden=friendsPage;picking(false);note("");
+$("afbtn").hidden=friendsPage;$("aback").textContent=friendsPage?"\u2039 Games":"\u2039 Back";$("at").textContent=friendsPage?"Friends":"Hi, "+myName}
+function picking(on){$("apickbox").hidden=!on;$("anewg").hidden=on}
 // runs one button's work, showing any problem and ignoring double taps
 let working=false;
 const act=fn=>async e=>{if(e)e.preventDefault();if(working)return;working=true;note("");try{await fn()}catch(x){note(x.message||"Something went wrong. Try again.")}working=false};
-function openAccount(){playLocal();$("home").hidden=true;$("acct").hidden=false;view("My games",null);note("Loading\u2026");
+function openAccount(){playLocal();$("home").hidden=true;$("acct").hidden=false;view("My games",null);$("aback").textContent="\u2039 Back";note("Loading\u2026");
 clearInterval(listTimer);listTimer=setInterval(()=>{if($("acct").hidden)return clearInterval(listTimer);if(myName&&!$("ain").hidden&&!document.hidden&&!working)refresh().catch(()=>{})},8000);
 (async()=>{try{await accountClient();const {data}=await sb.auth.getSession();note("");if(data.session)await signedIn();else signedOut()}catch(x){note(x.message)}})()}
-function signedOut(){myName="";view("Sign in","aout");
+function signedOut(){myName="";$("aback").textContent="\u2039 Back";view("Sign in","aout");
 const c=window.KRIK_SUPABASE;fetch(c.url.trim().replace(/\/$/,"")+"/auth/v1/settings",{headers:{apikey:c.key.trim()}}).then(r=>r.json()).then(s=>$("ag").hidden=!(s.external&&s.external.google)).catch(()=>{})}
 async function signedIn(){myName=await rpc("krik_me")||"";if(!myName)return view("Pick your username","anf");
-view("Hi, "+myName,"ain");note("");await refresh();
+view("Hi, "+myName,"ain");page(false);$("agames").textContent="";$("adonebox").hidden=true;await refresh();
 let f="";try{f=sessionStorage.krikFriend||"";delete sessionStorage.krikFriend}catch(e){}
-if(NAME.test(f)&&f!=myName&&!friends.some(x=>x.username==f)){$("addn").value=f;note("Tap Add friend to connect with "+f+".")}}
+if(NAME.test(f)&&f!=myName&&!friends.some(x=>x.username==f)){page(true);$("addn").value=f;note("Tap Add friend to connect with "+f+".")}}
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 const btn=(text,fn)=>{const b=el("button",text);b.type="button";b.onclick=act(fn);return b};
 async function refresh(){const [f,g]=await Promise.all([rpc("krik_friends_list"),rpc("krik_my_games")]);if(!myName)return;friends=f||[];games=g||[];listGames();listFriends()}
-function listGames(){const box=$("agames");box.textContent="";
+function listGames(){const box=$("agames"),done_=$("adone");box.textContent=done_.textContent="";
 const yours=g=>!g.over&&g.turn==g.me;
-for(const g of [...games].sort((a,b)=>yours(b)-yours(a)||!!a.over-!!b.over)){const row=el("div","","item"+(yours(g)?" turn":"")),info=el("span","vs "+g.names.filter((_,k)=>k!=g.me).join(", "));
+for(const g of [...games].sort((a,b)=>yours(b)-yours(a))){const row=el("div","","item"+(yours(g)?" turn":"")),info=el("span","vs "+g.names.filter((_,k)=>k!=g.me).join(", "));
 const seats=ORDER[g.names.length],winner=/^Player ([1-4])/.exec(g.over);
 info.append(el("small",g.over?(winner?g.names[seats.indexOf(+winner[1])]+g.over.slice(winner[0].length):g.over):yours(g)?"Your turn":g.names[g.turn]+"'s turn"));
-row.append(info,btn(g.over?"View":"Play",()=>openGame(g.id)),btn(g.over?"Delete":"End",()=>new Promise(done=>{const up=$("ask");up.style.zIndex=13;
+const x=btn("\u2715",()=>new Promise(done=>{const up=$("ask");up.style.zIndex=13;
 $("askt").textContent=g.over?"Delete this game?":"End this game for everyone?";up.hidden=false;
-$("yes").onclick=()=>{up.hidden=true;rpc("krik_end_game",{game_id:g.id}).then(refresh).catch(x=>note(x.message)).finally(done)};
-$("no").onclick=()=>{up.hidden=true;done()}})));box.append(row)}
-if(!games.length)box.append(el("p","No games yet. Add a friend, then start one."))}
+$("yes").onclick=()=>{up.hidden=true;rpc("krik_end_game",{game_id:g.id}).then(refresh).catch(e=>note(e.message)).finally(done)};
+$("no").onclick=()=>{up.hidden=true;done()}}));x.className="x";x.setAttribute("aria-label",g.over?"Delete game":"End game");
+row.append(info,btn(g.over?"View":"Play",()=>openGame(g.id)),x);(g.over?done_:box).append(row)}
+if(!box.children.length)box.append(el("p",friends.some(f=>f.kind=="friend")?"No games going.":"Add a friend to start your first game.","empty"));
+$("adonebox").hidden=!done_.children.length;$("adonebox").querySelector("summary").textContent="Finished games ("+done_.children.length+")"}
 function listFriends(){const box=$("afriends");box.textContent="";
 for(const f of friends){const row=el("div","","item"),info=el("span",f.username);
 if(f.kind!="friend")info.append(el("small",f.kind=="incoming"?"Wants to be your friend":"Request sent"));row.append(info);
@@ -691,7 +711,9 @@ row.append(btn(f.kind=="incoming"?"Decline":f.kind=="outgoing"?"Cancel":"Remove"
 // keep ticked boxes when the list refreshes
 const pick=$("apick"),ticked=new Set([...pick.querySelectorAll("input:checked")].map(x=>x.value)),ok=friends.filter(f=>f.kind=="friend");pick.textContent="";
 for(const f of ok){const l=el("label"),c=el("input");c.type="checkbox";c.value=f.username;c.checked=ticked.has(f.username);l.append(c,el("span",f.username));pick.append(l)}
-if(!ok.length)pick.append(el("p","Friends you can play will show here."));$("astart").hidden=!ok.length}
+if(ok.length==1)pick.querySelector("input").checked=true;
+$("anewg").textContent=ok.length?"+ New game":"+ Add a friend";if(!ok.length)picking(false);
+const asks=friends.filter(f=>f.kind=="incoming").length;$("abadge").textContent=asks;$("abadge").hidden=!asks;if(asks&&!ok.length)$("anewg").textContent="See friend request"}
 async function openGame(id){const d=await rpc("krik_game",{game_id:id});if(!d)throw new Error("That game is gone.");
 leave();mode="online";setSize(21);fresh();clearInterval(listTimer);
 const n=net={saved:true,id,version:0,seat:0,names:{},last:0,busy:false,off:[]};applyGame(d);if(!n.version){net=null;throw new Error("That game couldn't be opened.")}
@@ -716,7 +738,9 @@ const {data,error}=await (create?sb.auth.signUp({email,password}):sb.auth.signIn
 if(error)throw new Error(/invalid login/i.test(error.message)?"Wrong username or password.":/already registered|database error/i.test(error.message)?"That username is taken.":error.message);
 if(!data.session)throw new Error("Turn off \u201cConfirm email\u201d in Supabase (Authentication settings), then try again.");
 $("ap").value="";await signedIn()}
-$("ba").onclick=openAccount;$("aback").onclick=()=>{$("acct").hidden=true;home()};
+$("ba").onclick=openAccount;$("aback").onclick=()=>{if(!$("ain").hidden&&!$("afr").hidden)return page(false);$("acct").hidden=true;home()};
+$("afbtn").onclick=()=>page(true);$("acancel").onclick=()=>picking(false);
+$("anewg").onclick=()=>friends.some(f=>f.kind=="friend")?picking(true):page(true);
 $("af").onsubmit=act(()=>passwordSignIn(false));$("anew").onclick=act(()=>passwordSignIn(true));
 $("ag").onclick=act(async()=>{try{sessionStorage.krikGoogle="1"}catch(e){}const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error});
 $("anf").onsubmit=act(async()=>{await rpc("krik_claim_username",{name:typed("an")});await signedIn()});
