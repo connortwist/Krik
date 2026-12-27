@@ -143,11 +143,11 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 #endg{margin-top:8px;background:none;text-decoration:underline;font-weight:400;padding:4px}
 #home{gap:14px;overflow-x:hidden;background:radial-gradient(ellipse 80% 45% at 50% 24%,#f59e0b4d,transparent 70%),radial-gradient(ellipse at 50% 110%,#e11d4833,transparent 60%),
 repeating-linear-gradient(0deg,transparent 0 43px,#f3e4c30d 43px 44px),repeating-linear-gradient(90deg,transparent 0 43px,#f3e4c30d 43px 44px),linear-gradient(160deg,#4a2414,#24120b 55%,#160b07)}
-#home>*:not(#deco,#whoami2){position:relative;z-index:1}
-#deco{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-#deco i,#home h1 i{display:flex;align-items:center;justify-content:center;font:800 calc(var(--s)*.56) Georgia,serif;font-style:normal;width:var(--s);height:var(--s);border-radius:20%;color:#3a2010;
+#home>*:not(.deco,#whoami2){position:relative;z-index:1}
+.deco{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.deco i,#home h1 i{display:flex;align-items:center;justify-content:center;font:800 calc(var(--s)*.56) Georgia,serif;font-style:normal;width:var(--s);height:var(--s);border-radius:20%;color:#3a2010;
 background:linear-gradient(150deg,#fff8e4,#e6c98e);box-shadow:inset 2px 2px 0 #fff,0 calc(var(--s)*.12) 0 #9c7742,0 calc(var(--s)*.22) calc(var(--s)*.3) #000a;transform:rotate(var(--r))}
-#deco i{position:absolute;opacity:.5;animation:bob 6s ease-in-out var(--d) infinite}
+.deco i{position:absolute;opacity:.5;animation:bob 6s ease-in-out var(--d) infinite}
 @keyframes bob{50%{transform:translateY(-12px) rotate(calc(var(--r) + 6deg))}}
 #home h1{display:flex;gap:8px;margin:0;letter-spacing:0}
 #home h1 i{--s:min(70px,18vw);opacity:1;text-shadow:0 1px 0 #fff8;animation:drop .5s cubic-bezier(.2,1.6,.4,1) var(--d) backwards}
@@ -157,9 +157,32 @@ background:linear-gradient(150deg,#fff8e4,#e6c98e);box-shadow:inset 2px 2px 0 #f
 #home .big{border-radius:16px;box-shadow:inset 0 1px 0 #fff5,0 5px 0 #0007,0 10px 24px #0008;text-shadow:0 1px 2px #0008}
 #ba.big{background:linear-gradient(180deg,#22a853,#12662f)!important}
 #bd.big{background:linear-gradient(180deg,#d0852f,#8f4f14)}
-#home summary{color:#fcd9a0}@media(prefers-reduced-motion:reduce){#deco i,#home h1 i{animation:none}}
+#home summary{color:#fcd9a0}@media(prefers-reduced-motion:reduce){.deco i,#home h1 i{animation:none}}
+/* one look for every screen: the home screen's wood, glow, tiles and raised buttons */
+:root{--wood:radial-gradient(ellipse 80% 45% at 50% 0%,#f59e0b3d,transparent 70%),radial-gradient(ellipse at 50% 110%,#e11d482b,transparent 60%),repeating-linear-gradient(0deg,transparent 0 43px,#f3e4c30a 43px 44px),repeating-linear-gradient(90deg,transparent 0 43px,#f3e4c30a 43px 44px),linear-gradient(160deg,#4a2414,#24120b 55%,#160b07);
+--panel:linear-gradient(180deg,#43261aeb,#2a170feb);--edge:1px solid #f3c77a2e}
+body{background:#1f130e;min-height:100vh}body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wood)}
+.over:not(#home),#acct,#chatview{background:var(--wood),#1f130e}
+button,select{background-image:linear-gradient(180deg,#ffffff26,#0000002e);box-shadow:inset 0 1px 0 #fff4,0 3px 0 #0007,0 5px 10px #0005;text-shadow:0 1px 2px #0007}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 1px 0 #fff4,0 1px 0 #0007}
+#acct .plain,#acct .item .x,#acct h3.sec button,#chathead button,#endg,#acct .group .item{background-image:none!important;box-shadow:none!important}
+#go,#acct .main,#yes{background-color:#1a8a42}
+.card,#dock,.tiles div,#acct .item,#apick label,.group{background:var(--panel);border:var(--edge);box-shadow:0 8px 20px #0007,inset 0 1px 0 #ffffff14}
+#acct .group .item{background:none;border-width:0;border-radius:0}#acct .group .item+.item{border-top:var(--edge)}
+.pl{background:#160b07b3}
+#dock{background:linear-gradient(180deg,#43261a,#2a170f)}
+#wrap{background:linear-gradient(145deg,#8a4a28,#52281a 45%,#6e381f);border:1px solid #f3c77a40;box-shadow:inset 0 1px 0 #ffffff30,0 6px 0 #2a130b,0 18px 34px #000b}
+header{margin-bottom:14px}
+.logo{display:flex;gap:4px;margin:0 8px 0 0;letter-spacing:0}
+.logo i{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;font:800 18px Georgia,serif;font-style:normal;color:#3a2010;text-shadow:0 1px 0 #fff8;background:linear-gradient(150deg,#fff8e4,#e6c98e);box-shadow:inset 1px 1px 0 #fff,0 3px 0 #9c7742,0 5px 8px #0009}
+.logo i:nth-child(even){background:linear-gradient(150deg,#ffd27a,#d98a24)}
+#who,summary,#acct h2,#acct h3,#chathead b,.over h2{font-family:Georgia,serif;color:#fcd9a0}
+#chathead{background:var(--panel)}
+.msg p{box-shadow:0 3px 8px #0006}
+#acct input:not([type=checkbox]),#chatin,#code{background:#fff8e4;color:#2a1810;box-shadow:inset 0 2px 4px #0005}
+#acct>.box{position:relative;z-index:1}#acct>.deco i{opacity:.16}
 </style></head><body>
-<header><h1>KRIK</h1>
+<header><h1 class="logo" aria-label="KRIK"><i>K</i><i>R</i><i>I</i><i>K</i></h1>
 <select id="n" aria-label="Players"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select>
 <select id="theme" aria-label="Board background"><option value="">Classic board</option><option value="space">Space</option><option value="jungle">Jungle</option><option value="ocean">Ocean</option><option value="desert">Desert</option><option value="snow">Snowy peaks</option></select>
 <button id="menu">&#8962; Menu</button><button id="new">New game</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button><button id="helpb">How to play</button><button id="whoami3" hidden></button></header>
@@ -178,7 +201,7 @@ background:linear-gradient(150deg,#fff8e4,#e6c98e);box-shadow:inset 2px 2px 0 #f
 <p><b>Word Warp:</b> use a letter on a side border (your left or right) in your own half. From your next turn you can start a word on the same letter on a side border in any other quadrant.</p>
 <p>Tap a tile then a square, or drag it. Drag within the tray to reorder.</p><p>Turn: play, swap or pass. If the bag is empty and everyone passes in a row, the game is a draw.</p></details>
 </details></div></main>
-<div id="home" class="over"><button id="whoami2" hidden></button><div id="deco" aria-hidden="true"><i style="left:6%;top:14%;--s:52px;--r:-18deg;--d:-0s">W</i><i style="left:84%;top:11%;--s:44px;--r:14deg;--d:-1.3s">O</i><i style="left:3%;top:46%;--s:38px;--r:12deg;--d:-2.1s">R</i><i style="left:87%;top:40%;--s:56px;--r:-10deg;--d:-0.6s">D</i><i style="left:10%;top:76%;--s:60px;--r:16deg;--d:-1.8s">S</i><i style="left:80%;top:74%;--s:46px;--r:-16deg;--d:-2.6s">Q</i><i style="left:24%;top:89%;--s:36px;--r:-8deg;--d:-0.9s">A</i><i style="left:66%;top:90%;--s:50px;--r:10deg;--d:-1.6s">Z</i><i style="left:20%;top:5%;--s:30px;--r:22deg;--d:-2.3s">E</i><i style="left:68%;top:3%;--s:34px;--r:-24deg;--d:-0.4s">T</i></div><h1 aria-label="KRIK"><i style="--r:-7deg;--d:0s">K</i><i style="--r:5deg;--d:.08s">R</i><i style="--r:-4deg;--d:.16s">I</i><i style="--r:7deg;--d:.24s">K</i></h1>
+<div id="home" class="over"><button id="whoami2" hidden></button><div class="deco" aria-hidden="true"><i style="left:6%;top:14%;--s:52px;--r:-18deg;--d:-0s">W</i><i style="left:84%;top:11%;--s:44px;--r:14deg;--d:-1.3s">O</i><i style="left:3%;top:46%;--s:38px;--r:12deg;--d:-2.1s">R</i><i style="left:87%;top:40%;--s:56px;--r:-10deg;--d:-0.6s">D</i><i style="left:10%;top:76%;--s:60px;--r:16deg;--d:-1.8s">S</i><i style="left:80%;top:74%;--s:46px;--r:-16deg;--d:-2.6s">Q</i><i style="left:24%;top:89%;--s:36px;--r:-8deg;--d:-0.9s">A</i><i style="left:66%;top:90%;--s:50px;--r:10deg;--d:-1.6s">Z</i><i style="left:20%;top:5%;--s:30px;--r:22deg;--d:-2.3s">E</i><i style="left:68%;top:3%;--s:34px;--r:-24deg;--d:-0.4s">T</i></div><h1 aria-label="KRIK"><i style="--r:-7deg;--d:0s">K</i><i style="--r:5deg;--d:.08s">R</i><i style="--r:-4deg;--d:.16s">I</i><i style="--r:7deg;--d:.24s">K</i></h1>
 <p id="tag">Race your words across the board</p>
 <button id="ba" class="big" style="background:#15803d">Play with friends<b id="bturn" hidden></b><small>Your saved games</small></button>
 <button id="bd" class="big">Daily puzzle<small id="dinfo"></small></button>
@@ -188,7 +211,7 @@ background:linear-gradient(150deg,#fff8e4,#e6c98e);box-shadow:inset 2px 2px 0 #f
 <button id="bh">Create a room</button>
 <div class="row"><input id="code" placeholder="Room code" maxlength="5" autocomplete="off" aria-label="Room code"><button id="bj">Join</button></div></div></details></div>
 <div id="acct" class="over" hidden><div class="box">
-<div id="atop"><button id="aback" aria-label="Back">&#8249;</button><span id="atitle">KRIK</span><div><button id="afbtn" hidden aria-label="Friends"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3.2-6 6.5-6s5.9 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M17.5 14.5c2.4.6 3.6 2.4 4 5.5"/></svg><b id="abadge" hidden></b></button><button id="agear" hidden aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button><button id="abars" hidden aria-label="Your stats"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h5v10M9 20V4h6v16M15 20v-7h5v7M3 20h18"/></svg></button><button id="aplus" hidden aria-label="New game"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div></div>
+<div id="atop"><button id="aback" aria-label="Back">&#8249;</button><span id="atitle" class="logo" aria-label="KRIK"><i>K</i><i>R</i><i>I</i><i>K</i></span><div><button id="afbtn" hidden aria-label="Friends"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3.2-6 6.5-6s5.9 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M17.5 14.5c2.4.6 3.6 2.4 4 5.5"/></svg><b id="abadge" hidden></b></button><button id="agear" hidden aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button><button id="abars" hidden aria-label="Your stats"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h5v10M9 20V4h6v16M15 20v-7h5v7M3 20h18"/></svg></button><button id="aplus" hidden aria-label="New game"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div></div>
 <h2 id="at"></h2><p id="am" role="status"></p>
 <div id="aout" hidden><button id="ag" hidden>Continue with Google</button>
 <form id="af"><input id="au" placeholder="Username" autocomplete="username" autocapitalize="none" maxlength="16" aria-label="Username"><input id="ap" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password"><button class="main">Sign in</button><button type="button" id="anew" class="plain">New here? Create account</button></form><p class="empty">The game keeps your username and when you play, so the owner can see what gets used.</p></div>
@@ -903,6 +926,7 @@ function accountBoot(){if(inClaude()){$("ba").hidden=true;return}
 const f=(new URLSearchParams(location.search).get("friend")||"").toLowerCase();let google=false;
 try{if(NAME.test(f))sessionStorage.krikFriend=f;google=!!sessionStorage.krikGoogle;delete sessionStorage.krikGoogle}catch(e){}
 if(f||google)openAccount();else restore()}
+document.getElementById("acct").prepend(document.querySelector("#home .deco").cloneNode(true));
 
 const oldHost=store(sessionStorage,"krikHost"),oldGuest=store(sessionStorage,"krikGuest");
 playLocal();home();
