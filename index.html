@@ -110,20 +110,49 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 .empty{opacity:.7;margin:8px 0}
 #apick input{flex:none;width:20px;height:20px}
 #apick label{display:flex;gap:10px;align-items:center;background:#2d1c14;border-radius:11px;padding:11px 12px;cursor:pointer}
+#acct .box{width:min(440px,100%)}
+#atop{gap:6px}#atop div{gap:2px;margin-left:auto}
+#atop button{display:flex;align-items:center;gap:4px;padding:9px}
+#atitle{font:800 22px Georgia,serif;letter-spacing:.12em}
+#acct h3.sec{display:flex;justify-content:space-between;align-items:center;opacity:1;font-size:17px;font-weight:500;margin-top:12px}
+#acct h3.sec button{background:none;color:#f0b35a;padding:4px}
+.group{background:#2d1c14;border-radius:14px;overflow:hidden}
+.group .item{width:100%;border-radius:0;background:none;gap:12px;padding:14px 12px;color:inherit;font:inherit;align-items:flex-start}
+.group .item+.item{border-top:1px solid #4a3123}
+.group .item.turn{outline:0}
+.ava{flex:none;width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 24px Georgia,serif;color:#fff}
+.group .item .ava{flex:none;width:52px}
+#chatview.duo .msg p b{display:none}
+.group .item .info{font-weight:400;font-size:14px;min-width:0}.group .item .info b{display:block;font-size:18px;font-weight:600}
+.group .item .info small{opacity:.65;font-size:12px;margin-top:2px}.group .item.turn .info small{color:inherit}
+.when{flex:none!important;font-size:12px;font-weight:700;border-radius:7px;padding:3px 8px;background:#8c2230}
+.when.go{background:#15803d}.when.wait{background:#a9641f}
+#chat button{width:100%;margin-bottom:10px}
+#chatview{justify-content:flex-start;align-items:stretch;padding:0;gap:0;background:#1f130e;z-index:11}
+#chathead{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-bottom:1px solid #4a3123}
+#chathead button{background:none;font-size:26px;padding:0 10px}#chathead b{font-size:17px;text-align:left}
+#chathead .ava,.msg .ava{width:36px;height:36px;border-radius:50%;font-size:17px}
+#acct .box,#chatview>*{box-sizing:border-box}
+#chatlog{flex:1;min-height:0;max-height:none;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:12px;overflow-wrap:anywhere;width:min(520px,100%);margin:0 auto}
+#chatlog>:first-child{margin-top:auto}
+.msg{display:flex;gap:8px;align-items:flex-end;text-align:left}.msg p{margin:0;max-width:75%;background:#3a261b;border-radius:18px;padding:10px 15px;font-size:16px}
+.msg p b{display:block;font-size:11px;opacity:.7}.msg.me{justify-content:flex-end}.msg.me p{background:#a9641f}.msg.me b{display:none}
+#chatf{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));width:min(520px,100%);margin:0 auto}
+#chatin{border-radius:99px;padding:11px 16px}
+#at:empty{display:none}
+#endg{margin-top:8px;background:none;text-decoration:underline;font-weight:400;padding:4px}
 </style></head><body>
 <header><h1>KRIK</h1>
 <select id="n" aria-label="Players"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select>
 <select id="theme" aria-label="Board background"><option value="">Classic board</option><option value="space">Space</option><option value="jungle">Jungle</option><option value="ocean">Ocean</option><option value="desert">Desert</option><option value="snow">Snowy peaks</option></select>
 <button id="menu">&#8962; Menu</button><button id="new">New game</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button><button id="helpb">How to play</button><button id="whoami3" hidden></button></header>
 <main><div id="left"><div id="wrap"><div id="board"></div></div></div>
-<div id="side"><div class="card"><div id="who"></div><div id="players"></div></div>
+<div id="side"><div class="card"><div id="who"></div><div id="players"></div><button id="endg" hidden>End game</button></div>
 <div id="dock"><div id="msg" role="status"></div><div id="preview" aria-live="polite"></div><div id="rack"></div>
 <div class="row"><button id="go">Submit word</button></div>
 <div class="row"><button id="undo">&#8630; Undo</button><button id="clr">Clear</button><button id="dir"></button><button id="shuf">Shuffle</button></div>
 <div class="row"><button id="swap">Swap</button><button id="pass">Pass</button></div></div>
-<details class="card" id="chat" open hidden><summary>Chat <span id="unread"></span></summary>
-<div id="chatlog" role="log" aria-live="polite"></div>
-<form id="chatf"><input id="chatin" maxlength="200" placeholder="Message everyone" autocomplete="off" aria-label="Chat message"><button>Send</button></form></details>
+<div id="chat" hidden><button id="chatopen">Chat <span id="unread"></span></button></div>
 <details class="card" open><summary>Words played</summary><ol id="log"></ol></details>
 <details class="card"><summary>Rules</summary>
 <p>Build words from your start square to the far edge. Your first word uses your start square; later words must use your own chain or a warp. Using a letter in another word lets you build from that word too.</p>
@@ -141,16 +170,17 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 <button id="bh">Create a room</button>
 <div class="row"><input id="code" placeholder="Room code" maxlength="5" autocomplete="off" aria-label="Room code"><button id="bj">Join</button></div></div></details></div>
 <div id="acct" class="over" hidden><div class="box">
-<div id="atop"><button id="aback">&#8249; Back</button><div><button id="afbtn" hidden>Friends<b id="abadge" hidden></b></button><button id="whoami" hidden></button></div></div>
+<div id="atop"><button id="aback" aria-label="Back">&#8249;</button><span id="atitle">KRIK</span><div><button id="afbtn" hidden aria-label="Friends"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3.2-6 6.5-6s5.9 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M17.5 14.5c2.4.6 3.6 2.4 4 5.5"/></svg><b id="abadge" hidden></b></button><button id="agear" hidden aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button><button id="abars" hidden aria-label="Your stats"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h5v10M9 20V4h6v16M15 20v-7h5v7M3 20h18"/></svg></button><button id="aplus" hidden aria-label="New game"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div></div>
 <h2 id="at"></h2><p id="am" role="status"></p>
 <div id="aout" hidden><button id="ag" hidden>Continue with Google</button>
 <form id="af"><input id="au" placeholder="Username" autocomplete="username" autocapitalize="none" maxlength="16" aria-label="Username"><input id="ap" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password"><button class="main">Sign in</button><button type="button" id="anew" class="plain">New here? Create account</button></form><p class="empty">The game keeps your username and when you play, so the owner can see what gets used.</p></div>
 <form id="anf" hidden><input id="an" placeholder="Choose a username" autocapitalize="none" maxlength="16" aria-label="Choose a username"><button class="main">Save username</button></form>
 <div id="ain" hidden>
-<div id="amain"><div id="agames"></div>
+<div id="amain">
 <button id="anewg" class="main">+ New game</button>
 <div id="apickbox" hidden><h3>Who are you playing?</h3><div id="apick"></div><button id="astart" class="main">Start game</button><button id="acancel" class="plain">Cancel</button></div>
-<details id="adonebox" hidden><summary></summary><div id="adone"></div></details></div>
+<div id="agames"></div></div>
+<div id="arec" hidden></div>
 <div id="afr" hidden><form id="addf"><input id="addn" placeholder="Friend&#39;s username" autocapitalize="none" autocomplete="off" maxlength="16" aria-label="Friend's username"><button>Add friend</button></form>
 <div id="afriends"></div><button id="alink" class="quiet">Copy my friend link</button></div>
 <div id="aset" hidden><h3>Username</h3><form id="renf"><input id="ren" autocapitalize="none" autocomplete="off" maxlength="16" aria-label="New username"><button>Change username</button></form>
@@ -159,6 +189,9 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 <button id="astats" class="quiet" hidden>Owner dashboard</button><button id="asignout" class="plain">Sign out</button></div>
 <div id="adash" hidden></div>
 </div></div></div>
+<div id="chatview" class="over" hidden><div id="chathead"><button id="chatback" aria-label="Back to the game">&#8249;</button><span id="chatava" class="ava"></span><b id="chattitle"></b></div>
+<div id="chatlog" role="log" aria-live="polite"></div>
+<form id="chatf"><input id="chatin" maxlength="200" placeholder="Message" autocomplete="off" aria-label="Chat message"><button>Send</button></form></div>
 <div id="lobby" class="over" hidden><h2 id="lt"></h2><p id="lp" role="status"></p><button id="copy">Copy invite link</button><button id="lstart">Start game</button><button id="lback">Back</button></div>
 <div id="cover" class="over" hidden><h2 id="next"></h2><div id="recap"></div><button id="ready">Show tiles</button><button id="quit">New game</button></div>
 <div id="win" class="over" hidden><h2 id="wint"></h2><p id="answer"></p><div id="stats"></div><p id="count"></p><button id="again">Play again</button><button id="share">Share result</button><button id="wmenu">Menu</button><textarea id="sharebox" rows="16" cols="28" readonly hidden></textarea><button id="look">See the board</button></div>
@@ -171,7 +204,7 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 <p><b>Daily puzzle:</b> one board a day, the same for everyone. Use any letters as often as you like, up to 5 new ones per word. Reach the bottom; par is 5 words.</p>
 <p><b>Daily warps:</b> only the pink and cyan letters warp. Run a word into one in the top half, then from your next turn start a word on its match in the bottom half. Each warp used adds 15 points.</p>
 <p><b>Points:</b> daily only. Letters are worth their Scrabble values, but each letter scores only the first time you use it (87 is the most). Green keys have already scored.</p>
-<p><b>Chat:</b> in online rooms, type to the other players in the chat box beside the board (below it on phones).</p>
+<p><b>Chat:</b> in online rooms, tap Chat beside the board (below it on phones) to message the other players.</p>
 <p><b>Board:</b> pick a background from the menu at the top. It only changes your own screen.</p>
 <p><b>Check:</b> the line above your tiles shows whether your word will be accepted before you submit.</p></div>
 <button id="closeh">Got it</button></div>
@@ -278,7 +311,7 @@ const gain=mode=="daily"?points(list)+warped*WARP:0;if(warped)S.warps=(S.warps||
 if(mode=="daily")S.scored=[...new Set([...(S.scored||""),...lettersIn(list)])].join("");
 if(mode!="daily")S.rack=S.rack.filter((_,k)=>!pend.some(x=>x.k==k));S.passes=0;
 S.turns=(S.turns||0)+1;
-(S.log=S.log||[]).push({p,t:list.map(c=>c.map(i=>S.board[i]).join("")).join(", "),n:gain});
+(S.log=S.log||[]).push({p,t:list.map(c=>c.map(i=>S.board[i]).join("")).join(", "),n:mode=="daily"?gain:list.flat().reduce((t,j)=>t+VAL[S.board[j]],0)});
 return {text,won}}
 function submit(){
 if(S.over||swapping||!mine())return;
@@ -299,7 +332,7 @@ function step(i){const d=isAcross()?1:N,L=line(i,d);let j=i;
 for(let n=0;n<N-1;n++){if(L.wraps)j=ring(j,d,1);else{if(line(j,d).n==N-1)break;j+=d}
 if(open(j))return j;if(!letter(j)&&!(L.wraps&&rim(j,d)))break}return null}
 function draw(){
-$("chat").hidden=mode!="online";
+$("chat").hidden=mode!="online";$("endg").hidden=!(net&&net.saved)||!!S.over;
 const p=me(),b=$("board");b.innerHTML="";b.style.width=zoom+"%";b.style.gridTemplateColumns="repeat("+N+",1fr)";b.style.setProperty("--f",57/N+"cqw");
 document.documentElement.style.setProperty("--pc",P[p].col);
 const first=!S.words.some(w=>w.by==p),warp=S.portals[p].some(j=>!used(j));
@@ -428,7 +461,7 @@ $("helpb").onclick=()=>$("help").hidden=false;
 $("closeh").onclick=()=>$("help").hidden=true;
 addEventListener("keydown",e=>{
 if(e.key=="Escape"){if(!$("ask").hidden)return $("no").click();if(!$("help").hidden)return $("closeh").click()}
-if(e.ctrlKey||e.metaKey||e.altKey||S.over||e.target.tagName=="INPUT"||!$("cover").hidden||!$("help").hidden||!$("ask").hidden||!$("home").hidden||!$("lobby").hidden||!$("acct").hidden||!mine()||e.target.tagName=="SELECT")return;
+if(e.ctrlKey||e.metaKey||e.altKey||S.over||e.target.tagName=="INPUT"||!$("cover").hidden||!$("help").hidden||!$("ask").hidden||!$("home").hidden||!$("lobby").hidden||!$("acct").hidden||!$("chatview").hidden||!mine()||e.target.tagName=="SELECT")return;
 if(e.key=="Escape")return clear();
 if(swapping)return;
 if(e.key=="Enter"){if(e.target.tagName!="BUTTON"||e.target.closest("#rack")){e.preventDefault();submit()}return}
@@ -466,7 +499,7 @@ return '<div class="nums">'+box(t.played,"played")+box(streakNow(t),"streak")+bo
 function tick(){const n=new Date(),left=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1000),two=v=>String(v).padStart(2,"0");
 $("count").textContent=mode=="daily"&&today()!=day?"A new puzzle is ready. Open the menu to play it.":"Next puzzle in "+two(left/3600|0)+":"+two(left/60%60|0)+":"+two(left%60)}
 setInterval(tick,1000);
-function fresh(){reset();cur=null;across=null;zoom=100;say("");for(const id of ["home","lobby","ask","help","sharebox","acct"])$(id).hidden=true}
+function fresh(){reset();cur=null;across=null;zoom=100;say("");for(const id of ["home","lobby","ask","help","sharebox","acct","chatview"])$(id).hidden=true}
 function playDaily(){leave();mode="daily";day=today();setSize(DN);fresh();
 let saved=null;try{const d=JSON.parse(localStorage.krikDaily6);if(d.day==day&&d.S.board.length==DN*DN)saved=d.S}catch(e){}
 if(saved){S=saved;delete S.seen}else{start(1,seeded(day*7919));placeWarps(seeded(day*104729));S.warps=0;S.rack=[...KEYS];S.bag=[];S.turns=0;S.score=0;S.points=0;S.scored="";say("Use any letters. Par is "+PAR+" words.")}draw()}
@@ -546,10 +579,10 @@ let unread=0;
 const cleanMsg=m=>m&&[1,2,3,4].includes(m.p)&&typeof m.text=="string"?{p:m.p,text:m.text.slice(0,200)}:null;
 function chatClear(){$("chatlog").textContent="";$("chatin").value="";unread=0;$("unread").textContent=""}
 function chatLine(m,quiet){m=cleanMsg(m);if(!m)return;const box=$("chatlog"),d=document.createElement("div"),b=document.createElement("b");
-b.style.color=P[m.p].col;b.textContent=(m.p==net.seat?"You":nm(m.p))+": ";d.append(b,m.text);box.append(d);while(box.children.length>50)box.firstChild.remove();box.scrollTop=box.scrollHeight;
-if(!quiet&&net&&m.p!=net.seat&&!$("chat").open)$("unread").textContent="("+(++unread)+" new)"}
+const own=m.p==net.seat,t=document.createElement("p");d.className="msg"+(own?" me":"");b.textContent=(own?"You":nm(m.p))+": ";t.append(b,m.text);if(!own)d.append(avatar(nm(m.p)));d.append(t);box.append(d);while(box.children.length>50)box.firstChild.remove();box.scrollTop=box.scrollHeight;
+if(!quiet&&net&&m.p!=net.seat&&$("chatview").hidden)$("unread").textContent="("+(++unread)+" new)"}
 function relay(m){net.chat.push(m);if(net.chat.length>50)net.chat.shift();chatLine(m);net.seats.forEach((q,k)=>k&&send(q.conn,{t:"chat",m}))}
-$("chat").ontoggle=()=>{if($("chat").open){unread=0;$("unread").textContent="";$("chatlog").scrollTop=$("chatlog").scrollHeight}};
+$("chatopen").onclick=openChat;$("chatback").onclick=()=>$("chatview").hidden=true;
 $("chatf").onsubmit=e=>{e.preventDefault();const text=$("chatin").value.trim().slice(0,200);if(!text||!net||!net.seat)return;
 if(net.saved)return savedSay(text);
 if(net.db){const n=net;n.chatRef.doc(rid()+rid()).set({p:n.seat,text,t:Date.now()}).catch(()=>{if(net===n){say("That message didn\'t send.");$("chatin").value=text}})}
@@ -686,45 +719,62 @@ return sb=sb||window.supabase.createClient(c.url.trim(),c.key.trim(),{auth:{stor
 async function rpc(fn,args){const {data,error}=await sb.rpc(fn,args);if(error){
 if(/find the function|schema cache/i.test(error.message))throw new Error("The database isn't set up yet. Run supabase-setup.sql in Supabase.");throw new Error(error.message)}return data}
 const note=t=>$("am").textContent=t||"";
-const view=(title,part)=>{$("at").textContent=title;for(const id of ["aout","anf","ain"])$(id).hidden=id!=part;if(part!="ain")$("afbtn").hidden=$("whoami").hidden=true};
-// signed-in pages: games (default), friends, settings and the owner's dashboard
+const view=(title,part)=>{$("at").textContent=title;for(const id of ["aout","anf","ain"])$(id).hidden=id!=part;if(part!="ain"){for(const id of ["afbtn","agear","abars","aplus"])$(id).hidden=true;$("atitle").hidden=false}};
+// signed-in pages: games (default), friends, settings, your stats and the owner's dashboard
 let at="amain",isOwner=false;
-const TITLES={amain:()=>"Your games",afr:()=>"Friends",aset:()=>"Settings",adash:()=>"Owner dashboard"};
+const TITLES={amain:"",afr:"Friends",aset:"Settings",arec:"Your stats",adash:"Owner dashboard"};
 function page(p){at=p;for(const id in TITLES)$(id).hidden=id!=p;picking(false);note("");
-$("afbtn").hidden=p=="afr";$("whoami").hidden=p=="aset"||p=="adash";$("aback").textContent=p=="amain"?"\u2039 Back":p=="adash"?"\u2039 Settings":"\u2039 Games";$("at").textContent=TITLES[p]()}
-function picking(on){$("apickbox").hidden=!on;$("anewg").hidden=on}
+for(const id of ["afbtn","agear","abars","aplus"])$(id).hidden=p!="amain";
+$("atitle").hidden=p!="amain";$("at").textContent=TITLES[p]}
+function picking(on){$("apickbox").hidden=!on;$("anewg").hidden=on||games.length>0}
+function avatar(name,colour){const e=document.createElement("span");e.className="ava";e.textContent=(name||"?")[0].toUpperCase();
+e.style.background=colour||["#a9641f","#0d9488","#7c3aed","#b91c4b","#2563eb","#4d7c0f"][[...name||"?"].reduce((n,c)=>n+c.charCodeAt(0),0)%6];return e}
+function openChat(){if(!net)return;const others=net.saved?Object.entries(net.names).filter(([p])=>+p!=net.seat).map(x=>x[1]):[];
+const who=others.join(", ")||"everyone";$("chattitle").textContent="Chat with "+who;
+$("chatava").replaceWith(Object.assign(avatar(others[0]||"K"),{id:"chatava"}));
+$("chatview").classList.toggle("duo",others.length==1);$("chatview").hidden=false;unread=0;$("unread").textContent="";$("chatlog").scrollTop=$("chatlog").scrollHeight}
 // the name badge in the corner, and the turn count on the home button
-function badge(){for(const id of ["whoami","whoami2","whoami3"]){$(id).textContent="\uD83D\uDC64 "+myName;$(id).hidden=!myName}
+function badge(){for(const id of ["whoami2","whoami3"]){$(id).textContent="\uD83D\uDC64 "+myName;$(id).hidden=!myName}
 const n=games.filter(g=>!g.over&&g.turn==g.me).length;$("bturn").textContent=n;$("bturn").hidden=!myName||!n}
 const log=kind=>{if(sb&&myName)rpc("krik_log",{kind}).catch(()=>{})};
 async function passwordUser(){const {data}=await sb.auth.getSession();return !!(data.session&&String(data.session.user.email).endsWith(MAILBOX))}
 // runs one button's work, showing any problem and ignoring double taps
 let working=false,wantSettings=false;
 const act=fn=>async e=>{if(e)e.preventDefault();if(working)return;working=true;note("");try{await fn()}catch(x){note(x.message||"Something went wrong. Try again.")}working=false};
-function openAccount(){playLocal();$("home").hidden=true;$("acct").hidden=false;view("My games",null);$("aback").textContent="\u2039 Back";note("Loading\u2026");
+function openAccount(){playLocal();$("home").hidden=true;$("acct").hidden=false;view("My games",null);note("Loading\u2026");
 clearInterval(listTimer);listTimer=setInterval(()=>{if($("acct").hidden)return clearInterval(listTimer);if(myName&&!$("ain").hidden&&!document.hidden&&!working)refresh().catch(()=>{})},8000);
 (async()=>{try{await accountClient();const {data}=await sb.auth.getSession();note("");if(data.session){await signedIn();if(wantSettings&&myName)await openSettings()}else signedOut();wantSettings=false}catch(x){note(x.message)}})()}
-function signedOut(){myName="";isOwner=false;games=[];badge();$("aback").textContent="\u2039 Back";view("Sign in","aout");
+function signedOut(){myName="";isOwner=false;games=[];badge();view("Sign in","aout");
 const c=window.KRIK_SUPABASE;fetch(c.url.trim().replace(/\/$/,"")+"/auth/v1/settings",{headers:{apikey:c.key.trim()}}).then(r=>r.json()).then(s=>$("ag").hidden=!(s.external&&s.external.google)).catch(()=>{})}
 async function signedIn(){myName=await rpc("krik_me")||"";if(!myName)return view("Pick your username","anf");
-view("","ain");badge();page("amain");log("visit");rpc("krik_is_admin").then(x=>{isOwner=!!x;$("astats").hidden=!x}).catch(()=>{});$("astats").hidden=true;$("agames").textContent="";$("adonebox").hidden=true;await refresh();
+view("","ain");games=[];badge();syncSaves().catch(()=>{});page("amain");log("visit");rpc("krik_is_admin").then(x=>{isOwner=!!x;$("astats").hidden=!x}).catch(()=>{});$("astats").hidden=true;$("agames").textContent="";await refresh();
 let f="";try{f=sessionStorage.krikFriend||"";delete sessionStorage.krikFriend}catch(e){}
 if(NAME.test(f)&&f!=myName&&!friends.some(x=>x.username==f)){page("afr");$("addn").value=f;note("Tap Add friend to connect with "+f+".")}}
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 const btn=(text,fn)=>{const b=el("button",text);b.type="button";b.onclick=act(fn);return b};
 async function refresh(){const [f,g]=await Promise.all([rpc("krik_friends_list"),rpc("krik_my_games")]);if(!myName)return;friends=f||[];games=g||[];listGames();listFriends();badge()}
-function listGames(){const box=$("agames"),done_=$("adone");box.textContent=done_.textContent="";
-const yours=g=>!g.over&&g.turn==g.me;
-for(const g of [...games].sort((a,b)=>yours(b)-yours(a))){const row=el("div","","item"+(yours(g)?" turn":"")),info=el("span","vs "+g.names.filter((_,k)=>k!=g.me).join(", "));
-const seats=ORDER[g.names.length],winner=/^Player ([1-4])/.exec(g.over);
-info.append(el("small",g.over?(winner?g.names[seats.indexOf(+winner[1])]+g.over.slice(winner[0].length):g.over):yours(g)?"Your turn":g.names[g.turn]+"'s turn"));
-const x=btn("\u2715",()=>new Promise(done=>{const up=$("ask");up.style.zIndex=13;
-$("askt").textContent=g.over?"Delete this game?":"End this game for everyone?";up.hidden=false;
-$("yes").onclick=()=>{up.hidden=true;rpc("krik_end_game",{game_id:g.id}).then(refresh).catch(e=>note(e.message)).finally(done)};
-$("no").onclick=()=>{up.hidden=true;done()}}));x.className="x";x.setAttribute("aria-label",g.over?"Delete game":"End game");
-row.append(info,btn(g.over?"View":"Play",()=>openGame(g.id)),x);(g.over?done_:box).append(row)}
-if(!box.children.length)box.append(el("p",friends.some(f=>f.kind=="friend")?"No games going.":"Add a friend to start your first game.","empty"));
-$("adonebox").hidden=!done_.children.length;$("adonebox").querySelector("summary").textContent="Finished games ("+done_.children.length+")"}
+const ago=t=>{const m=Math.max(1,Math.round((Date.now()-new Date(t))/60000));return m<60?m+"m":m<1440?Math.floor(m/60)+"h":Math.floor(m/1440)+"d"};
+function lastLine(g){const winner=/^Player ([1-4])/.exec(g.over);
+if(winner){const k=g.seats.indexOf(+winner[1]);return k==g.me?"You won!":g.names[k]+" won"}
+if(g.over)return g.over;
+const m=g.last;if(!m||typeof m.t!="string")return"New game";
+const k=g.seats.indexOf(m.p),who=k==g.me?"You played ":(g.names.length>2?g.names[k]+" played ":"Played ");
+return who+m.t.slice(0,60)+(Number.isInteger(m.n)&&m.n>0?" for "+m.n+" points":"")}
+function gameRow(g,cls){const others=g.names.filter((_,k)=>k!=g.me),row=el("button","","item"+(cls=="go"?" turn":"")),info=el("span","","info");row.type="button";
+info.append(el("b",others.join(", ")),lastLine(g),el("small",(g.over?"Finished":cls=="go"?"Your turn":g.names[g.turn]+"\u2019s turn")+" \u2022 Started "+new Date(g.created_at).toLocaleDateString(undefined,{day:"numeric",month:"short"})));
+row.append(avatar(others[0]),info,el("span",ago(g.updated_at),"when "+cls));row.onclick=act(()=>openGame(g.id));return row}
+function listGames(){const box=$("agames");box.textContent="";
+const section=(title,list,cls,extra)=>{if(!list.length)return;const h=el("h3",title,"sec"),group=el("div","","group");if(extra)h.append(extra);
+for(const g of list)group.append(gameRow(g,cls));box.append(h,group)};
+section("Your turn",games.filter(g=>!g.over&&g.turn==g.me),"go");
+section("Opponent\u2019s turn",games.filter(g=>!g.over&&g.turn!=g.me),"wait");
+section("Finished games",games.filter(g=>g.over),"done",btn("Clear",async()=>{await rpc("krik_clear_finished");await refresh()}));
+if(!games.length)box.append(el("p",friends.some(f=>f.kind=="friend")?"No games yet.":"Add a friend to start your first game.","empty"));
+picking(!$("apickbox").hidden)}
+async function showRecord(){const r=await rpc("krik_record"),box=$("arec");box.textContent="";page("arec");
+const tiles=el("div","","tiles"),done=r.won+r.lost,daily=stats();
+for(const [n,label] of [[r.won,"games won"],[r.lost,"games lost"],[done?Math.round(100*r.won/done)+"%":"\u2013","win rate"],[r.playing,"games going"],[r.words,"words played"],[r.points,"points"],[daily.played,"daily puzzles"],[streakNow(daily),"daily streak"]]){const d=el("div");d.append(el("b",String(n)),el("small",label));tiles.append(d)}
+box.append(tiles);if(r.best&&r.best_points>0)box.append(el("p","Best move: "+r.best+" for "+r.best_points+" points"))}
 function listFriends(){const box=$("afriends");box.textContent="";
 for(const f of friends){const row=el("div","","item"),info=el("span",f.username);
 if(f.kind!="friend")info.append(el("small",f.kind=="incoming"?"Wants to be your friend":"Request sent"));row.append(info);
@@ -734,7 +784,7 @@ row.append(btn(f.kind=="incoming"?"Decline":f.kind=="outgoing"?"Cancel":"Remove"
 const pick=$("apick"),ticked=new Set([...pick.querySelectorAll("input:checked")].map(x=>x.value)),ok=friends.filter(f=>f.kind=="friend");pick.textContent="";
 for(const f of ok){const l=el("label"),c=el("input");c.type="checkbox";c.value=f.username;c.checked=ticked.has(f.username);l.append(c,el("span",f.username));pick.append(l)}
 if(ok.length==1)pick.querySelector("input").checked=true;
-$("anewg").textContent=ok.length?"+ New game":"+ Add a friend";if(!ok.length)picking(false);
+$("anewg").textContent=ok.length?"+ New game":"+ Add a friend";if(!ok.length)picking(false);else picking(!$("apickbox").hidden);
 const asks=friends.filter(f=>f.kind=="incoming").length;$("abadge").textContent=asks;$("abadge").hidden=!asks;if(asks&&!ok.length)$("anewg").textContent="See friend request"}
 async function openGame(id){const d=await rpc("krik_game",{game_id:id});if(!d)throw new Error("That game is gone.");
 leave();mode="online";setSize(21);fresh();clearInterval(listTimer);
@@ -762,6 +812,43 @@ box.append(el("h3","Players"));const day=t=>t?new Date(t).toLocaleDateString(und
 for(const u of s.list){const row=el("div","","item"),info=el("span",u.username);info.append(el("small","Joined "+day(u.joined)+" \u00b7 last seen "+day(u.seen)+" \u00b7 "+u.games+" games \u00b7 "+u.moves+" moves"));row.append(info);box.append(row)}}
 async function openSettings(){page("aset");$("ren").value=myName;$("pw").value="";$("pwf").hidden=!await passwordUser();
 $("atheme").innerHTML=$("theme").innerHTML;$("atheme").value=$("theme").value}
+// ---- progress that follows the account: daily puzzle, streak, one-device game, board background
+const KEYS_={stats:"krikStats2",daily:"krikDaily6",local:"krik",theme:"krikTheme"};
+const disk=(k,v)=>{try{if(v===undefined)return localStorage[k]||"";if(v)localStorage[k]=v;else delete localStorage[k]}catch(e){return""}};
+const parse=t=>{try{return JSON.parse(t)}catch(e){return null}};
+const snapshot=()=>{const o={};for(const k in KEYS_)o[k]=disk(KEYS_[k]);o.localAt=+disk("krikLocalAt")||0;return o};
+// keeps whichever side is further along, so an older phone can't undo newer progress
+function mergeSaves(a,b){const out={};
+const s=parse(a.stats),t=parse(b.stats);
+if(s&&t){const newer=(t.last||0)>(s.last||0)||(t.last||0)==(s.last||0)&&(t.played||0)>(s.played||0)?t:s;
+out.stats=JSON.stringify(Object.assign({},newer,{best:Math.max(s.best||0,t.best||0),top:Math.max(s.top||0,t.top||0)}))}else out.stats=a.stats||b.stats||"";
+const far=x=>{const d=parse(x);return d&&d.S?d.day*1000+(d.S.over?900:Math.min(899,d.S.turns||0)):-1};
+out.daily=far(b.daily)>far(a.daily)?b.daily:a.daily||b.daily||"";
+const useB=!a.local||b.local&&(b.localAt||0)>(a.localAt||0);out.local=(useB?b.local:a.local)||"";out.localAt=(useB?b.localAt:a.localAt)||0;
+out.theme=b.theme||a.theme||"";return out}
+let owner="",sent="",syncing=null,lastLocal=disk("krik");
+function syncSaves(){if(syncing)return syncing;return syncing=(async()=>{
+const {data}=await sb.auth.getSession(),id=data.session&&data.session.user.id;if(!id||!myName)return;
+const theirs=await rpc("krik_load")||{},had=disk("krikOwner"),before=snapshot();
+// someone else's progress on a shared device is never mixed into this account
+const merged=mergeSaves(had&&had!=id?{}:before,theirs);
+for(const k in KEYS_)disk(KEYS_[k],merged[k]);disk("krikLocalAt",String(merged.localAt||""));disk("krikOwner",id);owner=id;lastLocal=merged.local;
+if(merged.theme!=before.theme){setTheme(merged.theme);$("theme").value=merged.theme}
+const covered=!$("home").hidden||!$("acct").hidden||!$("lobby").hidden;
+if(mode=="daily"&&merged.daily!=before.daily&&!covered)playDaily();
+if(mode=="local"&&merged.local!=before.local&&!covered)playLocal();
+if(!$("home").hidden)home();
+const text=JSON.stringify(merged);if(text!=JSON.stringify(theirs))await rpc("krik_store",{data:merged});sent=JSON.stringify(snapshot())})().finally(()=>syncing=null)}
+function watchSaves(){if(disk("krik")!=lastLocal){lastLocal=disk("krik");disk("krikLocalAt",String(Date.now()))}
+if(sb&&myName&&owner&&JSON.stringify(snapshot())!=sent)syncSaves().catch(()=>{})}
+setInterval(watchSaves,3000);
+document.addEventListener("visibilitychange",()=>{if(sb&&myName&&owner){if(document.hidden)watchSaves();else syncSaves().catch(()=>{})}});
+// save one last time, then clear this device so the next person starts clean
+async function signOut(){watchSaves();if(syncing)await syncing.catch(()=>{});
+try{await syncSaves()}catch(e){if(!/isn't set up/.test(e.message))throw new Error("Couldn't save your progress, so you're still signed in. Try again.")}
+const saved=!!owner;myName="";owner="";await sb.auth.signOut();
+if(saved){for(const k of [...Object.values(KEYS_),"krikOwner","krikLocalAt"])disk(k,"");lastLocal="";setTheme("");$("theme").value="";playLocal();$("home").hidden=true;$("acct").hidden=false}
+signedOut()}
 const typed=id=>{const v=$(id).value.trim().toLowerCase();if(!NAME.test(v))throw new Error("Usernames are 3 to 16 letters, numbers or _.");return v};
 async function passwordSignIn(create){const name=typed("au"),password=$("ap").value,email=create?name+"."+rid().toLowerCase()+MAILBOX:await addressFor(name);
 if(password.length<6)throw new Error("Passwords need at least 6 characters.");
@@ -772,7 +859,9 @@ if(!data.session)throw new Error("Turn off \u201cConfirm email\u201d in Supabase
 $("ap").value="";await signedIn()}
 $("ba").onclick=openAccount;$("aback").onclick=()=>{if(!$("ain").hidden&&at=="adash")return act(openSettings)();if(!$("ain").hidden&&at!="amain")return page("amain");$("acct").hidden=true;home()};
 $("afbtn").onclick=()=>page("afr");
-$("whoami").onclick=act(openSettings);
+$("agear").onclick=act(openSettings);$("abars").onclick=act(showRecord);
+$("aplus").onclick=()=>$("anewg").click();
+$("endg").onclick=()=>{if(!net||!net.saved||S.over)return;const id=net.id;ask("End this game for everyone?",()=>rpc("krik_end_game",{game_id:id}).then(savedPull).catch(e=>say(e.message)))};
 $("whoami2").onclick=()=>{wantSettings=true;openAccount()};
 $("renf").onsubmit=act(async()=>{const name=typed("ren");if(name==myName)return note("That\u2019s already your name.");myName=await rpc("krik_rename",{name});badge();await refresh();note("You\u2019re now "+myName+".")});
 $("pwf").onsubmit=act(async()=>{const password=$("pw").value;if(password.length<6)throw new Error("Passwords need at least 6 characters.");const {error}=await sb.auth.updateUser({password});if(error)throw error;$("pw").value="";note("Password changed.")});
@@ -788,10 +877,10 @@ $("astart").onclick=act(async()=>{const names=[...$("apick").querySelectorAll("i
 if(names.length<1||names.length>3)throw new Error("Tick 1 to 3 friends.");
 const id=await rpc("krik_new_game",{opponents:names,state:deal(names.length+1)});await openGame(id)});
 $("alink").onclick=()=>copy("Add me on KRIK: "+SITE()+"?friend="+myName,$("alink"));
-$("asignout").onclick=act(async()=>{await sb.auth.signOut();signedOut()});
+$("asignout").onclick=act(signOut);
 for(const [id,kind] of [["bd","daily"],["bl","local"],["bh","room"],["bj","room"]])$(id).addEventListener("click",()=>log(kind));
 async function restore(){let signed=false;try{signed=!!localStorage["krik-auth"]}catch(e){}if(!signed||setupProblem())return;
-try{await accountClient();const {data}=await sb.auth.getSession();if(!data.session||myName)return;myName=await rpc("krik_me")||"";if(!myName)return;badge();log("visit");games=await rpc("krik_my_games")||[];badge()}catch(e){}}
+try{await accountClient();const {data}=await sb.auth.getSession();if(!data.session||myName)return;myName=await rpc("krik_me")||"";if(!myName)return;badge();log("visit");await syncSaves().catch(()=>{});games=await rpc("krik_my_games")||[];badge()}catch(e){}}
 function accountBoot(){if(inClaude()){$("ba").hidden=true;return}
 const f=(new URLSearchParams(location.search).get("friend")||"").toLowerCase();let google=false;
 try{if(NAME.test(f))sessionStorage.krikFriend=f;google=!!sessionStorage.krikGoogle;delete sessionStorage.krikGoogle}catch(e){}
