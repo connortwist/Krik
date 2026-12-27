@@ -141,6 +141,23 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 #chatin{border-radius:99px;padding:11px 16px}
 #at:empty{display:none}
 #endg{margin-top:8px;background:none;text-decoration:underline;font-weight:400;padding:4px}
+#home{gap:14px;overflow-x:hidden;background:radial-gradient(ellipse 80% 45% at 50% 24%,#f59e0b4d,transparent 70%),radial-gradient(ellipse at 50% 110%,#e11d4833,transparent 60%),
+repeating-linear-gradient(0deg,transparent 0 43px,#f3e4c30d 43px 44px),repeating-linear-gradient(90deg,transparent 0 43px,#f3e4c30d 43px 44px),linear-gradient(160deg,#4a2414,#24120b 55%,#160b07)}
+#home>*:not(#deco,#whoami2){position:relative;z-index:1}
+#deco{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#deco i,#home h1 i{display:flex;align-items:center;justify-content:center;font:800 calc(var(--s)*.56) Georgia,serif;font-style:normal;width:var(--s);height:var(--s);border-radius:20%;color:#3a2010;
+background:linear-gradient(150deg,#fff8e4,#e6c98e);box-shadow:inset 2px 2px 0 #fff,0 calc(var(--s)*.12) 0 #9c7742,0 calc(var(--s)*.22) calc(var(--s)*.3) #000a;transform:rotate(var(--r))}
+#deco i{position:absolute;opacity:.5;animation:bob 6s ease-in-out var(--d) infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(calc(var(--r) + 6deg))}}
+#home h1{display:flex;gap:8px;margin:0;letter-spacing:0}
+#home h1 i{--s:min(70px,18vw);opacity:1;text-shadow:0 1px 0 #fff8;animation:drop .5s cubic-bezier(.2,1.6,.4,1) var(--d) backwards}
+#home h1 i:nth-child(even){background:linear-gradient(150deg,#ffd27a,#d98a24)}
+@keyframes drop{from{transform:translateY(-40px) rotate(0);opacity:0}}
+#tag{margin:4px 0 12px;font:italic 17px Georgia,serif;color:#fcd9a0;text-shadow:0 2px 6px #000}
+#home .big{border-radius:16px;box-shadow:inset 0 1px 0 #fff5,0 5px 0 #0007,0 10px 24px #0008;text-shadow:0 1px 2px #0008}
+#ba.big{background:linear-gradient(180deg,#22a853,#12662f)!important}
+#bd.big{background:linear-gradient(180deg,#d0852f,#8f4f14)}
+#home summary{color:#fcd9a0}@media(prefers-reduced-motion:reduce){#deco i,#home h1 i{animation:none}}
 </style></head><body>
 <header><h1>KRIK</h1>
 <select id="n" aria-label="Players"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select>
@@ -161,7 +178,8 @@ box-shadow:inset 2px 2px 2px #fff7,0 5px 0 color-mix(in srgb,var(--tc) 45%,#000)
 <p><b>Word Warp:</b> use a letter on a side border (your left or right) in your own half. From your next turn you can start a word on the same letter on a side border in any other quadrant.</p>
 <p>Tap a tile then a square, or drag it. Drag within the tray to reorder.</p><p>Turn: play, swap or pass. If the bag is empty and everyone passes in a row, the game is a draw.</p></details>
 </details></div></main>
-<div id="home" class="over"><button id="whoami2" hidden></button><h1>KRIK</h1>
+<div id="home" class="over"><button id="whoami2" hidden></button><div id="deco" aria-hidden="true"><i style="left:6%;top:14%;--s:52px;--r:-18deg;--d:-0s">W</i><i style="left:84%;top:11%;--s:44px;--r:14deg;--d:-1.3s">O</i><i style="left:3%;top:46%;--s:38px;--r:12deg;--d:-2.1s">R</i><i style="left:87%;top:40%;--s:56px;--r:-10deg;--d:-0.6s">D</i><i style="left:10%;top:76%;--s:60px;--r:16deg;--d:-1.8s">S</i><i style="left:80%;top:74%;--s:46px;--r:-16deg;--d:-2.6s">Q</i><i style="left:24%;top:89%;--s:36px;--r:-8deg;--d:-0.9s">A</i><i style="left:66%;top:90%;--s:50px;--r:10deg;--d:-1.6s">Z</i><i style="left:20%;top:5%;--s:30px;--r:22deg;--d:-2.3s">E</i><i style="left:68%;top:3%;--s:34px;--r:-24deg;--d:-0.4s">T</i></div><h1 aria-label="KRIK"><i style="--r:-7deg;--d:0s">K</i><i style="--r:5deg;--d:.08s">R</i><i style="--r:-4deg;--d:.16s">I</i><i style="--r:7deg;--d:.24s">K</i></h1>
+<p id="tag">Race your words across the board</p>
 <button id="ba" class="big" style="background:#15803d">Play with friends<b id="bturn" hidden></b><small>Your saved games</small></button>
 <button id="bd" class="big">Daily puzzle<small id="dinfo"></small></button>
 <details><summary>More ways to play</summary>
