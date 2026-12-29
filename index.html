@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KRIK</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1f130e">
 <meta name="claude:search" content="KRIK is a word board game with a daily puzzle, pass-and-play and online rooms for 2 to 4 players. Players share a rack of 10 letter tiles and race a chain of crossword-style words across a wooden 21 by 21 board, using Word Warp portals on the side borders.">
 <style>
 :root{color-scheme:dark;--pc:#e11d48}
@@ -189,12 +190,18 @@ header{margin-bottom:14px}
 #tleft{margin-top:8px;font-size:13px;opacity:.75}
 .pl.gone{opacity:.4;text-decoration:line-through}
 @media(max-width:400px){#atop .logo{gap:2px}#atop .logo i{width:22px;height:22px;font-size:13px;border-radius:5px}#atop button{padding:7px}}
+.pnote{margin:4px 0;font-size:14px;opacity:.85}
+#wrap{aspect-ratio:1;max-height:none;width:100%;max-width:max(320px,calc(100vh - 140px));margin:0 auto;box-sizing:border-box;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.zoomrow{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px}.zoomrow button{min-width:48px}#zl{min-width:48px;text-align:center;font-size:14px;opacity:.85}
+button{touch-action:manipulation}
+#board .c.guide:not(.start){background:var(--gc)!important;color:#fff;opacity:.38}
+#board .c.guide.start{position:relative}#board .c[data-g]::before{content:attr(data-g);position:absolute;top:-1px;right:0;font-size:.7em;line-height:1;color:#fff}
 </style></head><body>
 <header><h1 class="logo" aria-label="KRIK"><i>K</i><i>R</i><i>I</i><i>K</i></h1>
 <select id="n" aria-label="Players"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select>
 <select id="theme" aria-label="Board background"><option value="">Classic board</option><option value="space">Space</option><option value="jungle">Jungle</option><option value="ocean">Ocean</option><option value="desert">Desert</option><option value="snow">Snowy peaks</option></select>
-<button id="menu">&#8962; Menu</button><button id="new">New game</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button><button id="helpb">How to play</button><button id="whoami3" hidden></button></header>
-<main><div id="left"><div id="wrap"><div id="board"></div></div></div>
+<button id="menu">&#8962; Menu</button><button id="new">New game</button><button id="helpb">How to play</button><button id="whoami3" hidden></button></header>
+<main><div id="left"><div id="wrap"><div id="board"></div></div><div class="zoomrow"><button id="zout" type="button" aria-label="Zoom out">&minus;</button><span id="zl">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button></div></div>
 <div id="side"><div class="card"><div id="who"></div><div id="players"></div><div id="tleft" hidden></div><button id="endg" hidden>Forfeit game</button></div>
 <div id="dock"><div id="msg" role="status"></div><div id="preview" aria-live="polite"></div><div id="rack"></div>
 <div class="row"><button id="go">Submit word</button></div>
@@ -206,7 +213,7 @@ header{margin-bottom:14px}
 <p>Build words from your start square to the far edge. Your first word uses your start square; later words must use your own chain or a warp. Using a letter in another word lets you build from that word too.</p>
 <p>A word that runs up to a border letter uses it, with no tile needed, if that spells a word. Using one on your far edge wins.</p>
 <p><b>Wrap-around:</b> a word can run off one of your side edges and continue from the other side in the same row or column. The two border letters there are optional. You can't wrap across your start or goal edge.</p>
-<p><b>Word Warp:</b> use a letter on a side border (your left or right) in your own half. From your next turn you can start a word on the same letter on a side border in any other quadrant.</p>
+<p><b>Word Warp:</b> end a word on a side letter (left or right for a top or bottom player) and the same letter on the other side turns blue. On your next turn, start a new word from that blue letter.</p>
 <p>Tap a tile then a square, or drag it. Drag within the tray to reorder.</p><p>Turn: play, swap or pass. If the bag is empty and everyone passes in a row, the game is a draw.</p></details>
 </details></div></main>
 <div id="home" class="over"><button id="whoami2" hidden></button><div class="deco" aria-hidden="true"><i style="left:6%;top:14%;--s:52px;--r:-18deg;--d:-0s">W</i><i style="left:84%;top:11%;--s:44px;--r:14deg;--d:-1.3s">O</i><i style="left:3%;top:46%;--s:38px;--r:12deg;--d:-2.1s">R</i><i style="left:87%;top:40%;--s:56px;--r:-10deg;--d:-0.6s">D</i><i style="left:10%;top:76%;--s:60px;--r:16deg;--d:-1.8s">S</i><i style="left:80%;top:74%;--s:46px;--r:-16deg;--d:-2.6s">Q</i><i style="left:24%;top:89%;--s:36px;--r:-8deg;--d:-0.9s">A</i><i style="left:66%;top:90%;--s:50px;--r:10deg;--d:-1.6s">Z</i><i style="left:20%;top:5%;--s:30px;--r:22deg;--d:-2.3s">E</i><i style="left:68%;top:3%;--s:34px;--r:-24deg;--d:-0.4s">T</i></div><h1 aria-label="KRIK"><i style="--r:-7deg;--d:0s">K</i><i style="--r:5deg;--d:.08s">R</i><i style="--r:-4deg;--d:.16s">I</i><i style="--r:7deg;--d:.24s">K</i></h1>
@@ -236,7 +243,7 @@ header{margin-bottom:14px}
 <div id="aset" hidden><h3>Username</h3><form id="renf"><input id="ren" autocapitalize="none" autocomplete="off" maxlength="16" aria-label="New username"><button>Change username</button></form>
 <form id="pwf"><h3>Password</h3><input id="pw" type="password" autocomplete="new-password" placeholder="New password (6+ characters)" aria-label="New password"><button>Change password</button></form>
 <h3>Board background</h3><select id="atheme" aria-label="Board background"></select>
-<button id="astats" class="quiet" hidden>Owner dashboard</button><button id="asignout" class="plain">Sign out</button></div>
+<button id="astats" class="quiet" hidden>Owner dashboard</button><h3>Notifications</h3><button id="pushb" type="button" hidden>Turn on notifications</button><button id="pusht" type="button" class="quiet" hidden>Send a test</button><p id="pushnote" class="pnote"></p><button id="asignout" class="plain">Sign out</button></div>
 <div id="alb" hidden></div><div id="adash" hidden></div>
 </div></div></div>
 <div id="chatview" class="over" hidden><div id="chathead"><button id="chatback" aria-label="Back to the game">&#8249;</button><span id="chatava" class="ava"></span><b id="chattitle"></b></div>
@@ -277,12 +284,21 @@ const me=()=>S.order[S.turn];
 const sides=p=>["top","bottom","left","right"].filter(e=>e!=P[p].edge&&e!=P[p].goal);
 function shuffle(a,rand=Math.random){for(let i=a.length-1;i>0;i--){const j=rand()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function save(){try{if(mode=="local")localStorage.krik=JSON.stringify(S);else if(mode=="daily")localStorage.krikDaily6=JSON.stringify({day,S})}catch(e){}}
-function deal(n,rand=Math.random){
-const pool=Object.entries(WT).flatMap(([l,w])=>Array(w).fill(l));
+const WT2={E:12,A:9,I:7,O:7,U:4,T:7,N:6,R:7,S:6,L:4,D:4,M:3,C:3,G:3,H:3,P:3,B:2,F:2,Y:2,K:1,V:2,W:2,J:1,Q:1,X:1,Z:1};
+// draw from the shuffled bag, holding back tiles that would crowd the rack: at most two of a letter (one of the awkward ones), three to five vowels
+const VOWELS="AEIOU",capOf=l=>"JQXZKVWY".includes(l)?1:2;
+function pull(bag,rack,want=10){while(rack.length<want&&bag.length){const v=rack.filter(l=>VOWELS.includes(l)).length,left=want-rack.length,room=l=>rack.filter(x=>x==l).length<capOf(l);
+let k=bag.findIndex(l=>room(l)&&(VOWELS.includes(l)?v<5:v+left>3));if(k<0)k=bag.findIndex(room);rack.push(...bag.splice(Math.max(0,k),1))}return rack}
+function deal(n,rand=Math.random){const daily=mode=="daily";
+const pool=Object.entries(daily?WT:WT2).flatMap(([l,w])=>Array(w).fill(l));
 const bag=shuffle([...pool,...pool],rand);
-return{order:{1:[1],2:[1,2],3:[1,3,2],4:[1,3,2,4]}[n],turn:0,bag,rack:bag.splice(0,10),words:[],portals:{1:[],2:[],3:[],4:[]},passes:0,over:"",hidden:false,
-board:Array.from({length:N*N},(_,i)=>CORNERS[i]||(edge(i)&&!MIDS.includes(i)?pool[rand()*pool.length|0]:"")),log:[]}}
+const D={order:[1,2,3,4].slice(0,n),turn:0,bag,rack:daily?bag.splice(0,10):pull(bag,[]),words:[],portals:{1:[],2:[],3:[],4:[]},passes:0,over:"",hidden:false,
+board:Array.from({length:N*N},(_,i)=>CORNERS[i]||(edge(i)&&!MIDS.includes(i)?pool[rand()*pool.length|0]:"")),log:[]};
+// opposite borders carry the same letters, so every side letter has a twin straight across
+if(!daily)for(let k=1;k<N-1;k++){D.board[k*N]=D.board[k*N+N-1];D.board[N*(N-1)+k]=D.board[k]}
+return D}
 function start(n,rand){S=deal(n,rand);
+if(mode=="online"&&!(net&&net.saved)&&n>1){shuffle(S.order);S.turn=S.order.indexOf(1)} // rooms: seats are dealt at random, turns still go 1,2,3,4
 reset();across=null;say("Player 1: start on your coloured square.");draw()}
 function reset(){pend=[];sel=null;swapping=false;marks=new Set()}
 const nm=p=>net&&net.saved&&net.names[p]||"Player "+p;
@@ -291,7 +307,8 @@ const say=t=>$("msg").textContent=label(t);
 const used=i=>S.words.some(w=>w.cells.includes(i));
 const letter=i=>{const x=pend.find(p=>p.i==i);if(x)return S.rack[x.k];return (edge(i)&&!used(i))?"":S.board[i]};
 // wrap-around: only across your two side edges, never across your start/goal edges
-const line=(i,d)=>{const n=d==1?C(i):R(i),o=d==1?R(i):C(i);return {n,base:i-n*d,wraps:o>0&&o<N-1&&(d==1)==["top","bottom"].includes(P[me()].goal)}};
+let flat=false; // set while reading a word that starts from a warp letter, so it can't run back round into the letter it came from
+const line=(i,d)=>{const n=d==1?C(i):R(i),o=d==1?R(i):C(i);return {n,base:i-n*d,wraps:!flat&&o>0&&o<N-1&&(d==1)==["top","bottom"].includes(P[me()].goal)}};
 const ring=(i,d,s)=>{const L=line(i,d);return L.base+((L.n+s+N)%N)*d};
 const rim=(i,d)=>{const n=line(i,d).n;return n==0||n==N-1};
 // next letter from i going s (+1/-1); skipped = empty border squares jumped over
@@ -312,6 +329,7 @@ if(!is.every(i=>span(is[0],d).includes(i)))return {err:"No gaps between tiles."}
 const found=new Map();let bad="";
 const word=c=>c.map(j=>letter(j)||S.board[j]).join(""),ok=w=>(w.length==2?TWO:WORDS).has(w);
 for(const i of is)for(const k of [1,N]){
+flat=true;const run=span(i,k);flat=portals.some(j=>(j==run[0]-k||j==run[run.length-1]+k)&&(k==N||R(j)==R(i)));
 const c=span(i,k),free=j=>edge(j)&&!MIDS.includes(j)&&!CORNERS[j]&&!used(j)&&!pend.some(x=>x.i==j);
 let v;
 if(line(i,k).wraps){
@@ -332,7 +350,9 @@ v.sort((x,y)=>hot(y)-hot(x)||glow(y)-glow(x)||y.length-x.length||spread(x)-sprea
 const good=v.find(x=>x.length>1&&ok(word(x))),want=v[0];
 if(hot(want)&&!(good&&hot(good)))bad=word(want);
 else if(good)found.set(good.join(),good);
-else if(c.length>1)bad=word(v[0])}
+else if(c.length>1)bad=word(c);
+flat=false}
+flat=false;
 if(bad)return {err:bad+" is not in the word list."};
 const list=[...found.values()].sort((x,y)=>y.length-x.length);
 if(!list.length)return {err:"Words need at least two letters."};
@@ -345,6 +365,10 @@ const VAL={};for(const [v,ls] of [[1,"AEILNORSTU"],[2,"DG"],[3,"BCMP"],[4,"FHVWY
 const lettersIn=list=>[...new Set(list.flat().map(j=>letter(j)||S.board[j]))];
 const points=list=>lettersIn(list).filter(l=>!(S.scored||"").includes(l)).reduce((n,l)=>n+VAL[l],0);
 const warpsIn=list=>mode=="daily"?[...new Set(list.flat())].filter(i=>S.portals[1].includes(i)&&!used(i)).length:0;
+// where a side letter warps to: the same letter straight across, otherwise any matching letter on your side borders
+const opposite=i=>edge(i)=="left"?i+N-1:edge(i)=="right"?i-N+1:edge(i)=="top"?i+N*(N-1):i-N*(N-1);
+function warpTo(p,i){const ok=j=>j!=i&&!CORNERS[j]&&!MIDS.includes(j)&&!used(j)&&!pend.some(x=>x.i==j)&&S.board[j]==S.board[i];
+if(ok(opposite(i)))return [opposite(i)];return Array.from({length:N*N},(_,j)=>j).filter(j=>sides(p).includes(edge(j))&&ok(j))}
 function applyMove(v){const {p,portals,list,cells}=v;const warped=warpsIn(list);
 const fresh=[...cells].filter(i=>edge(i)&&!MIDS.includes(i)&&!used(i));
 for(const w of S.words)if(!w.access.includes(p)&&w.cells.some(i=>cells.has(i)))w.access.push(p);
@@ -353,8 +377,7 @@ for(const c of list)S.words.push({by:p,access:[p],cells:c});
 const text=list[0].map(i=>S.board[i]).join(""),launched=fresh.filter(i=>portals.includes(i));
 S.portals[p]=portals.filter(i=>!launched.includes(i));
 if(mode=="daily"){for(const [entry,exit] of S.pairs||[])if(fresh.includes(entry)&&!used(exit)&&!S.portals[p].includes(exit))S.portals[p].push(exit)}
-else for(const i of fresh)if(!launched.includes(i)&&sides(p).includes(edge(i))&&P[p].q.includes(quad(i)))
-for(let j=0;j<N*N;j++)if(sides(p).includes(edge(j))&&!MIDS.includes(j)&&!CORNERS[j]&&quad(j)!=quad(i)&&S.board[j]==S.board[i]&&!used(j)&&!S.portals[p].includes(j))S.portals[p].push(j);
+else for(const i of fresh)if(!launched.includes(i)&&sides(p).includes(edge(i)))for(const j of warpTo(p,i))if(!S.portals[p].includes(j))S.portals[p].push(j);
 const won=[...cells].some(i=>edge(i)==P[p].goal);
 S.score=(S.score||0)+pend.length;
 const gain=mode=="daily"?points(list)+warped*WARP:0;if(warped)S.warps=(S.warps||0)+warped;S.points=(S.points||0)+gain; // before the rack changes
@@ -372,8 +395,8 @@ if(won){S.over="Player "+p+" wins with "+text+"!";reset();cur=null;say(mode=="da
 end("Player "+p+" played "+text+"."+(S.portals[p].length?" Warp ready next turn.":""))}
 
 const mine=()=>mode!="online"||(!!net&&net.seat==me());
-function refill(){S.rack.push(...(S.pendingSwap||[]));S.pendingSwap=null;S.rack.push(...S.bag.splice(0,Math.max(0,10-S.rack.length)));S.hidden=false}
-function end(t){const out=S.out||[];do S.turn=(S.turn+1)%S.order.length;while(out.includes(me())&&out.length<S.order.length);S.hidden=true;S.last=t;reset();across=null;cur=null;
+function refill(){S.rack.push(...(S.pendingSwap||[]));S.pendingSwap=null;pull(S.bag,S.rack);S.hidden=false}
+function end(t){const out=S.out||[];let q=me();for(let k=0;k<S.order.length;k++){q=q%S.order.length+1;if(!out.includes(q))break}S.turn=S.order.indexOf(q);S.hidden=true;S.last=t;reset();across=null;cur=null;
 if(mode!="local")refill();if(mode=="daily")t=t.replace("Player 1 ","You ");say(t);draw();if(mode=="online")sync()}
 const isAcross=()=>across??["left","right"].includes(P[me()].goal);
 const playable=i=>!CORNERS[i]&&!(MIDS.includes(i)&&i!=P[me()].start)&&!edge(i)||i==P[me()].start;
@@ -383,9 +406,11 @@ for(let n=0;n<N-1;n++){if(L.wraps)j=ring(j,d,1);else{if(line(j,d).n==N-1)break;j
 if(open(j))return j;if(!letter(j)&&!(L.wraps&&rim(j,d)))break}return null}
 function draw(){
 $("chat").hidden=mode!="online";$("endg").hidden=!(net&&net.saved)||!!S.over||(S.out||[]).includes(net.seat);$("tleft").hidden=$("endg").hidden;
-const p=me(),b=$("board");b.innerHTML="";b.style.width=zoom+"%";b.style.gridTemplateColumns="repeat("+N+",1fr)";b.style.setProperty("--f",57/N+"cqw");
+const p=me(),b=$("board");b.innerHTML="";b.style.width=zoom+"%";$("zl").textContent=Math.round(zoom)+"%";b.style.gridTemplateColumns="repeat("+N+",1fr)";b.style.setProperty("--f",57/N+"cqw");
 document.documentElement.style.setProperty("--pc",P[p].col);
 const first=!S.words.some(w=>w.by==p),warp=S.portals[p].some(j=>!used(j));
+const guide={};if(mode!="daily"&&!S.over)for(const q of S.order){if(S.words.some(w=>w.by==q)||(S.out||[]).includes(q)||(q==p&&pend.length))continue;
+const g=P[q],d=g.goal=="top"||g.goal=="bottom"?N:1,fwd=g.goal=="bottom"||g.goal=="right";[..."START"].forEach((l,k)=>{const j=fwd?g.start+k*d:g.start-(4-k)*d;guide[j]={l,q,a:j==g.start?{top:"\u2191",bottom:"\u2193",left:"\u2190",right:"\u2192"}[g.goal]:""}})}
 for(let i=0;i<N*N;i++){const e=document.createElement("div"),x=pend.some(q=>q.i==i),n=S.order.find(q=>P[q].start==i);
 e.className="c"+(CORNERS[i]?" k":x?" p":S.board[i]?" t":"")+(S.portals[p].includes(i)&&!used(i)?" w":warp&&mode!="daily"&&edge(i)&&sides(p).includes(edge(i))&&S.board[i]&&!used(i)&&!CORNERS[i]?" dim":"");
 if(edge(i)==P[p].goal)e.className+=" goal";
@@ -395,13 +420,14 @@ if((sel!=null)&&open(i))e.className+=" can";
 if(cur===i){e.className+=" cur";e.dataset.arrow=isAcross()?"\u2192":"\u2193"}
 e.textContent=x?letter(i):S.board[i]||(n?"P"+n:"");
 if(n&&!S.board[i]&&!x)e.style.background=P[n].col;
+const hint=guide[i];if(hint&&!x&&!S.board[i]){e.textContent=hint.l;e.classList.add("guide");e.style.setProperty("--gc",P[hint.q].col);if(hint.a)e.dataset.g=hint.a}
 if(mode=="daily"&&(x||S.board[i]))e.dataset.v=VAL[x?letter(i):S.board[i]];
 const w=S.words.find(w=>w.cells.includes(i)),placed=!edge(i)||MIDS.includes(i);
 if(x||(w&&placed)){e.classList.add("tile");e.style.setProperty("--tc",P[x?p:w.by].col)}
 else if(w)e.style.boxShadow="inset 0 -.45cqw "+P[w.by].col;
 const lw=S.words[S.words.length-1];if(lw&&lw.cells.includes(i))e.className+=" last";
 e.onclick=()=>tap(i);e.dataset.i=i;if(x)e.onpointerdown=v=>drag(v,pend.find(q=>q.i==i).k,i);b.appendChild(e)}
-$("who").innerHTML=label(S.over)||'<b style="color:'+P[p].col+'">'+nm(p)+"'s turn</b><br>Reach the "+P[p].goal+" edge \u00b7 "+S.bag.length+" tiles in bag"+(warp?"<br>\u2726 Warp ready: build from a blue letter":"");
+$("who").innerHTML=label(S.over)||'<b style="color:'+P[p].col+'">'+nm(p)+"'s turn</b><br>Reach the "+P[p].goal+" edge \u00b7 "+S.bag.length+" tiles in bag"+(warp?"<br>\u2726 Warp ready: start a word on a blue letter ("+[...new Set(S.portals[p].filter(j=>!used(j)).map(j=>S.board[j]+" on the "+edge(j)))].join(", ")+")":"");
 $("players").innerHTML=S.order.map(q=>'<div class="pl'+(q==p?" on":"")+((S.out||[]).includes(q)?" gone":"")+'" style="--c:'+P[q].col+'"><b>'+nm(q)+"</b></div>").join("");
 $("log").innerHTML=(S.log||[]).map(m=>'<li><b style="color:'+P[m.p].col+'">'+(net&&net.saved?nm(m.p):"P"+m.p)+"</b> "+m.t+(mode=="daily"&&Number.isInteger(m.n)?" (+"+m.n+")":"")+"</li>").join("")||"<li>Nothing yet</li>";
 const r=$("rack");r.innerHTML="";
@@ -410,10 +436,11 @@ if(swapping?marks.has(k):sel==k)e.classList.add("s");
 e.onclick=()=>{if(S.over)return;if(swapping)marks.has(k)?marks.delete(k):marks.add(k);
 else if(cur!=null&&firstOpen(cur)!=null){put(firstOpen(cur),k);return}else sel=sel==k?null:k;draw()};e.dataset.k=k;e.onpointerdown=v=>drag(v,k,null);r.appendChild(e)});
 const pv=$("preview");let v=null;pv.className="";
+const warpNote=v=>{const i=[...v.cells].find(i=>edge(i)&&!MIDS.includes(i)&&!used(i)&&sides(v.p).includes(edge(i))&&!v.portals.includes(i)&&warpTo(v.p,i).length);if(i==null)return "";const j=warpTo(v.p,i)[0];return " \u00b7 warps to the "+S.board[i]+" on the "+edge(j)};
 if(S.over)pv.textContent="";
 else if(swapping)pv.textContent=marks.size+" tile"+(marks.size==1?"":"s")+" selected";
-else if(!pend.length)pv.textContent=sel!=null?"Now tap a square":first?"Start on your flashing square":"";
-else{v=check();pv.className=v.err?"no":"ok";pv.textContent=v.err||"\u2713 "+v.list.map(c=>c.map(j=>letter(j)||S.board[j]).join("")).join(" + ")+(mode=="daily"?" \u00b7 "+(points(v.list)+warpsIn(v.list)*WARP)+" pts"+(warpsIn(v.list)?" \uD83C\uDF00":""):"")}
+else if(!pend.length)pv.textContent=sel!=null?"Now tap a square":first?"Start on your flashing square, the way the faded word points":"Tap a square and type, or tap a tile";
+else{v=check();pv.className=v.err?"no":"ok";pv.textContent=v.err||"\u2713 "+v.list.map(c=>c.map(j=>letter(j)||S.board[j]).join("")).join(" + ")+(mode=="daily"?" \u00b7 "+(points(v.list)+warpsIn(v.list)*WARP)+" pts"+(warpsIn(v.list)?" \uD83C\uDF00":""):warpNote(v))}
 $("go").disabled=!v||!!v.err;
 $("undo").disabled=$("clr").disabled=!pend.length&&!marks.size&&!swapping;
 $("clr").textContent=swapping?"Cancel":"Clear";
@@ -488,7 +515,7 @@ if(!swapping){if(!S.bag.length)return say("The bag is empty.");reset();cur=null;
 const k=[...marks];if(!k.length){reset();return draw()}
 if(k.length>S.bag.length)return say("Only "+S.bag.length+" tiles left in the bag.");
 const out=k.map(x=>S.rack[x]);S.rack=S.rack.filter((_,x)=>!marks.has(x));
-S.rack.push(...S.bag.splice(0,k.length));
+pull(S.bag,S.rack,S.rack.length+k.length);
 const fresh=S.rack.splice(-k.length);S.pendingSwap=fresh;S.bag=mode=="daily"?[...S.bag,...out]:shuffle([...S.bag,...out]);S.score=(S.score||0)+(mode=="daily"?k.length:0);S.passes=0;end("Player "+me()+" swapped "+k.length+".")};
 $("pass").onclick=()=>{if(S.over||!mine())return;
 if(mode=="daily")ask("Give up on today's puzzle? Your streak resets.",()=>{S.over="You gave up.";record(false);reset();cur=null;draw()});
@@ -505,8 +532,16 @@ $("n").onchange=()=>$("new").onclick();
 $("quit").onclick=()=>$("new").onclick();
 $("again").onclick=()=>{cur=null;if(mode=="online"){if(net&&net.host){start(S.order.length);show(S);sync()}}else newGame()};
 $("look").onclick=()=>{S.seen=true;draw()};
-$("zin").onclick=()=>{zoom=Math.min(250,zoom+25);draw()};
-$("zout").onclick=()=>{zoom=Math.max(100,zoom-25);draw()};
+function setZoom(z,cx,cy){const w=$("wrap"),r=w.getBoundingClientRect(),x=cx==null?r.width/2:cx-r.left,y=cy==null?r.height/2:cy-r.top,old=zoom;
+zoom=Math.max(100,Math.min(300,z));const f=zoom/old,left=(w.scrollLeft+x)*f-x,top=(w.scrollTop+y)*f-y;$("board").style.width=zoom+"%";w.scrollLeft=left;w.scrollTop=top;$("zl").textContent=Math.round(zoom)+"%"}
+$("zin").onclick=()=>setZoom(zoom+25);
+$("zout").onclick=()=>setZoom(zoom-25);
+{const w=$("wrap"),gap=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);let pinch=null;
+w.addEventListener("touchstart",e=>{if(e.touches.length==2)pinch={d:gap(e.touches),z:zoom}},{passive:true});
+w.addEventListener("touchmove",e=>{const t=e.touches;if(!pinch||t.length!=2)return;e.preventDefault();setZoom(pinch.z*gap(t)/pinch.d,(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2)},{passive:false});
+for(const n of ["touchend","touchcancel"])w.addEventListener(n,e=>{if(e.touches.length<2)pinch=null});
+w.addEventListener("gesturestart",e=>e.preventDefault());
+w.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();setZoom(zoom-e.deltaY,e.clientX,e.clientY)},{passive:false})}
 $("helpb").onclick=()=>$("help").hidden=false;
 $("closeh").onclick=()=>$("help").hidden=true;
 addEventListener("keydown",e=>{
@@ -851,7 +886,7 @@ let added=false;for(const m of d.chat){if(m.n<=n.last)continue;chatLine({p:S.ord
 async function savedPull(){const n=net;if(!n||!n.saved||n.busy)return;n.busy=true;
 try{const d=await rpc("krik_game",{game_id:n.id});if(net===n){if(d)applyGame(d);else openAccount()}}catch(e){}n.busy=false}
 async function savedPush(){const n=net,state=S;n.busy=true;
-try{n.version=await rpc("krik_move",{game_id:n.id,seen:n.version,state});log("move");if(net===n&&!state.over)say(state.last+" Saved.")}
+try{n.version=await rpc("krik_move",{game_id:n.id,seen:n.version,state});log("move");ping(n.id);if(net===n&&!state.over)say(state.last+" Saved.")}
 catch(e){if(net!==n)return;n.version=0;n.busy=false;await savedPull();say("That move didn't save: "+e.message);return}n.busy=false}
 async function savedSay(text){const n=net;$("chatin").value="";
 try{await rpc("krik_say",{game_id:n.id,body:text});savedPull()}catch(e){if(net===n){say("That message didn't send.");$("chatin").value=text}}}
@@ -878,7 +913,27 @@ if(rows.length<2)box.append(el("p","Add friends to compete with them.","empty"))
 if(want=="day"&&!rows.some(r=>r.me&&r.played))box.append(btn("Play today\u2019s puzzle",async()=>{$("acct").hidden=true;playDaily();log("daily")}))}
 const toBoard=()=>{wantBoard=true;openAccount()};
 async function openSettings(){page("aset");$("ren").value=myName;$("pw").value="";$("pwf").hidden=!await passwordUser();
-$("atheme").innerHTML=$("theme").innerHTML;$("atheme").value=$("theme").value}
+$("atheme").innerHTML=$("theme").innerHTML;$("atheme").value=$("theme").value;await showPush()}
+// ---- "your turn" notifications
+let pushKey="";
+const ping=id=>{try{sb.functions.invoke("krik-push",{body:{action:"turn",game:id}}).catch(()=>{})}catch(e){}}; // an alert failing never blocks the game
+const canPush=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+async function askPush(body){const {data,error}=await sb.functions.invoke("krik-push",{body});if(error)throw new Error("Notifications aren't set up on the server yet.");return data}
+const bytes=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((t.length+3)%4)),c=>c.charCodeAt(0));
+const mine_=async()=>{const reg=await navigator.serviceWorker.getRegistration();return reg?reg.pushManager.getSubscription():null};
+const savePush=s=>{const j=s.toJSON();return rpc("krik_push_save",{endpoint:j.endpoint,p256dh:j.keys.p256dh,auth_key:j.keys.auth})};
+async function showPush(){const b=$("pushb"),t=$("pusht"),note_=$("pushnote");b.hidden=t.hidden=true;note_.textContent="";
+if(!canPush()){note_.textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)?"On iPhone: in Safari tap Share, then Add to Home Screen. Open KRIK from that new icon, sign in, and come back here. (Needs iOS 16.4 or later.)":"This browser can't show notifications.";return}
+if(Notification.permission=="denied"){note_.textContent="Notifications are blocked for this site. Allow them in your browser or phone settings, then come back.";return}
+try{await navigator.serviceWorker.register("sw.js");const s=await mine_();if(s)await savePush(s);if(!pushKey)pushKey=(await askPush({action:"key"})).key;
+b.hidden=false;b.textContent=s?"Turn off notifications":"Turn on notifications";b.dataset.on=s?"1":"";t.hidden=!s;if(s)note_.textContent="You'll get an alert on this device when it's your turn."}
+catch(e){note_.textContent="Notifications aren't set up yet."}}
+async function dropPush(){if(!canPush())return;const s=await mine_();if(!s)return;await rpc("krik_push_remove",{endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}
+async function togglePush(){
+if($("pushb").dataset.on){await dropPush();return showPush()}
+// the permission question has to come straight from the tap, especially on iPhone
+if(await Notification.requestPermission()!="granted")return showPush();
+const reg=await navigator.serviceWorker.ready;await savePush(await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(pushKey)}));await showPush()}
 // ---- progress that follows the account: daily puzzle, streak, one-device game, board background
 const KEYS_={stats:"krikStats2",daily:"krikDaily6",local:"krik",theme:"krikTheme"};
 const disk=(k,v)=>{try{if(v===undefined)return localStorage[k]||"";if(v)localStorage[k]=v;else delete localStorage[k]}catch(e){return""}};
@@ -918,6 +973,7 @@ document.addEventListener("visibilitychange",()=>{if(sb&&myName&&owner){if(docum
 // save one last time, then clear this device so the next person starts clean
 async function signOut(){watchSaves();if(syncing)await syncing.catch(()=>{});
 try{await syncSaves()}catch(e){if(!/isn't set up/.test(e.message))throw new Error("Couldn't save your progress, so you're still signed in. Try again.")}
+await dropPush().catch(()=>{});
 const saved=!!owner;myName="";owner="";await sb.auth.signOut();
 if(saved){for(const k of [...Object.values(KEYS_),"krikOwner","krikLocalAt","krikThemeAt"])disk(k,"");lastLocal="";setTheme("");$("theme").value="";playLocal();$("home").hidden=true;$("acct").hidden=false}
 signedOut()}
@@ -933,11 +989,13 @@ $("ba").onclick=openAccount;$("aback").onclick=()=>{if(!$("ain").hidden&&at=="ad
 $("afbtn").onclick=()=>page("afr");
 $("agear").onclick=act(openSettings);$("abars").onclick=act(showRecord);
 $("aplus").onclick=()=>$("anewg").click();
-$("endg").onclick=()=>{if(!net||!net.saved||S.over)return;const id=net.id;ask(S.order.length-(S.out||[]).length>2?"Forfeit this game? You take a loss and the others keep playing.":"Forfeit this game? Your friend wins.",()=>rpc("krik_forfeit",{game_id:id}).then(savedPull).catch(e=>say(e.message)))};
+$("endg").onclick=()=>{if(!net||!net.saved||S.over)return;const id=net.id;ask(S.order.length-(S.out||[]).length>2?"Forfeit this game? You take a loss and the others keep playing.":"Forfeit this game? Your friend wins.",()=>rpc("krik_forfeit",{game_id:id}).then(()=>{ping(id);return savedPull()}).catch(e=>say(e.message)))};
 $("hlb").onclick=$("wlb").onclick=toBoard;$("albbtn").onclick=act(showBoard);
 $("whoami2").onclick=()=>{wantSettings=true;openAccount()};
 $("renf").onsubmit=act(async()=>{const name=typed("ren");if(name==myName)return note("That\u2019s already your name.");myName=await rpc("krik_rename",{name});badge();await refresh();note("You\u2019re now "+myName+".")});
 $("pwf").onsubmit=act(async()=>{const password=$("pw").value;if(password.length<6)throw new Error("Passwords need at least 6 characters.");const {error}=await sb.auth.updateUser({password});if(error)throw error;$("pw").value="";note("Password changed.")});
+$("pushb").onclick=act(togglePush);
+$("pusht").onclick=act(async()=>{const r=await askPush({action:"test"});note(r.sent?"Test sent. It should pop up in a few seconds.":"The test couldn't be delivered. Turn notifications off and on again.")});
 $("atheme").onchange=e=>{$("theme").value=e.target.value;setTheme(e.target.value)};
 $("astats").onclick=act(showStats);
 $("whoami3").onclick=()=>$("menu").click();$("acancel").onclick=()=>picking(false);
@@ -948,7 +1006,7 @@ $("anf").onsubmit=act(async()=>{await rpc("krik_claim_username",{name:typed("an"
 $("addf").onsubmit=act(async()=>{const name=typed("addn"),how=await rpc("krik_add_friend",{name});$("addn").value="";await refresh();note(how=="accepted"?"You and "+name+" are now friends.":"Request sent to "+name+".")});
 $("astart").onclick=act(async()=>{const names=[...$("apick").querySelectorAll("input:checked")].map(x=>x.value);
 if(names.length<1||names.length>3)throw new Error("Tick 1 to 3 friends.");
-const id=await rpc("krik_new_game",{opponents:names,state:deal(names.length+1)});await openGame(id)});
+const id=await rpc("krik_new_game",{opponents:names,state:deal(names.length+1)});await openGame(id);ping(id)});
 $("alink").onclick=()=>copy("Add me on KRIK: "+SITE()+"?friend="+myName,$("alink"));
 $("asignout").onclick=act(signOut);
 for(const [id,kind] of [["bd","daily"],["bl","local"],["bh","room"],["bj","room"]])$(id).addEventListener("click",()=>log(kind));
@@ -957,7 +1015,7 @@ try{await accountClient();const {data}=await sb.auth.getSession();if(!data.sessi
 function accountBoot(){if(inClaude()){$("ba").hidden=$("hlb").hidden=true;return}
 const f=(new URLSearchParams(location.search).get("friend")||"").toLowerCase();let google=false;
 try{if(NAME.test(f))sessionStorage.krikFriend=f;google=!!sessionStorage.krikGoogle;delete sessionStorage.krikGoogle}catch(e){}
-if(f||google)openAccount();else restore()}
+if(f||google||/[?&]play=1/.test(location.search))openAccount();else restore()}
 document.getElementById("acct").prepend(document.querySelector("#home .deco").cloneNode(true));
 
 const oldHost=store(sessionStorage,"krikHost"),oldGuest=store(sessionStorage,"krikGuest");
