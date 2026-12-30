@@ -330,7 +330,7 @@ body:not(.daily) #board:not(.themed) .c:not(.t):not(.p):not(.k):not(.w):not(.til
 <header><button id="menu">Home</button><h1 class="logo" aria-label="KRIK"><i>K</i><i>R</i><i>I</i><i>K</i></h1>
 <div class="hr"><button id="helpb">Help</button><button id="whoami3" hidden></button></div>
 </header>
-<main><div id="left"><div id="wrap"><div id="board"></div></div><div class="zoomrow"><select id="theme" aria-label="Board background"><option value="">Classic</option><option value="space">Space</option><option value="jungle">Jungle</option><option value="ocean">Ocean</option><option value="desert">Desert</option><option value="snow">Snowy peaks</option></select><div class="zoom"><button id="zout" type="button" aria-label="Zoom out">&minus;</button><span id="zl">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button></div></div><div class="setup"><select id="n" aria-label="Players"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select><button id="new">New game</button></div></div>
+<main><div id="left"><div id="wrap"><div id="board"></div></div><div class="zoomrow"><select id="theme" aria-label="Board background"><option value="football">Football</option><option value="">Classic</option><option value="space">Space</option><option value="jungle">Jungle</option><option value="ocean">Ocean</option><option value="desert">Desert</option><option value="snow">Snowy peaks</option></select><div class="zoom"><button id="zout" type="button" aria-label="Zoom out">&minus;</button><span id="zl">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button></div></div><div class="setup"><select id="n" aria-label="Players"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select><button id="new">New game</button><button id="names">Player names</button></div></div>
 <div id="side"><div class="card"><div id="who"></div><div id="players"></div><div id="tleft" hidden></div><button id="endg" hidden>Forfeit game</button></div>
 <div id="dock"><div id="msg" role="status"></div><div id="preview" aria-live="polite"></div><div id="rack"></div>
 <div class="row"><button id="go">Submit word</button></div>
@@ -340,8 +340,8 @@ body:not(.daily) #board:not(.themed) .c:not(.t):not(.p):not(.k):not(.w):not(.til
 <details class="card"><summary>Rules</summary>
 <p>Build words from your start square to the far edge. Your first word uses your start square; later words must use your own chain or a warp. Using a letter in another word lets you build from that word too.</p>
 <p>A word that runs up to a border letter uses it, with no tile needed, if that spells a word. Using one on your far edge wins.</p>
-<p><b>Wrap-around:</b> a word can run off one of your side edges and continue from the other side in the same row or column. The two border letters there are optional. You can't wrap across your start or goal edge.</p>
-<p><b>Word Warp:</b> end a word on a side letter (left or right for a top or bottom player) and the same letter on the other side turns blue. On your next turn, start a new word from that blue letter.</p>
+
+<p><b>Word Warp:</b> end a word on a side letter in one of your two quarters of the board. The same letter on your side borders in the other two quarters turns blue. On your next turn, start a new word from a blue letter.</p><p>You can’t use the border letters along your own starting edge.</p>
 <p>Tap a tile then a square, or drag it. Drag within the tray to reorder.</p><p>Turn: play, swap or pass. If the bag is empty and everyone passes in a row, the game is a draw.</p></details>
 </details></div></main>
 <div id="home" class="over"><button id="whoami2" hidden></button><div class="deco" aria-hidden="true"><i style="left:6%;top:14%;--s:52px;--r:-18deg;--d:-0s">W</i><i style="left:84%;top:11%;--s:44px;--r:14deg;--d:-1.3s">O</i><i style="left:3%;top:46%;--s:38px;--r:12deg;--d:-2.1s">R</i><i style="left:87%;top:40%;--s:56px;--r:-10deg;--d:-0.6s">D</i><i style="left:10%;top:76%;--s:60px;--r:16deg;--d:-1.8s">S</i><i style="left:80%;top:74%;--s:46px;--r:-16deg;--d:-2.6s">Q</i><i style="left:24%;top:89%;--s:36px;--r:-8deg;--d:-0.9s">A</i><i style="left:66%;top:90%;--s:50px;--r:10deg;--d:-1.6s">Z</i><i style="left:20%;top:5%;--s:30px;--r:22deg;--d:-2.3s">E</i><i style="left:68%;top:3%;--s:34px;--r:-24deg;--d:-0.4s">T</i></div><h1 aria-label="KRIK"><i style="--r:-7deg;--d:0s">K</i><i style="--r:5deg;--d:.08s">R</i><i style="--r:-4deg;--d:.16s">I</i><i style="--r:7deg;--d:.24s">K</i></h1>
@@ -379,6 +379,7 @@ body:not(.daily) #board:not(.themed) .c:not(.t):not(.p):not(.k):not(.w):not(.til
 <div id="chatlog" role="log" aria-live="polite"></div>
 <form id="chatf"><input id="chatin" maxlength="200" placeholder="Message" autocomplete="off" aria-label="Chat message"><button>Send</button></form></div>
 <div id="lobby" class="over" hidden><h2 id="lt"></h2><p id="lp" role="status"></p><button id="copy">Copy invite link</button><button id="lstart">Start game</button><button id="lback">Back</button></div>
+<div id="namesbox" class="over" hidden><h2>Player names</h2><form id="namesform"><div id="namefields"></div><button id="namesave">Save</button> <button type="button" id="namecancel">Cancel</button></form></div>
 <div id="cover" class="over" hidden><h2 id="next"></h2><div id="recap"></div><button id="ready">Show tiles</button><button id="quit">New game</button></div>
 <div id="win" class="over" hidden><h2 id="wint"></h2><p id="answer"></p><div id="stats"></div><p id="count"></p><button id="again">Play again</button><button id="share">Share result</button><button id="wlb" hidden>🏆 Friends leaderboard</button><button id="wmenu">Menu</button><textarea id="sharebox" rows="16" cols="28" readonly hidden></textarea><button id="look">See the board</button></div>
 <div id="ask" class="over" hidden><h2 id="askt"></h2><button id="yes">Yes</button><button id="no">Cancel</button></div>
@@ -386,13 +387,8 @@ body:not(.daily) #board:not(.themed) .c:not(.t):not(.p):not(.k):not(.w):not(.til
 <p><b>Goal:</b> build words from your flashing start square to the outlined edge across the board.</p>
 <p><b>Place tiles:</b> drag a tile, or tap a tile and then a square.</p>
 <p><b>Typing:</b> click where your word starts and type the whole word, including letters already on the board. Click the square again to switch between across and down. Backspace undoes, Enter submits, Esc clears.</p>
-<p><b>Wrap-around:</b> words can run off a side edge and carry on from the other side.</p>
-<p><b>Daily puzzle:</b> one board a day, the same for everyone. Everyone gets the same letters in the same order, up to 5 new ones per word. Swapping costs a word. Water can’t be built on, and each letter in the sand costs 5 points. Reach the bottom; par is 5 words.</p>
-<p><b>Daily special:</b> each day has one bonus challenge for extra points. It is optional.</p><p><b>Daily warps:</b> only the pink and cyan letters warp. Run a word into one in the top half, then from your next turn start a word on its match in the bottom half. Each warp used adds 15 points.</p>
-<p><b>Points:</b> daily only. Letters are worth their Scrabble values, but each letter scores only the first time you use it (87 is the most). Green keys have already scored.</p>
-<p><b>Chat:</b> in online rooms, tap Chat beside the board (below it on phones) to message the other players.</p>
-<p><b>Board:</b> pick a background from the menu at the top. It only changes your own screen.</p>
-<p><b>Check:</b> the line above your tiles shows whether your word will be accepted before you submit.</p></div>
+
+<p><b>Daily puzzle:</b> golf, with words. One board a day, the same for everyone. Start your first word from any top letter and reach the bottom. Each word is one stroke, and so is a swap. Words can be any length. Par is 5.</p><p><b>Limit:</b> nine strokes. If you don’t make it, you score 10.</p><p><b>Colored letters:</b> use the higher one and you get that stroke back. On your next turn you can start from its match, closer to the bottom.</p><p><b>Hazards:</b> sand and water squares can’t be used.</p><p><b>Check:</b> the line above your tiles shows whether your word will be accepted before you submit.</p></div>
 <button id="closeh">Got it</button></div>
 <script src="config.js"></script>
 <script>
@@ -401,7 +397,7 @@ const TWO=new Set("AD AH AM AN AS AT AW AX BE BY DO EX GO HA HE HI HO ID IF IN I
 const WT={E:12,A:9,I:9,O:8,U:4,T:6,N:6,R:6,S:6,L:4,D:4,M:3,C:3,G:3,H:3,P:3,B:2,F:2,Y:2,K:2,V:2,W:2,J:1,Q:1,X:1,Z:1};
 const P=[null,{edge:"top",goal:"bottom",start:10,q:[1,2],col:"#e11d48"},{edge:"bottom",goal:"top",start:430,q:[3,4],col:"#0d9488"},{edge:"right",goal:"left",start:230,q:[2,3],col:"#d97706"},{edge:"left",goal:"right",start:210,q:[1,4],col:"#9333ea"}];
 let N=21,H=10,MIDS,CORNERS,mode="local",net=null,day=0;
-function setSize(n){N=n;H=(n-1)/2;const st=[H,N*(N-1)+H,H*N+N-1,H*N];st.forEach((v,k)=>P[k+1].start=v);MIDS=st;
+function setSize(n){N=n;H=(n-1)/2;const st=[H,N*(N-1)+H,H*N+N-1,H*N];st.forEach((v,k)=>P[k+1].start=v);MIDS=mode=="daily"?[]:st;
 CORNERS={0:"K",[N-1]:"R",[N*N-1]:"I",[N*(N-1)]:"K"}}
 setSize(21);
 const $=id=>document.getElementById(id);
@@ -423,21 +419,22 @@ const pool=Object.entries(daily?WT:WT2).flatMap(([l,w])=>Array(w).fill(l));
 const bag=shuffle([...pool,...pool],rand);
 const D={order:[1,2,3,4].slice(0,n),turn:0,bag,rack:daily?bag.splice(0,10):pull(bag,[]),words:[],portals:{1:[],2:[],3:[],4:[]},passes:0,over:"",hidden:false,
 board:Array.from({length:N*N},(_,i)=>CORNERS[i]||(edge(i)&&!MIDS.includes(i)?pool[rand()*pool.length|0]:"")),log:[]};
-// opposite borders carry the same letters, so every side letter has a twin straight across
-if(!daily)for(let k=1;k<N-1;k++){D.board[k*N]=D.board[k*N+N-1];D.board[N*(N-1)+k]=D.board[k]}
 return D}
 function start(n,rand){S=deal(n,rand);
 if(mode=="online"&&!(net&&net.saved)&&n>1){shuffle(S.order);S.turn=S.order.indexOf(1)} // rooms: seats are dealt at random, turns still go 1,2,3,4
 reset();across=null;say("Player 1: start on your coloured square.");draw()}
 function reset(){pend=[];sel=null;swapping=false;marks=new Set()}
-const nm=p=>net&&net.saved&&net.names[p]||"Player "+p;
+// pass-and-play names are kept on this phone and reused in the next game
+const localNames=()=>{try{const a=JSON.parse(localStorage.krikNames);return Array.isArray(a)?a:[]}catch(e){return []}};
+const cleanName=t=>String(t||"").replace(/[<>&"'`]/g,"").trim().slice(0,12);
+const nm=p=>mode=="local"&&cleanName(localNames()[p-1])||net&&net.saved&&net.names[p]||"Player "+p;
 const label=t=>String(t||"").replace(/Player ([1-4])/g,(m,p)=>nm(+p));
 const say=t=>$("msg").textContent=label(t);
 const used=i=>S.words.some(w=>w.cells.includes(i));
 const letter=i=>{const x=pend.find(p=>p.i==i);if(x)return S.rack[x.k];return (edge(i)&&!used(i))?"":S.board[i]};
-// wrap-around: only across your two side edges, never across your start/goal edges
+// words stop at the edge of the board: a side letter only links to the far side through a warp
 let flat=false; // set while reading a word that starts from a warp letter, so it can't run back round into the letter it came from
-const line=(i,d)=>{const n=d==1?C(i):R(i),o=d==1?R(i):C(i);return {n,base:i-n*d,wraps:!flat&&o>0&&o<N-1&&(d==1)==["top","bottom"].includes(P[me()].goal)}};
+const line=(i,d)=>{const n=d==1?C(i):R(i),o=d==1?R(i):C(i);return {n,base:i-n*d,wraps:false}};
 const ring=(i,d,s)=>{const L=line(i,d);return L.base+((L.n+s+N)%N)*d};
 const rim=(i,d)=>{const n=line(i,d).n;return n==0||n==N-1};
 // next letter from i going s (+1/-1); skipped = empty border squares jumped over
@@ -450,7 +447,6 @@ for(let a=next(i,d,1);a.j!=null&&!c.includes(a.j);a=next(a.j,d,1))c.push(a.j);
 return c}
 function check(){
 if(!pend.length)return {err:"Place some tiles first."};
-if(mode=="daily"&&pend.length>CAP)return {err:"Up to "+CAP+" new letters per word."};
 const p=me(),is=pend.map(x=>x.i),row=is.every(i=>R(i)==R(is[0])),col=is.every(i=>C(i)==C(is[0]));
 if(!row&&!col)return {err:"Tiles must be in one row or column."};
 const d=row?1:N,portals=S.portals[p];
@@ -459,7 +455,7 @@ const found=new Map();let bad="";
 const word=c=>c.map(j=>letter(j)||S.board[j]).join(""),ok=w=>(w.length==2?TWO:WORDS).has(w);
 for(const i of is)for(const k of [1,N]){
 flat=true;const run=span(i,k);flat=portals.some(j=>(j==run[0]-k||j==run[run.length-1]+k)&&(k==N||R(j)==R(i)));
-const c=span(i,k),free=j=>edge(j)&&!MIDS.includes(j)&&!CORNERS[j]&&!used(j)&&!pend.some(x=>x.i==j);
+const c=span(i,k),free=j=>edge(j)&&(edge(j)!=P[me()].edge||topStart())&&!MIDS.includes(j)&&!CORNERS[j]&&!used(j)&&!pend.some(x=>x.i==j);
 let v;
 if(line(i,k).wraps){
 // the two border letters where the word crosses or ends are optional
@@ -472,32 +468,32 @@ const open=j=>j>=0&&j<N*N&&(k==N||R(j)==R(c[0]))&&free(j);
 const s=c[0]-k,e=c[c.length-1]+k;v=[c];
 if(open(s))v.push([s,...c]);if(open(e))v.push([...c,e]);if(open(s)&&open(e))v.push([s,...c,e]);
 }
-const hot=x=>x.some(j=>portals.includes(j));
+const hot=x=>x.some(j=>portals.includes(j)||topStart()&&k==N&&edge(j)=="top");
 // prefer a glowing daily letter, then the longer word, then the border letter right next to it over the wrapped one
 const glow=x=>mode=="daily"&&x.some(j=>(S.pairs||[]).some(q=>q[0]==j)),spread=x=>x.reduce((t,j,n)=>n?t+Math.abs(j-x[n-1]):0,0);
 v.sort((x,y)=>hot(y)-hot(x)||glow(y)-glow(x)||y.length-x.length||spread(x)-spread(y));
 const good=v.find(x=>x.length>1&&ok(word(x))),want=v[0];
 if(hot(want)&&!(good&&hot(good)))bad=word(want);
 else if(good)found.set(good.join(),good);
-else if(c.length>1)bad=word(c);
+else if(c.length>1){const near=v.find(x=>x.every((j,n)=>!n||Math.abs(j-x[n-1])==1||Math.abs(j-x[n-1])==N))||c;bad=near.length>c.length?word(near)+" (or "+word(c)+")":word(c)}
 flat=false}
 flat=false;
 if(bad)return {err:bad+" is not in the word list."};
 const list=[...found.values()].sort((x,y)=>y.length-x.length);
 if(!list.length)return {err:"Words need at least two letters."};
 const cells=new Set(list.flat()),first=!S.words.some(w=>w.by==p);
-if(first){if(!cells.has(P[p].start))return {err:"Your first word must use your start square."}}
+if(first){if(mode=="daily"){if(![...cells].some(i=>edge(i)=="top"))return {err:"Start your first word from a top letter, going down."}}else if(!cells.has(P[p].start))return {err:"Your first word must use your start square."}}
 else if(!S.words.some(w=>w.access.includes(p)&&w.cells.some(i=>cells.has(i)))&&!portals.some(i=>cells.has(i)))return {err:"Connect to your own chain or a warp."};
 return {p,portals,list,cells}}
 const VAL={};for(const [v,ls] of [[1,"AEILNORSTU"],[2,"DG"],[3,"BCMP"],[4,"FHVWY"],[5,"K"],[8,"JX"],[10,"QZ"]])for(const l of ls)VAL[l]=v;
 // Scrabble letter values; every word a turn forms counts, board letters included
 const lettersIn=list=>[...new Set(list.flat().map(j=>letter(j)||S.board[j]))];
 const points=list=>lettersIn(list).filter(l=>!(S.scored||"").includes(l)).reduce((n,l)=>n+VAL[l],0);
+const touches=(list,i)=>list.some(c=>{const k=c.indexOf(i);return k>=0&&[c[k-1],c[k+1]].some(j=>j!=null&&(Math.abs(j-i)==N||Math.abs(j-i)==1&&R(j)==R(i)))});
 const warpsIn=list=>mode=="daily"?[...new Set(list.flat())].filter(i=>S.portals[1].includes(i)&&!used(i)).length:0;
-// where a side letter warps to: the same letter straight across, otherwise any matching letter on your side borders
-const opposite=i=>edge(i)=="left"?i+N-1:edge(i)=="right"?i-N+1:edge(i)=="top"?i+N*(N-1):i-N*(N-1);
-function warpTo(p,i){const ok=j=>j!=i&&!CORNERS[j]&&!MIDS.includes(j)&&!used(j)&&!pend.some(x=>x.i==j)&&S.board[j]==S.board[i];
-if(ok(opposite(i)))return [opposite(i)];return Array.from({length:N*N},(_,j)=>j).filter(j=>sides(p).includes(edge(j))&&ok(j))}
+// a side letter in your own quadrants warps to the same letter on a side border of the other two quadrants
+function warpTo(p,i){if(!P[p].q.includes(quad(i)))return [];
+return Array.from({length:N*N},(_,j)=>j).filter(j=>sides(p).includes(edge(j))&&!P[p].q.includes(quad(j))&&!CORNERS[j]&&!MIDS.includes(j)&&!used(j)&&!pend.some(x=>x.i==j)&&S.board[j]==S.board[i])}
 const KINDS=["letter","gold","long","twins","ends","vowels","cross","first"];
 // kinds rotate in a shuffled order each week or so, so two days in a row are never the same
 function special(d=day){const c=Math.floor((d-1)/8),order=k=>shuffle([...KINDS],seeded(k*48611+17));const a=order(c);
@@ -517,14 +513,17 @@ function bonus(list){const s=special();if(s.cells)return s.pts*s.cells.filter(i=
 return !S.specialDone&&s.test(list.map(c=>c.map(j=>letter(j)||S.board[j]).join("")))?s.pts:0}
 const SAND=5;
 const block=(d,n)=>pull(shuffle(Object.entries(WT2).flatMap(([l,w])=>Array(w).fill(l)),seeded(d*7907+n*131071)),[]);
-function feed(){while(S.rack.length<10){if(!S.bag.length)S.bag=block(day,S.blocks++);S.rack.push(S.bag.shift())}}
-// hazards: one sand trap and one water hazard, two clear squares in from every edge, a new shape each day
-function hazards(d,keep){const rand=seeded(d*32452843),far=(i,j)=>Math.max(Math.abs(R(i)-R(j)),Math.abs(C(i)-C(j)))>=4,
-open_=i=>!keep.some(k=>Math.abs(R(i)-R(k))+Math.abs(C(i)-C(k))<2);
-// one hazard in each quarter of the middle, so the four are always spread out
-for(let t=0;t<300;t++){const at=[[0,0],[0,1],[1,0],[1,1]].map(([y,x])=>(3+y*4+(rand()*3|0))*DN+3+x*4+(rand()*3|0));
-if(at.every((i,n)=>open_(i)&&at.every((j,m)=>m==n||far(i,j)))){shuffle(at,rand);return {sand:at.slice(0,2),water:at.slice(2)}}}
+const dayBag=(d,n)=>shuffle(Object.entries(WT2).flatMap(([l,w])=>Array(w).fill(l)),seeded(d*7907+n*131071));
+function feed(){while(S.rack.length<10){if(S.bag.length<40)S.bag.push(...dayBag(day,S.blocks++));
+const r=S.rack,have=l=>r.filter(x=>x==l).length,pairs=new Set(r.filter(x=>have(x)>1)).size,v=r.filter(l=>VOWELS.includes(l)).length,left=10-r.length;
+const room=l=>have(l)<capOf(l)&&(!have(l)||pairs<2),fits=l=>room(l)&&(VOWELS.includes(l)?v<4:v+left>3);
+let k=S.bag.findIndex(fits);if(k<0)k=S.bag.findIndex(room);r.push(...S.bag.splice(Math.max(0,k),1))}}
+// hazards: eight blocked squares, two in each band across the board, one of each pair near the middle, never touching
+function hazards(d){const rand=seeded(d*32452843),apart=(i,j)=>Math.max(Math.abs(R(i)-R(j)),Math.abs(C(i)-C(j)))>=2&&Math.abs(R(i)-R(j))+Math.abs(C(i)-C(j))>=3;
+for(let t=0;t<2000;t++){const at=[];for(const [r0,h_] of [[2,2],[4,2],[6,2],[8,3]])for(const [c0,w] of [[4,5],[2,9]])at.push((r0+(rand()*h_|0))*DN+c0+(rand()*w|0));
+if(at.every((i,n)=>at.every((j,m)=>m==n||apart(i,j)))){shuffle(at,rand);return {sand:at.slice(0,4),water:at.slice(4)}}}
 return {sand:[],water:[]}}
+const blocked=i=>mode=="daily"&&!!S.haz&&(S.haz.sand.includes(i)||S.haz.water.includes(i)),topStart=()=>mode=="daily"&&!S.words.length;
 const inWater=i=>mode=="daily"&&!!S.haz&&S.haz.water.includes(i),inSand=i=>mode=="daily"&&!!S.haz&&S.haz.sand.includes(i);
 const sandHits=()=>pend.filter(x=>inSand(x.i)).length;
 // each hazard is one square: a kidney-shaped bunker and a splashy pond, turned a different way each day
@@ -536,22 +535,24 @@ return '<svg class="hazards" viewBox="0 0 '+N+" "+N+'" preserveAspectRatio="none
 '<pattern id="grain" width=".34" height=".34" patternUnits="userSpaceOnUse"><rect width=".34" height=".34" fill="#e3c27e"/><circle cx=".06" cy=".07" r=".028" fill="#b98f4c"/><circle cx=".23" cy=".14" r=".022" fill="#fbeabb"/><circle cx=".13" cy=".26" r=".025" fill="#c9a05c"/><circle cx=".29" cy=".29" r=".02" fill="#a87f40"/></pattern>'+
 '<pattern id="waves" width=".5" height=".26" patternUnits="userSpaceOnUse"><rect width=".5" height=".26" fill="#1877b8"/><path d="M0 .13q.125-.09.25 0t.25 0" fill="none" stroke="#a5e0f8" stroke-width=".045"/></pattern></defs>'+
 each(S.haz.sand,BUNKER,67,"grain","#3f7d32","#a37836")+each(S.haz.water,POND,113,"waves","#d8c08a","#0b4f80")+'</svg>'}
-function applyMove(v){const {p,portals,list,cells}=v;const warped=warpsIn(list),extra=mode=="daily"?bonus(list):0,sunk=sandHits()*SAND;
-const fresh=[...cells].filter(i=>edge(i)&&!MIDS.includes(i)&&!used(i));
+const LIMIT=9,FAIL=10;
+const strokesBack=list=>[...new Set(list.flat())].filter(i=>(S.pairs||[]).some(q=>q[0]==i)&&!used(i)).length;
+function outOfStrokes(){if(mode!="daily"||(S.turns||0)<LIMIT)return false;S.over="Out of strokes";record(false);reset();cur=null;say("Out of strokes. Your score is "+FAIL+".");draw();return true}
+function applyMove(v){const {p,portals,list,cells}=v,back=mode=="daily"?strokesBack(list):0;const fresh=[...cells].filter(i=>edge(i)&&!MIDS.includes(i)&&!used(i));
 for(const w of S.words)if(!w.access.includes(p)&&w.cells.some(i=>cells.has(i)))w.access.push(p);
 for(const x of pend)S.board[x.i]=S.rack[x.k];
 for(const c of list)S.words.push({by:p,access:[p],cells:c});
 const text=list[0].map(i=>S.board[i]).join(""),launched=fresh.filter(i=>portals.includes(i));
 S.portals[p]=portals.filter(i=>!launched.includes(i));
 if(mode=="daily"){for(const [entry,exit] of S.pairs||[])if(fresh.includes(entry)&&!used(exit)&&!S.portals[p].includes(exit))S.portals[p].push(exit)}
-else for(const i of fresh)if(!launched.includes(i)&&sides(p).includes(edge(i)))for(const j of warpTo(p,i))if(!S.portals[p].includes(j))S.portals[p].push(j);
+else for(const i of fresh)if(!launched.includes(i)&&sides(p).includes(edge(i))&&touches(list,i))for(const j of warpTo(p,i))if(!S.portals[p].includes(j))S.portals[p].push(j);
 const won=[...cells].some(i=>edge(i)==P[p].goal);
 S.score=(S.score||0)+pend.length;
-const gain=mode=="daily"?points(list)+warped*WARP+extra-sunk:0;if(extra){S.specialDone=true;S.special=(S.special||0)+extra}if(warped)S.warps=(S.warps||0)+warped;S.points=Math.max(0,(S.points||0)+gain); // before the rack changes
-if(mode=="daily")S.scored=[...new Set([...(S.scored||""),...lettersIn(list)])].join("");
+const gain=0; // the daily is scored in strokes only
+
 S.rack=S.rack.filter((_,k)=>!pend.some(x=>x.k==k));S.passes=0;
-S.turns=(S.turns||0)+1;
-(S.log=S.log||[]).push({p,t:list.map(c=>c.map(i=>S.board[i]).join("")).join(", "),n:mode=="daily"?gain:list.flat().reduce((t,j)=>t+VAL[S.board[j]],0)});
+S.turns=(S.turns||0)+1-back;
+(S.log=S.log||[]).push({p,t:list.map(c=>c.map(i=>S.board[i]).join("")).join(", "),n:mode=="daily"?null:list.flat().reduce((t,j)=>t+VAL[S.board[j]],0)});
 return {text,won}}
 function submit(){
 if(S.over||swapping||!mine())return;
@@ -559,6 +560,7 @@ const v=check();if(v.err)return say(v.err);
 const {p}=v;
 const {text,won}=applyMove(v);
 if(won){S.over="Player "+p+" wins with "+text+"!";reset();cur=null;say(mode=="daily"?"Solved!":S.over);if(mode=="daily")record(true);draw();if(mode=="online")sync();return}
+if(outOfStrokes())return;
 end("Player "+p+" played "+text+"."+(S.portals[p].length?" Warp ready next turn.":""))}
 
 const mine=()=>mode!="online"||(!!net&&net.seat==me());
@@ -566,7 +568,7 @@ function refill(){S.rack.push(...(S.pendingSwap||[]));S.pendingSwap=null;if(mode
 function end(t){const out=S.out||[];let q=me();for(let k=0;k<S.order.length;k++){q=q%S.order.length+1;if(!out.includes(q))break}S.turn=S.order.indexOf(q);S.hidden=true;S.last=t;reset();across=null;cur=null;
 if(mode!="local")refill();if(mode=="daily")t=t.replace("Player 1 ","You ");say(t);draw();if(mode=="online")sync()}
 const isAcross=()=>across??["left","right"].includes(P[me()].goal);
-const playable=i=>!inWater(i)&&!CORNERS[i]&&!(MIDS.includes(i)&&i!=P[me()].start)&&!edge(i)||i==P[me()].start;
+const playable=i=>mode=="daily"?!edge(i)&&!blocked(i):!CORNERS[i]&&!(MIDS.includes(i)&&i!=P[me()].start)&&!edge(i)||i==P[me()].start;
 const open=i=>playable(i)&&!S.board[i]&&!pend.some(x=>x.i==i);
 function step(i){const d=isAcross()?1:N,L=line(i,d);let j=i;
 for(let n=0;n<N-1;n++){if(L.wraps)j=ring(j,d,1);else{if(line(j,d).n==N-1)break;j+=d}
@@ -582,16 +584,14 @@ const guide={};if(mode!="daily"&&!S.over)for(const q of S.order){if(S.words.some
 const g=P[q],d=g.goal=="top"||g.goal=="bottom"?N:1,fwd=g.goal=="bottom"||g.goal=="right";[..."START"].forEach((l,k)=>{const j=fwd?g.start+k*d:g.start-(4-k)*d;guide[j]={l,q,a:j==g.start?{top:"\u2191",bottom:"\u2193",left:"\u2190",right:"\u2192"}[g.goal]:""}})}
 for(let i=0;i<N*N;i++){const e=document.createElement("div"),x=pend.some(q=>q.i==i),n=S.order.find(q=>P[q].start==i);
 e.className="c"+(CORNERS[i]?" k":x?" p":S.board[i]?" t":"")+(S.portals[p].includes(i)&&!used(i)?" w":warp&&mode!="daily"&&edge(i)&&sides(p).includes(edge(i))&&S.board[i]&&!used(i)&&!CORNERS[i]?" dim":"");
-if(edge(i)==P[p].goal)e.className+=" goal";
+if(edge(i)==P[p].goal)e.className+=" goal";if(edge(i)==P[p].edge&&!topStart()&&!MIDS.includes(i)&&!CORNERS[i]&&!used(i)&&!e.className.includes(" dim"))e.className+=" dim";
 if(mode=="daily")(S.pairs||[]).forEach((q,k)=>{if(q.includes(i))e.className+=" "+PAIRS[k]+(i==q[1]&&S.portals[p].includes(i)&&!used(i)?" open":"")});
-if(mode=="daily"&&(special().cells||[]).includes(i))e.className+=used(i)?" gold got":" gold";
 if(first&&i==P[p].start&&!x&&!S.board[i])e.className+=" start";
 if((sel!=null)&&open(i))e.className+=" can";
 if(cur===i){e.className+=" cur";e.dataset.arrow=isAcross()?"\u2192":"\u2193"}
 e.textContent=x?letter(i):S.board[i]||(n?"P"+n:"");
 if(n&&!S.board[i]&&!x)e.style.background=P[n].col;
 const hint=guide[i];if(hint&&!x&&!S.board[i]){e.textContent=hint.l;e.classList.add("guide");e.style.setProperty("--gc",P[hint.q].col);if(hint.a)e.dataset.g=hint.a}
-if(mode=="daily"&&(x||S.board[i]))e.dataset.v=VAL[x?letter(i):S.board[i]];
 const w=S.words.find(w=>w.cells.includes(i)),placed=!edge(i)||MIDS.includes(i);
 if(x||(w&&placed)){e.classList.add("tile");e.style.setProperty("--tc",P[x?p:w.by].col)}
 else if(w)e.style.boxShadow="inset 0 -.45cqw "+P[w.by].col;
@@ -601,36 +601,36 @@ e.onclick=()=>tap(i);e.dataset.i=i;if(x)e.onpointerdown=v=>drag(v,pend.find(q=>q
 if(mode=="daily"&&S.haz)b.insertAdjacentHTML("beforeend",hazardArt());
 $("who").innerHTML=label(S.over)||'<div class="turn"><i></i><b>'+nm(p)+"\u2019s turn</b></div><div class=\"sub\">Reach the "+P[p].goal+" edge. "+S.bag.length+" tiles left.</div>"+(warp?"<div>\u2726 Warp ready: start a word on a blue letter ("+[...new Set(S.portals[p].filter(j=>!used(j)).map(j=>S.board[j]+" on the "+edge(j)))].join(", ")+")</div>":"");
 $("players").innerHTML=S.order.map(q=>'<div class="pl'+(q==p?" on":"")+((S.out||[]).includes(q)?" gone":"")+'" style="--c:'+P[q].col+'"><b>'+nm(q)+"</b></div>").join("");
-$("log").innerHTML=(S.log||[]).map(m=>'<li><b style="color:'+P[m.p].col+'">'+(net&&net.saved?nm(m.p):"P"+m.p)+"</b> "+m.t+(mode=="daily"&&Number.isInteger(m.n)?(m.n<0?" (":" (+")+m.n+")":"")+"</li>").join("")||"<li>Nothing yet</li>";
+$("log").innerHTML=(S.log||[]).map(m=>'<li><b style="color:'+P[m.p].col+'">'+(mode=="local"||net&&net.saved?nm(m.p):"P"+m.p)+"</b> "+m.t+(mode=="daily"&&Number.isInteger(m.n)?(m.n<0?" (":" (+")+m.n+")":"")+"</li>").join("")||"<li>Nothing yet</li>";
 const r=$("rack");r.innerHTML="";
-S.rack.forEach((l,k)=>{const e=document.createElement("button");e.textContent=l;if(mode=="daily")e.dataset.v=VAL[l];e.disabled=pend.some(q=>q.k==k);if(mode=="daily"&&(S.scored||"").includes(l))e.classList.add("had");
+S.rack.forEach((l,k)=>{const e=document.createElement("button");e.textContent=l;e.disabled=pend.some(q=>q.k==k);
 if(swapping?marks.has(k):sel==k)e.classList.add("s");
 e.onclick=()=>{if(S.over)return;if(swapping)marks.has(k)?marks.delete(k):marks.add(k);
 else if(cur!=null&&firstOpen(cur)!=null){put(firstOpen(cur),k);return}else sel=sel==k?null:k;draw()};e.dataset.k=k;e.onpointerdown=v=>drag(v,k,null);r.appendChild(e)});
 const pv=$("preview");let v=null;pv.className="";
-const warpNote=v=>{const i=[...v.cells].find(i=>edge(i)&&!MIDS.includes(i)&&!used(i)&&sides(v.p).includes(edge(i))&&!v.portals.includes(i)&&warpTo(v.p,i).length);if(i==null)return "";const j=warpTo(v.p,i)[0];return " \u00b7 warps to the "+S.board[i]+" on the "+edge(j)};
+const warpNote=v=>{const i=[...v.cells].find(i=>edge(i)&&!MIDS.includes(i)&&!used(i)&&sides(v.p).includes(edge(i))&&touches(v.list,i)&&!v.portals.includes(i)&&warpTo(v.p,i).length);if(i==null)return "";const j=warpTo(v.p,i)[0];return " \u00b7 warps to the "+S.board[i]+" on the "+edge(j)};
 if(S.over)pv.textContent="";
 else if(swapping)pv.textContent=marks.size+" tile"+(marks.size==1?"":"s")+" selected";
-else if(!pend.length)pv.textContent=sel!=null?"Now tap a square":first?(mode=="daily"?"Start on your flashing square":"Start on your flashing square, the way the faded word points"):"Tap a square and type, or tap a tile";
-else{v=check();pv.className=v.err?"no":"ok";pv.textContent=v.err||"\u2713 "+v.list.map(c=>c.map(j=>letter(j)||S.board[j]).join("")).join(" + ")+(mode=="daily"?" \u00b7 "+(points(v.list)+warpsIn(v.list)*WARP+bonus(v.list)-sandHits()*SAND)+" pts"+(sandHits()?" (sand \u2212"+sandHits()*SAND+")":"")+(bonus(v.list)?" \u2b50":"")+(warpsIn(v.list)?" \uD83C\uDF00":""):warpNote(v))}
+else if(!pend.length)pv.textContent=sel!=null?"Now tap a square":first?(mode=="daily"?"Start from any top letter, going down":"Start on your flashing square, the way the faded word points"):"Tap a square and type, or tap a tile";
+else{v=check();pv.className=v.err?"no":"ok";pv.textContent=v.err||"\u2713 "+v.list.map(c=>c.map(j=>letter(j)||S.board[j]).join("")).join(" + ")+(mode=="daily"?(strokesBack(v.list)?" · stroke back + warp":" · 1 stroke"):warpNote(v))}
 $("go").disabled=!v||!!v.err;
 $("undo").disabled=$("clr").disabled=!pend.length&&!marks.size&&!swapping;
 $("clr").textContent=swapping?"Cancel":"Clear";
 $("dir").textContent=isAcross()?"Across":"Down";$("dir").dataset.a=isAcross()?"1":"";
 $("swap").textContent=swapping?"Confirm":"Swap";
 $("swap").disabled=!!S.over||(mode!="daily"&&!S.bag.length);$("pass").disabled=$("shuf").disabled=!!S.over;
-$("cover").hidden=!S.hidden||!!S.over;$("next").textContent="Pass to Player "+p;$("recap").textContent=S.last||"";
+$("cover").hidden=!S.hidden||!!S.over;$("next").textContent="Pass to "+nm(p);$("recap").textContent=label(S.last);
 $("win").hidden=!S.over||S.seen;$("wint").textContent=label(S.over);
 const daily=mode=="daily",online=mode=="online";$("wlb").hidden=!daily||inClaude();
-for(const id of ["n","new","quit"])$(id).hidden=mode!="local";
+for(const id of ["n","new","quit","names"])$(id).hidden=mode!="local";
 $("players").hidden=daily;$("again").hidden=daily||(online&&!(net&&net.host));$("share").hidden=!daily;
 $("pass").hidden=daily;$("shuf").hidden=$("swap").hidden=false;$("rack").classList.remove("keys");
 $("stats").hidden=$("count").hidden=!(daily&&S.over);$("answer").hidden=!(daily&&S.over);
-if(daily){const n=S.turns||0;
-if(!S.over)$("who").innerHTML='<div class="sc">'+[["#"+day,"Daily"],[PAR,"Par"],[n,"Words"],[S.points||0,"Points"]].map(x=>"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("")+"</div>"+specialLine()+
-'<div class="info-row"><span>Warps '+(S.pairs||[]).map((q,k)=>'<span class="key '+PAIRS[k]+'">'+S.board[q[1]]+"</span>"+(used(q[1])?" used":S.portals[1].includes(q[1])?" ready":"")).join(" ")+" +"+WARP+"</span><span>Sand \u2212"+SAND+"</span><span>Water blocks</span></div>"+(warp?'<div class="info-row"><b>Start a word on the flashing letter.</b></div>':"");
-else{const t="Solved #"+day+" in "+n+(n==1?" word!":" words!");$("wint").textContent=t;$("who").textContent=t+" New puzzle tomorrow.";
-$("answer").textContent=parText(n)+" \u00b7 "+(S.points||0)+" points"+(S.warps?" \u00b7 "+"\uD83C\uDF00".repeat(S.warps):"");$("stats").innerHTML=statsHTML();tick()}}
+if(daily){const n=S.turns||0,won=/^Player /.test(S.over||"");
+if(!S.over)$("who").innerHTML='<div class="sc">'+[["#"+day,"Daily"],[PAR,"Par"],[n,"Strokes"],[LIMIT-n,"Left"]].map(x=>"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("")+"</div>"+
+'<div class="info-row"><span>Colored letter: stroke back + warp '+(S.pairs||[]).map((q,k)=>'<span class="key '+PAIRS[k]+'">'+S.board[q[0]]+"</span>"+(used(q[1])?" used":S.portals[1].includes(q[1])?" ready":"")).join(" ")+"</span><span>Sand and water block</span></div>"+(warp?'<div class="info-row"><b>Start a word on the flashing letter.</b></div>':"");
+else{const t=won?"Finished #"+day+" in "+n+(n==1?" stroke!":" strokes!"):"#"+day+" not finished. Score "+FAIL+".";$("wint").textContent=t;$("who").textContent=t+" New puzzle tomorrow.";
+$("answer").textContent=won?parText(n):"Mandatory "+FAIL;$("stats").innerHTML=statsHTML();tick()}}
 if(online&&net){$("cover").hidden=true;
 if(!S.over)$("who").insertAdjacentHTML("afterbegin","<div>"+(net.saved?"Saved game \u00b7 You are "+nm(net.seat):"Room "+net.code+" \u00b7 You are Player "+net.seat)+"</div>");
 if(!mine()){r.innerHTML="";pv.className="";pv.textContent=S.over?"":"Waiting for "+nm(p)+"\u2026"+(net.saved?" You can leave; the game is saved.":"");for(const id of ["go","undo","clr","dir","shuf","swap","pass"])$(id).disabled=true}
@@ -668,7 +668,7 @@ if(S.over||swapping||!mine())return;
 const at=pend.findIndex(x=>x.i==i);
 if(at>=0){pend.splice(at,1);cur=i;return draw()}
 if(CORNERS[i]||(MIDS.includes(i)&&i!=P[me()].start))return say("That square can\u2019t be played.");
-if(inWater(i))return say("That\u2019s water. Build around it.");
+if(blocked(i))return say("That\u2019s a hazard. Build around it.");
 if(S.board[i]){if(sel!=null)return say("That square is taken.");
 if(cur===i)across=!isAcross();else cur=i;say("Type the whole word, starting here.");return draw()}
 if(edge(i)&&!MIDS.includes(i))return say("You can’t place a tile there.");
@@ -685,9 +685,9 @@ $("shuf").onclick=()=>{if(!S.over&&mine())arrange(shuffle(S.rack.map((_,j)=>j)))
 
 $("swap").onclick=()=>{if(S.over||!mine())return;
 const daily=mode=="daily";
-if(!swapping){if(!daily&&!S.bag.length)return say("The bag is empty.");reset();cur=null;swapping=true;say(daily?"Tap tiles to swap. It costs one word.":"Tap tiles to swap.");return draw()}
+if(!swapping){if(!daily&&!S.bag.length)return say("The bag is empty.");reset();cur=null;swapping=true;say(daily?"Tap tiles to swap. It costs one stroke.":"Tap tiles to swap.");return draw()}
 const k=[...marks];if(!k.length){reset();return draw()}
-if(daily){S.rack=S.rack.filter((_,x)=>!marks.has(x));S.turns=(S.turns||0)+1;return end("Player 1 swapped "+k.length+" for one word.")}
+if(daily){S.rack=S.rack.filter((_,x)=>!marks.has(x));S.turns=(S.turns||0)+1;if(outOfStrokes())return;return end("Player 1 swapped "+k.length+" for one stroke.")}
 if(k.length>S.bag.length)return say("Only "+S.bag.length+" tiles left in the bag.");
 const out=k.map(x=>S.rack[x]);S.rack=S.rack.filter((_,x)=>!marks.has(x));
 pull(S.bag,S.rack,S.rack.length+k.length);
@@ -702,6 +702,12 @@ $("ready").onclick=()=>{refill();draw()};
 
 function ask(t,yes){$("askt").textContent=t;$("ask").hidden=false;$("yes").onclick=()=>{$("ask").hidden=true;yes()};$("no").onclick=()=>{$("ask").hidden=true;if(mode=="local")$("n").value=S.order.length}}
 function newGame(){start(+$("n").value)}
+$("names").onclick=()=>{const a=localNames(),box=$("namefields");box.textContent="";
+for(const q of S.order.slice().sort()){const l=document.createElement("label"),i=document.createElement("input");i.maxLength=12;i.value=a[q-1]||"";i.placeholder="Player "+q;i.dataset.p=q;i.autocomplete="off";l.style.setProperty("--c",P[q].col);l.append(i);box.append(l)}
+$("namesbox").hidden=false};
+$("namesform").onsubmit=e=>{e.preventDefault();const a=localNames();for(const i of $("namefields").querySelectorAll("input"))a[i.dataset.p-1]=cleanName(i.value);
+try{localStorage.krikNames=JSON.stringify(a)}catch(x){}$("namesbox").hidden=true;say("");draw()};
+$("namecancel").onclick=()=>{$("namesbox").hidden=true};
 $("new").onclick=()=>{const go=()=>{cur=null;newGame()};S.words.length&&!S.over?ask("Start a new game? This one will be lost.",go):go()};
 $("n").onchange=()=>$("new").onclick();
 $("quit").onclick=()=>$("new").onclick();
@@ -750,25 +756,25 @@ function seeded(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t
 function stats(){const d={streak:0,best:0,played:0,wins:0,dist:[0,0,0,0,0,0],top:0};try{const t=Object.assign(d,JSON.parse(localStorage.krikStats2));if(!t.played&&t.last){t.played=1;t.wins=t.won?1:0}t.best=Math.max(t.best,t.streak);return t}catch(e){return d}}
 const streakNow=t=>t.won&&t.last>=today()-1?t.streak:0;
 function record(won){const t=stats();if(t.last==day)return;t.streak=won?(t.last==day-1&&t.won?t.streak+1:1):0;t.best=Math.max(t.best,t.streak);
-t.played++;if(won){t.top=Math.max(t.top,S.points||0);t.wins++;t.dist[Math.max(3,Math.min(S.turns||3,8))-3]++}t.last=day;t.won=won;try{localStorage.krikStats2=JSON.stringify(t)}catch(e){}}
+t.played++;if(won){t.low=Math.min(t.low||FAIL,Math.max(1,S.turns||1));t.wins++;t.dist[Math.max(3,Math.min(S.turns||3,8))-3]++}t.last=day;t.won=won;try{localStorage.krikStats2=JSON.stringify(t)}catch(e){}}
 const parText=n=>n==PAR?"Right on par":Math.abs(PAR-n)+(n<PAR?" under par":" over par");
 function statsHTML(){const t=stats(),top=Math.max(1,...t.dist),won=!!S.over&&S.over.startsWith("Player");
 const box=(v,l)=>"<div><b>"+Number(v)+"</b>"+l+"</div>";
-return '<div class="nums">'+box(t.played,"played")+box(streakNow(t),"streak")+box(t.best,"best streak")+box(t.top,"top points")+"</div>"
-+'<div class="dist"><p>Words used</p>'+t.dist.map((v,k)=>'<div><span>'+["\u22643",4,5,6,7,"8+"][k]+'</span><i class="'+(won&&Math.max(3,Math.min(S.turns,8))-3==k?"now":"")+'" style="width:'+(8+Number(v)/top*92)+'%">'+Number(v)+"</i></div>").join("")+"</div>"}
+return '<div class="nums">'+box(t.played,"played")+box(streakNow(t),"streak")+box(t.best,"best streak")+box(t.low||0,"best score")+"</div>"
++'<div class="dist"><p>Strokes</p>'+t.dist.map((v,k)=>'<div><span>'+["\u22643",4,5,6,7,"8+"][k]+'</span><i class="'+(won&&Math.max(3,Math.min(S.turns,8))-3==k?"now":"")+'" style="width:'+(8+Number(v)/top*92)+'%">'+Number(v)+"</i></div>").join("")+"</div>"}
 function tick(){const n=new Date(),left=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1000),two=v=>String(v).padStart(2,"0");
 $("count").textContent=mode=="daily"&&today()!=day?"A new puzzle is ready. Open the menu to play it.":"Next puzzle in "+two(left/3600|0)+":"+two(left/60%60|0)+":"+two(left%60)}
 setInterval(tick,1000);
-function fresh(){reset();cur=null;across=null;zoom=100;say("");for(const id of ["home","lobby","ask","help","sharebox","acct","chatview"])$(id).hidden=true}
+function fresh(){reset();cur=null;across=null;zoom=100;say("");for(const id of ["namesbox","home","lobby","ask","help","sharebox","acct","chatview"])$(id).hidden=true}
 function playDaily(){leave();mode="daily";day=today();setSize(DN);fresh();
-let saved=null;try{const d=JSON.parse(localStorage.krikDaily6);if(d.day==day&&d.S.board.length==DN*DN)if(d.S.v==4||d.S.over)saved=d.S}catch(e){}
-if(saved){S=saved;delete S.seen}else{start(1,seeded(day*7919));placeWarps(seeded(day*104729));S.v=4;S.warps=0;S.haz=hazards(day,(S.pairs||[]).flat());S.rack=[];S.bag=[];S.blocks=0;feed();S.turns=0;S.score=0;S.points=0;S.scored="";say("Everyone gets the same letters today. Par is "+PAR+" words.")}draw()}
+let saved=null;try{const d=JSON.parse(localStorage.krikDaily6);if(d.day==day&&d.S.board.length==DN*DN)if(d.S.v==5)saved=d.S}catch(e){}
+if(saved){S=saved;delete S.seen}else{start(1,seeded(day*7919));placeWarps(seeded(day*104729));S.v=5;S.haz=hazards(day);S.rack=[];S.bag=[];S.blocks=0;feed();S.turns=0;S.score=0;S.points=0;S.scored="";say("Get to the bottom in as few strokes as you can. Par is "+PAR+".")}draw()}
 function playLocal(){leave();mode="local";setSize(21);fresh();
 try{const t=JSON.parse(localStorage.krik);if(!t||t.board.length!=441||!t.order)throw 0;S=t;$("n").value=S.order.length;draw()}catch(e){start(+$("n").value||2)}}
 function shareText(){const used=new Set(S.words.flatMap(w=>w.cells)),cols=[...used].map(C),lo=Math.max(0,Math.min(H,...cols)-1),hi=Math.min(N-1,Math.max(H,...cols)+1);let g="";
 for(let r=0;r<N;r++){for(let c=lo;c<=hi;c++){const i=r*N+c;g+=used.has(i)?"\uD83D\uDFE8":r==N-1?"\uD83D\uDFE5":"\u2B1B"}g+="\n"}
 const won=S.over.startsWith("Player"),t=stats(),run=streakNow(t);
-return "KRIK #"+day+"  "+S.turns+(S.turns==1?" word":" words")+" ("+parText(S.turns)+")\n"+(S.points||0)+" pts"+(S.warps?"  "+"\uD83C\uDF00".repeat(S.warps):"")+(S.special?"  \u2b50 "+special().name:"")+(run>1?"  \uD83D\uDD25 "+run+" day streak":"")+"\n"+g+"Can you beat it? "+SITE()}
+return "KRIK #"+day+"  "+(won?S.turns+(S.turns==1?" stroke":" strokes")+" ("+parText(S.turns)+")":"not finished ("+FAIL+")")+(run>1?"  \uD83D\uDD25 "+run+" day streak":"")+"\n"+g+"Can you beat it? "+SITE()}
 function copy(text,btn){const done=()=>{const t=btn.textContent;btn.textContent="Copied!";setTimeout(()=>btn.textContent=t,1500)};
 const manual=()=>{$("sharebox").value=text;$("sharebox").hidden=false;$("sharebox").select()};
 navigator.clipboard?navigator.clipboard.writeText(text).then(done,manual):manual()}
@@ -933,7 +939,7 @@ $("share").onclick=()=>{const text=shareText();
 if(navigator.share&&matchMedia("(pointer:coarse)").matches)navigator.share({text}).catch(()=>copy(text,$("share")));else copy(text,$("share"))};
 $("menu").onclick=$("wmenu").onclick=()=>net&&net.saved?openAccount():mode=="online"&&!S.over?ask("Leave this online game?"+(net&&net.host&&!net.db?" It will end for everyone.":net&&net.db?" You can rejoin with code "+net.code+".":""),home):home();
 // ---- board backgrounds, drawn here so nothing has to be downloaded
-function scene(name){const r=seeded(7),R=(a,b)=>Math.round(a+r()*(b-a)),many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+function scene(name){if(name=="football")return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 210" preserveAspectRatio="none"><rect width="210" height="210" fill="#1f7a3a"/>'+window.krikField()+'</svg>')+'")';const r=seeded(7),R=(a,b)=>Math.round(a+r()*(b-a)),many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
 const grad=(c)=>'<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'+c.map((x,i)=>'<stop offset="'+i/(c.length-1)+'" stop-color="'+x+'"/>').join("")+'</linearGradient>';
 const dot=(x,y,z,c,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+z+'" fill="'+c+'" opacity="'+o+'"/>',path=(d,c,o=1)=>'<path d="'+d+'" fill="'+c+'" opacity="'+o+'"/>';
 const glow=(id,c)=>'<radialGradient id="'+id+'"><stop offset="0" stop-color="'+c+'" stop-opacity=".8"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>';
@@ -967,7 +973,7 @@ b=dot(470,110,36,"#fdf6d8")+peak(140,220,230,"#56709c")+peak(440,190,260,"#46608
 +path("M0 500Q150 450 310 500T600 480V600H0z","#eef4fb")+many(14,i=>pine(20+i*43+R(-12,12),R(505,570),R(6,11)/10))
 +many(110,()=>dot(R(0,600),R(0,600),R(10,30)/10,"#fff",R(5,9)/10))}
 return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="none"><defs>'+d+'</defs><rect width="600" height="600" fill="url(#g)"/>'+b+'</svg>')+'")'}
-const FRAMES={"":"",space:"#1a1440",jungle:"#173f20",ocean:"#0c3a63",desert:"#7a3d1a",snow:"#2c4570"};
+const FRAMES={"":"",football:"#f1f5f9",space:"#1a1440",jungle:"#173f20",ocean:"#0c3a63",desert:"#7a3d1a",snow:"#2c4570"};
 function setTheme(v){if(!Object.prototype.hasOwnProperty.call(FRAMES,v))v="";const e=$("board");e.classList.toggle("themed",!!v);e.style.backgroundImage=v?scene(v):"";$("wrap").style.background=v?FRAMES[v]:"";$("theme").value=v;try{localStorage.krikTheme=v}catch(x){}}
 $("theme").onchange=e=>{setTheme(e.target.value);e.target.blur()};
 {let v="";try{v=localStorage.krikTheme||""}catch(x){}setTheme(v)}
@@ -1105,9 +1111,9 @@ await syncSaves().catch(()=>{});const rows=await rpc("krik_leaderboard",{first_d
 const tabs=el("div","","tabs");for(const [k,label] of [["day","Today"],["week","This week"],["month","This month"]]){const b=el("button",label,k==boardSpan?"on":"");b.type="button";b.setAttribute("aria-pressed",k==boardSpan);b.onclick=act(()=>{boardSpan=k;return showBoard()});tabs.append(b)}
 const group=el("div","","group");let rank=0;
 rows.forEach((r,i)=>{if(!i||r.points!=rows[i-1].points||r.words!=rows[i-1].words)rank=i+1;
-const row=el("div","","item rank"+(r.me?" me":"")),info=el("span","","info"),n=r.words+(r.words==1?" word":" words");
-info.append(el("b",r.username+(r.me?" (you)":"")),el("small",!r.played?(want=="day"?"Not played yet":"No puzzles yet"):want=="day"?"Solved in "+n:r.played+(r.played==1?" puzzle":" puzzles")+" \u00b7 "+n));
-row.append(el("i",r.played?(["\uD83E\uDD47","\uD83E\uDD48","\uD83E\uDD49"][rank-1]||String(rank)):"\u2013"),avatar(r.username),info,el("strong",r.played?r.points+" pts":""));group.append(row)});
+const row=el("div","","item rank"+(r.me?" me":"")),info=el("span","","info"),n=r.words+(r.words==1?" stroke":" strokes");
+info.append(el("b",r.username+(r.me?" (you)":"")),el("small",!r.played?(want=="day"?"Not played yet":"No puzzles yet"):want=="day"?(r.words>=10?"Didn’t finish":"Finished"):r.played+(r.played==1?" puzzle":" puzzles")+" \u00b7 "+n));
+row.append(el("i",r.played?(["\uD83E\uDD47","\uD83E\uDD48","\uD83E\uDD49"][rank-1]||String(rank)):"\u2013"),avatar(r.username),info,el("strong",r.played?n:""));group.append(row)});
 box.append(tabs,group);
 if(rows.length<2)box.append(el("p","Add friends to compete with them.","empty"));
 if(want=="day"&&!rows.some(r=>r.me&&r.played))box.append(btn("Play today\u2019s puzzle",async()=>{$("acct").hidden=true;playDaily();log("daily")}))}
@@ -1162,7 +1168,7 @@ if(mode=="daily"&&merged.daily!=before.daily&&!covered)playDaily();
 if(mode=="local"&&merged.local!=before.local&&!covered)playLocal();
 if(!$("home").hidden)home();
 const d=parse(merged.daily);
-if(d&&d.S&&/^Player /.test(d.S.over||"")&&d.day>=today()-1)await rpc("krik_score",{day:d.day,points:d.S.points||0,words:d.S.turns||1}).catch(()=>{});
+if(d&&d.S&&d.S.v==5&&d.S.over&&d.day>=today()-1){const w=/^Player /.test(d.S.over),n=Math.max(1,d.S.turns||1);await rpc("krik_score",{day:d.day,points:w?10-n:0,words:w?n:10}).catch(()=>{})}
 const text=JSON.stringify(merged);if(text!=JSON.stringify(theirs))await rpc("krik_store",{data:merged});sent=JSON.stringify(snapshot())})().finally(()=>syncing=null)}
 function watchSaves(){if(disk("krik")!=lastLocal){lastLocal=disk("krik");disk("krikLocalAt",String(Date.now()))}
 if(sb&&myName&&owner&&JSON.stringify(snapshot())!=sent)syncSaves().catch(()=>{})}
@@ -1222,4 +1228,149 @@ const oldHost=store(sessionStorage,"krikHost"),oldGuest=store(sessionStorage,"kr
 playLocal();home();
 if(!inClaude()&&oldHost)host(oldHost);else if(!inClaude()&&oldGuest){store(sessionStorage,"krikGuest",oldGuest);join(oldGuest)}else
 {const r=new URLSearchParams(location.search).get("room");if(r){$("code").value=r;join(r)}else accountBoot()}
-</script></body></html>
+</script><style>#wrap{position:relative}#live{position:absolute;z-index:1;pointer-events:none;overflow:hidden}
+#board .c.t,#board .c.p,#board .c.k,#board .c.w,#board .c.tile,#board .c.pink,#board .c.cyan,#board .c.gold,#board .c.start{position:relative;z-index:2}
+.tail{transform-box:fill-box;transform-origin:right center;animation:wag .7s ease-in-out infinite alternate}
+.bell{transform-box:fill-box;transform-origin:top center;animation:pulse 1.6s ease-in-out infinite alternate}
+.flap{transform-box:fill-box;transform-origin:center;animation:flap .25s ease-in-out infinite alternate}
+@keyframes wag{from{transform:scaleY(.6)}}@keyframes pulse{to{transform:scale(.82,1.18)}}@keyframes flap{to{transform:scaleX(.25)}}
+</style><script>(function(){const $=i=>document.getElementById(i);let cur=null;
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches,rnd=(a,b)=>a+Math.random()*(b-a);
+const fish=(c,s)=>`<g transform="scale(${s})" fill="${c}"><path class="tail" d="M-9 0L-17-6Q-14 0-17 6Z"/><path d="M-10 0Q-2-8 9-3Q13 0 9 3Q-2 8-10 0Z"/><path d="M-3-5Q1-10 5-5Z"/><path d="M-9 1Q0 6 9 2Q0 9-9 1Z" fill="#fff" opacity=".35"/><circle cx="7" cy="-1" r="1" fill="#021c2e"/></g>`;
+const jelly=s=>`<g transform="scale(${s})"><g class="bell"><path d="M-9 0C-9-13 9-13 9 0Q4.5 3 0 0Q-4.5 3-9 0Z" fill="#c9b6ff" opacity=".8"/><path d="M-6 1q-3 8 0 15M-2 1q3 9 0 19M2 1q-3 9 0 17M6 1q3 8 0 14" stroke="#c9b6ff" fill="none" stroke-width=".6"/></g></g>`;
+const bubbles=()=>[0,1,2,3,4].map(k=>`<circle cx="${rnd(-5,5)}" cy="${k*7}" r="${rnd(.8,2.4)}" fill="#dff6ff22" stroke="#dff6ff" stroke-width=".4"/>`).join("");
+const bird='<path d="M-7 0q3.5-4 7 0q3.5-4 7 0q-4-1.500-7 2q-3-3.500-7-2z" fill="#14200f"/>';
+function send(html,from,to,sec,op){if(still||document.hidden)return;const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.innerHTML=html;g.style.opacity=op;$("live").appendChild(g);
+g.animate(from.map?from:[{transform:`translate(${from})`},{transform:`translate(${to})`}],{duration:sec*1000,fill:"both"}).onfinish=()=>g.remove()}
+function cross(html,sec,op,flip){const y=rnd(25,185),a=flip?235:-25,b=flip?-25:235;send(flip?`<g transform="scale(-1,1)">${html}</g>`:html,`${a}px,${y}px`,`${b}px,${y+rnd(-30,30)}px`,sec,op)}
+const ACT={
+ocean(){const r=Math.random(),f=Math.random()<.5;
+if(r<.45)cross(fish(["#f29f4b","#d9dee5","#5fb3c9","#e6c35c"][rnd(0,4)|0],rnd(.8,1.6)),rnd(9,17),.75,f);
+else if(r<.6)cross([0,1,2,3,4,5,6].map(k=>`<g transform="translate(${-k*8},${rnd(-14,14)})">${fish("#b8d4e3",.45)}</g>`).join(""),rnd(10,15),.7,f);
+else if(r<.75){const x=rnd(30,180);send(jelly(rnd(.8,1.5)),`${x}px,235px`,`${x+rnd(-40,40)}px,-30px`,rnd(16,24),.65)}
+else{const x=rnd(15,195);send(bubbles(),`${x}px,215px`,`${x+rnd(-12,12)}px,-40px`,rnd(7,11),.7)}},
+space(){const r=Math.random(),x=rnd(20,200);
+if(r<.6)send('<path d="M0 0L-30-12" stroke="#fff" stroke-width=".8"/><circle r="1.3" fill="#fff"/>',`${x}px,-5px`,`${x+120}px,45px`,1.4,.9);
+else if(r<.8)cross('<circle r="3" fill="#dbeafe"/><path d="M-3-2L-35 0L-3 2Z" fill="#93c5fd" opacity=".5"/>',9,.8);
+else cross('<path d="M-3-3h6v6h-6z" fill="#cbd5e1"/><path d="M-13-2h8v4h-8zM5-2h8v4H5z" fill="#3b5bab"/>',22,.8)},
+fields(){const r=Math.random();if(r<.6)cross([0,1,2].map(k=>`<g transform="translate(${-k*12},${k*rnd(3,8)})">${bird}</g>`).join(""),rnd(10,16),.7);
+else cross('<ellipse rx="34" ry="17" fill="#0b1a06"/><ellipse cx="18" cy="-10" rx="22" ry="14" fill="#0b1a06"/>',rnd(25,35),.18)}};
+function field(){let s='';for(let y=10;y<200;y+=19)s+=`<rect x="10" y="${y+0}" width="190" height="9.500" fill="#fff" opacity=".05"/>`;
+s+='<path fill="#0b2f63" opacity=".55" d="M10 10h190v20H10zM10 180h190v20H10z"/>';
+for(let y=30;y<=180;y+=15){s+=`<path d="M10 ${y}H200" stroke="#fff" stroke-width=".8" opacity=".7"/>`;const n=50-Math.abs(105-y)/15*10;if(n>0&&y>30&&y<180)s+=`<g fill="#fff" opacity=".6" font="" font-size="9" font-weight="800" text-anchor="middle"><text transform="translate(32,${y}) rotate(90)" y="3">${n}</text><text transform="translate(178,${y}) rotate(-90)" y="3">${n}</text></g>`}
+for(let y=33;y<180;y+=3)s+=`<path d="M10 ${y}h4M74 ${y}h4M132 ${y}h4M196 ${y}h4" stroke="#fff" stroke-width=".5" opacity=".6"/>`;
+return s+'<rect x="10" y="10" width="190" height="190" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><g fill="#fff" opacity=".55" font-family="Georgia,serif" font-weight="800" font-size="13" letter-spacing="8" text-anchor="middle"><text x="105" y="25">KRIK</text><text x="105" y="195">KRIK</text></g><ellipse cx="105" cy="105" rx="24" ry="15" fill="#0b2f63" opacity=".6" stroke="#fff"/><text x="105" y="109" fill="#fff" font-family="Georgia,serif" font-weight="800" font-size="12" text-anchor="middle">KRIK</text>'}
+window.krikField=field;
+const FB={team:0,los:25,down:1,first:35,score:[0,0],next:0},NAMES=["NAVY","WHITE"];
+function footballPlay(){
+const G=FB,up=G.team==0,Y=yd=>up?180-1.5*yd:30+1.5*yd,L=G.los,pass=Math.random()<.55,big=Math.random()<.12;
+const miss=pass&&Math.random()<.3;let gain=miss?0:Math.round(big?rnd(20,45):pass?rnd(3,17):rnd(-2,9));const td=L+gain>=100;if(td)gain=100-L;
+const NS="http://www.w3.org/2000/svg";$("game")?.remove();const g=document.createElementNS(NS,"g");g.id="game";$("live").appendChild(g);
+g.innerHTML=`<path d="M10 ${Y(L)}H200" stroke="#3b82f6" stroke-width="1.5"/><path d="M10 ${Y(Math.min(G.first,100))}H200" stroke="#facc15" stroke-width="1.5"/>`;
+const move=(html,pts)=>{const e=document.createElementNS(NS,"g");e.innerHTML=html;g.appendChild(e);e.animate(pts.map(([x,yd,at])=>({transform:`translate(${x}px,${Y(yd)}px)`,offset:at})),{duration:2800,fill:"both"})};
+const man=(t,pts)=>move(`<circle r="3.6" fill="${t?"#f1f5f9":"#14275c"}" stroke="${t?"#14275c":"#f1f5f9"}" stroke-width=".9"/><path d="M0-3.600V3.600" stroke="#d4a017" stroke-width="1"/>`,pts);
+const tx=[28,62,150,184][rnd(0,4)|0],end=L+gain,air=miss?L+rnd(8,20):end,rx=105+rnd(-30,30),bx=pass?tx:rx,by=pass?air:end;
+const stay=(x,yd)=>[[x,yd,0],[x,yd,.2]];
+[93,99,105,111,117].forEach(x=>man(G.team,[...stay(x,L-1),[x+rnd(-3,3),L+(pass?-3:3),1]]));
+man(G.team,[...stay(105,L-5),[105,pass?L-9:L-6,.45],[105+rnd(-4,4),pass?L-9:L-4,1]]);
+man(G.team,pass?[...stay(114,L-8),[125,L-3,1]]:[...stay(105,L-9),[105,L-5,.38],[rx,end,1]]);
+[28,62,150,184].forEach(x=>man(G.team,[...stay(x,L-1),[x,pass&&x==tx?air:L+rnd(5,18),.8],[x+rnd(-4,4),pass&&x==tx?air:L+rnd(8,22),1]]));
+const d=1-G.team,near=(x,yd)=>[bx+(x-bx)*.12+rnd(-5,5),by+rnd(-1,3)];
+[[96,1],[102,1],[108,1],[114,1],[82,6],[105,7],[128,6],[30,7],[62,11],[148,11],[182,7]].forEach(([x,o])=>{const n=near(x);man(d,[...stay(x,L+o),[(x+n[0])/2,(L+o+n[1])/2,.6],[n[0],n[1],1]])});
+const ball='<ellipse rx="3" ry="1.900" fill="#7c3f12" stroke="#fff" stroke-width=".5"/>';
+move(ball,pass?[[105,L,0],[105,L-5,.2],[105,L-9,.45],[(105+tx)/2,(L-9+air)/2+6,.62],[tx+3,air,.8],[tx+(miss?9:3),air-(miss?3:0),1]]:[[105,L,0],[105,L-5,.2],[105,L-5,.38],[rx+3,end,1]]);
+let note=miss?"Pass incomplete":`${pass?"Pass":"Run"} for ${gain} yd${Math.abs(gain)==1?"":"s"}`;
+if(td){G.score[G.team]+=7;note="TOUCHDOWN "+NAMES[G.team]}
+G.los=end;G.down++;if(G.los>=G.first){G.down=1;G.first=G.los+10}
+const flip=td||G.down>4;if(G.down>4&&!td)note="Turnover on downs";
+if(flip){G.team=1-G.team;G.los=td?25:100-G.los;G.down=1;G.first=G.los+10}
+const t=document.createElementNS(NS,"g");t.innerHTML=`<rect x="53" y="94" width="104" height="23" rx="4" fill="#06101f" opacity=".88"/><g fill="#fff" font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle"><text x="105" y="104" font-size="7.500">NAVY ${G.score[0]} · WHITE ${G.score[1]}</text><text x="105" y="113" font-size="6.500" fill="#facc15">${note}</text></g>`;g.appendChild(t);t.animate([{opacity:0},{opacity:0,offset:.92},{opacity:1}],{duration:3000,fill:"both"})}
+setInterval(()=>{if(cur=="football"&&!still&&!document.hidden&&Date.now()>FB.next){FB.next=Date.now()+4200;footballPlay()}},500);
+
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+const fall=(html,sec,op,drift)=>{const x=rnd(0,200);send(html,`${x}px,-15px`,`${x+rnd(-drift,drift)}px,225px`,sec,op)};
+Object.assign(ACT,{
+"":()=>{const x=rnd(10,200),y=rnd(10,200);send('<path d="M0-6L1.500-1.500 6 0 1.500 1.500 0 6-1.500 1.500-6 0-1.500-1.500Z" fill="#ffd978"/>',[{transform:`translate(${x}px,${y}px) scale(0)`},{transform:`translate(${x}px,${y}px) scale(1) rotate(45deg)`},{transform:`translate(${x}px,${y}px) scale(0) rotate(90deg)`}],null,2.5,.8)},
+jungle:()=>{const r=Math.random();
+if(r<.45)fall(`<path d="M-6 0Q0-6 7 0Q0 6-6 0Z" fill="${["#7bc043","#c9d64a","#e39b2d"][rnd(0,3)|0]}"/>`,rnd(7,12),.85,60);
+else if(r<.7)cross(`<g class="flap"><path d="M0 0C-4-9-12-6-7 0C-11 5-4 8 0 0C4 8 11 5 7 0C12-6 4-9 0 0Z" fill="${["#38bdf8","#fb923c","#f472b6"][rnd(0,3)|0]}"/></g>`,rnd(9,14),.9);
+else{const x=rnd(20,190),y=rnd(20,190);send('<circle r="4" fill="#fef08a" opacity=".3"/><circle r="1.400" fill="#fef9c3"/>',[{transform:`translate(${x}px,${y}px)`,opacity:0},{transform:`translate(${x+rnd(-20,20)}px,${y+rnd(-20,20)}px)`,opacity:1},{transform:`translate(${x+rnd(-30,30)}px,${y+rnd(-30,30)}px)`,opacity:0}],null,6,1)}},
+desert:()=>{const r=Math.random(),y=rnd(130,195);
+if(r<.3){const t=`<g stroke="#5b3413" fill="none" stroke-width=".8">${many(7,i=>`<ellipse rx="9" ry="${rnd(3,8)}" transform="rotate(${i*26})"/>`)}</g>`;
+send(t,[0,1,2,3,4,5,6,7,8].map(k=>({transform:`translate(${k*33-25}px,${y-(k%2)*14}px) rotate(${k*120}deg)`})),null,9,.9)}
+else if(r<.5)cross(bird,rnd(14,20),.8,Math.random()<.5);
+else cross(many(14,()=>`<circle cx="${rnd(-25,25)}" cy="${rnd(-8,8)}" r="${rnd(.4,1)}" fill="#ffe2ad"/>`),rnd(3,6),.8)},
+snow:()=>{if(Math.random()<.92)fall(many(9,()=>`<circle cx="${rnd(-40,40)}" cy="${rnd(-20,20)}" r="${rnd(.6,1.8)}" fill="#fff"/>`),rnd(9,16),.9,35);
+else cross('<path d="M-6 8L9 5" stroke="#111827" stroke-width="1.200"/><path d="M0 6L2-1 6 2M2-1L1-5" stroke="#dc2626" stroke-width="2.200" fill="none"/><circle cx="1" cy="-7" r="2.200" fill="#111827"/>',7,1)}});
+const sea=ACT.ocean;ACT.ocean=()=>{if(Math.random()<.1)cross('<g fill="#4d8f6a"><ellipse rx="12" ry="8"/><circle cx="15" r="4"/><path class="tail" d="M-2-6L-12-17 5-8ZM-2 6L-12 17 5 8Z"/></g><path d="M-7-4L0-7 7-4 7 4 0 7-7 4Z" fill="none" stroke="#1f5c43"/>',20,.85,Math.random()<.5);else sea()};
+function sync(){const b=$("board"),w=$("wrap");let s=$("live");
+if(!s){s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.id="live";s.setAttribute("viewBox","0 0 210 210");s.setAttribute("preserveAspectRatio","none");s.setAttribute("aria-hidden","true");w.appendChild(s)}
+const v=document.body.classList.contains("daily")?null:$("theme").value;
+if(v!==cur){cur=v;s.textContent="";FB.next=0}
+Object.assign(s.style,{left:b.offsetLeft+"px",top:b.offsetTop+"px",width:b.offsetWidth+"px",height:b.offsetHeight+"px"})}
+setInterval(sync,200);
+const GAP={"":1600,snow:700,jungle:1100};let last=0;
+setInterval(()=>{if(cur===null||!ACT[cur]||!$("board").offsetWidth)return;if(Date.now()-last>(GAP[cur]||1300)&&$("live").childElementCount<16){last=Date.now();ACT[cur]()}},300);
+})();</script><style>#music{flex:none;min-width:64px}</style><script>(function(){const $=i=>document.getElementById(i);
+// root (MIDI), scale, chord steps, beat length, lead voice, pad voice, note chance, drums, noise bed
+const M={
+"":{r:60,s:[0,2,4,7,9],c:[0,3,4,2],t:.55,lead:"sine",pad:"triangle",p:.45},
+football:{r:55,s:[0,2,4,5,7,9,11],c:[0,3,4,0],t:.48,lead:"sawtooth",pad:"sawtooth",p:.3,drum:[1,0,.4,.4,1,0,.4,0],cut:900},
+golf:{r:62,s:[0,2,4,7,9],c:[0,4,3,0],t:.62,lead:"triangle",pad:"sine",p:.4},
+space:{r:48,s:[0,2,3,7,10],c:[0,2,4,1],t:.9,lead:"sine",pad:"sine",p:.22,echo:1,len:4},
+jungle:{r:57,s:[0,3,5,7,10],c:[0,2,3,1],t:.3,lead:"sine",pad:"triangle",p:.6,len:.35,drum:[.8,0,0,.5,0,.6,0,0]},
+ocean:{r:53,s:[0,2,4,7,9],c:[0,3,1,4],t:.5,lead:"triangle",pad:"sine",p:.5,echo:1,len:2.2,noise:600},
+desert:{r:50,s:[0,1,4,5,7,8,10],c:[0,1,0,6],t:.45,lead:"sawtooth",pad:"triangle",p:.45,len:.8,cut:1400,drum:[.7,0,0,.4,0,0,.5,0]},
+snow:{r:72,s:[0,2,4,7,9],c:[0,4,2,3],t:.6,lead:"sine",pad:"sine",p:.4,len:2.5,echo:1,bell:1,noise:250}};
+let on=true,ac,out,echo,bed,bedGain,beat=0,next=0,name="",meter;
+try{on=localStorage.krikMusic!="off"}catch(e){}
+const hz=n=>440*Math.pow(2,(n-69)/12);
+const deg=(m,d)=>m.r+m.s[d%m.s.length]+12*Math.floor(d/m.s.length);
+function note(n,t,len,type,vol,atk,cut,wet){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();
+o.type=type;o.frequency.value=hz(n);f.type="lowpass";f.frequency.value=cut||2500;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+atk);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+o.connect(f);f.connect(g);g.connect(out);if(wet)g.connect(echo);o.start(t);o.stop(t+len+.05)}
+function setup(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ac=new C();
+out=ac.createGain();out.gain.value=.5;meter=ac.createAnalyser();out.connect(meter);meter.connect(ac.destination);
+echo=ac.createDelay(1);echo.delayTime.value=.42;const fb=ac.createGain();fb.gain.value=.35;echo.connect(fb);fb.connect(echo);echo.connect(out);
+const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+const src=ac.createBufferSource();src.buffer=buf;src.loop=true;bed=ac.createBiquadFilter();bed.type="lowpass";bedGain=ac.createGain();bedGain.gain.value=0;
+const lfo=ac.createOscillator(),depth=ac.createGain();lfo.frequency.value=.12;depth.gain.value=0;lfo.connect(depth);depth.connect(bedGain.gain);bedGain.depth=depth;lfo.start();
+src.connect(bed);bed.connect(bedGain);bedGain.connect(out);src.start();return true}
+function pick(){return document.body.classList.contains("daily")?"golf":($("theme")?.value||"")}
+function tick(){if(!ac||!on||document.hidden||ac.state!="running")return;
+const v=pick(),m=M[v]||M[""];
+if(v!==name||next<ac.currentTime){name=v;beat=0;next=ac.currentTime+.1;
+bed.frequency.value=m.noise||400;bedGain.gain.setTargetAtTime(m.noise?.03:0,ac.currentTime,1);bedGain.depth.gain.setTargetAtTime(m.noise?.02:0,ac.currentTime,1)}
+while(next<ac.currentTime+.4){const i=beat%8,root=m.c[Math.floor(beat/8)%m.c.length];
+if(i==0){for(const k of[0,2,4])note(deg(m,root+k)-(m.bell?24:12),next,m.t*8.5,m.pad,m.pad=="sawtooth"?.025:.05,m.t*2,m.cut||1200);
+note(deg(m,root)-(m.bell?36:24),next,m.t*6,"sine",.09,.05)}
+if(Math.random()<m.p){const d=root+[0,2,4,1,3,5][Math.random()*6|0],len=m.t*(m.len||1.6);
+note(deg(m,d),next,len,m.lead,m.lead=="sawtooth"?.03:.07,m.lead=="sawtooth"?.04:.012,m.cut,m.echo);
+if(m.bell)note(deg(m,d)+19,next,len*.6,"sine",.018,.005,6000,1)}
+if(m.drum&&m.drum[i])note(i%4?50:38,next,.18,"sine",.11*m.drum[i],.004,500);
+next+=m.t;beat++}}
+const btn=document.createElement("button");btn.type="button";btn.id="music";
+const label=()=>{btn.textContent=on?"♪ On":"♪ Off";btn.setAttribute("aria-label",on?"Turn music off":"Turn music on");btn.setAttribute("aria-pressed",on)};
+function wake(){if(!on)return;if(!ac&&!setup())return;if(ac.state!="running")ac.resume()}
+btn.onclick=()=>{on=!on;try{localStorage.krikMusic=on?"on":"off"}catch(e){}label();if(on)wake();else ac?.suspend()};
+label();document.querySelector(".zoomrow")?.appendChild(btn);
+document.querySelector("main")?.addEventListener("click",e=>{if(!btn.contains(e.target))wake()},true);
+document.addEventListener("visibilitychange",()=>{if(!ac)return;if(document.hidden)ac.suspend();else wake()});
+setInterval(tick,100);
+window.krikMusic={state:()=>ac?ac.state:"none",level:()=>{const a=new Float32Array(2048);meter.getFloatTimeDomainData(a);return Math.max(...a.map(Math.abs))}};
+})();
+</script><style id="oct">:root{--oct:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%)}
+#board .c,#rack button,.ghost{clip-path:var(--oct);border-radius:0!important}
+#board .c:not(.t):not(.p):not(.k):not(.w):not(.tile):not(.pink):not(.cyan):not(.gold):not([class*=sand]):not([class*=water]){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M28 1H72L99 28V72L72 99H28L1 72V28Z' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E")!important;background-size:100% 100%!important;box-shadow:none!important;outline:0!important}
+#board .c.goal{outline:0!important;position:relative}
+#board .c.goal::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--pc);clip-path:polygon(evenodd,28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%,28% 0,32% 10%,10% 32%,10% 68%,32% 90%,68% 90%,90% 68%,90% 32%,68% 10%,32% 10%,28% 0)}
+#board .c.over{outline:0!important;box-shadow:inset 0 0 0 3px #4ade80!important;background-color:#4ade8066!important}
+#board .c.over.no{box-shadow:inset 0 0 0 3px #f43f5e!important;background-color:#f43f5e66!important}
+#rack button.s,#rack button.selected,#rack button.sel{outline:0!important;box-shadow:inset 0 0 0 4px #facc15!important}
+#board .c[data-v]::before,#board .c[data-g]::before{right:13%!important;top:8%!important}
+#board .c.cur::after{right:14%!important;bottom:6%!important}
+#rack button[data-v]::after{right:10px;bottom:4px}
+#board{gap:0!important;padding:0!important}#board .c{margin:0!important}
+#rack{gap:0!important;column-gap:0!important;row-gap:0!important}#rack button{margin:0!important}
+</style><style>#namesbox{z-index:12}#namefields{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}#namefields input{text-transform:none!important;letter-spacing:normal!important;font:600 18px system-ui;width:240px;padding:10px 12px;border-radius:8px;border:0;border-left:8px solid var(--c);background:#fffaf0;color:#2a1810}</style></body></html>
